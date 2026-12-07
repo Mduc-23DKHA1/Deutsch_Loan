@@ -1,0 +1,1999 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Motive A1 – Lektion 5 Master: Wo ist ...?</title>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --accent: #2563eb;
+      --accent-dark: #1d4ed8;
+      --accent-light: #dbeafe;
+      --der: #2563eb;
+      --das: #16a34a;
+      --die: #dc2626;
+      --pl: #7c3aed;
+      --ok: #059669;
+      --ok-bg: #d1fae5;
+      --err: #e11d48;
+      --err-bg: #ffe4e6;
+      --warn: #d97706;
+      --warn-bg: #fef3c7;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 14px;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* Color Utilities */
+    .g-der { color: var(--der); font-weight: 700; }
+    .g-das { color: var(--das); font-weight: 700; }
+    .g-die { color: var(--die); font-weight: 700; }
+    .g-pl  { color: var(--pl);  font-weight: 700; }
+    .kw    { color: var(--err); font-weight: 800; }
+
+    /* Layout Shell */
+    .app-shell { display: flex; min-height: 100vh; }
+
+    /* Sidebar */
+    .sidebar {
+      width: 288px;
+      background: var(--card);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      z-index: 50;
+      transition: transform 0.25s ease;
+      flex-shrink: 0;
+    }
+    .sidebar-header {
+      padding: 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 11px; }
+    .brand-logo {
+      width: 42px; height: 42px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff; font-weight: 800; font-size: 14px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .brand-title { font-weight: 800; font-size: 15px; color: var(--primary); line-height: 1.2; }
+    .brand-sub { font-size: 11px; color: var(--err); font-weight: 700; margin-top: 2px; }
+    .close-sb-btn {
+      display: none; background: transparent; border: none; font-size: 20px;
+      color: var(--muted); cursor: pointer; padding: 4px 8px; border-radius: 8px;
+    }
+    .close-sb-btn:hover { background: var(--bg); color: var(--text); }
+
+    .sidebar-stats {
+      margin: 12px 14px 6px;
+      padding: 12px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    .prog-row { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; margin-bottom: 6px; }
+    .prog-track { width: 100%; height: 8px; background: var(--border); border-radius: 99px; overflow: hidden; margin-bottom: 10px; }
+    .prog-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--accent)); border-radius: 99px; transition: width 0.35s ease; }
+    .stat-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .stat-box { background: #fff; border: 1px solid var(--border); border-radius: 9px; padding: 6px 4px; text-align: center; }
+    .stat-val { font-size: 13px; font-weight: 800; color: var(--primary); }
+    .stat-val.ok { color: var(--ok); }
+    .stat-val.err { color: var(--err); }
+    .stat-lbl { font-size: 10px; color: var(--muted); font-weight: 600; }
+
+    .nav-list { flex: 1; overflow-y: auto; padding: 8px 12px; display: flex; flex-direction: column; gap: 4px; }
+    .nav-btn {
+      width: 100%; text-align: left; border: none; background: transparent;
+      padding: 10px 12px; border-radius: 11px; cursor: pointer;
+      font-size: 13px; font-weight: 600; color: var(--text);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      transition: all 0.15s;
+    }
+    .nav-btn:hover { background: var(--bg); }
+    .nav-btn.active { background: var(--accent-light); color: var(--primary); font-weight: 700; }
+    .nav-badge {
+      background: var(--err); color: #fff; font-size: 11px; font-weight: 800;
+      padding: 2px 7px; border-radius: 99px; min-width: 22px; text-align: center;
+    }
+    .nav-badge.hidden { display: none; }
+
+    .sidebar-footer { padding: 12px; border-top: 1px solid var(--border); }
+    .btn-reset-all {
+      width: 100%; padding: 9px; border-radius: 10px; border: 1px solid var(--border);
+      background: #fff; color: var(--muted); font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .btn-reset-all:hover { background: var(--err-bg); color: var(--err); border-color: #fecdd3; }
+
+    /* Main Content */
+    .main-wrap { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+    .topbar {
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 11px 22px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .menu-btn {
+      display: none; background: var(--bg); border: 1px solid var(--border);
+      border-radius: 10px; padding: 6px 11px; font-size: 18px; cursor: pointer; color: var(--text);
+    }
+    .topbar-title { font-size: 16.5px; font-weight: 800; color: var(--primary); }
+    .topbar-sub { font-size: 12px; color: var(--muted); }
+
+    .char-bar {
+      display: flex; align-items: center; gap: 4px;
+      background: var(--bg); padding: 4px 6px; border-radius: 12px; border: 1px solid var(--border);
+    }
+    .char-lbl { font-size: 11px; font-weight: 700; color: var(--muted); padding: 0 4px; }
+    .char-btn {
+      width: 31px; height: 31px; border-radius: 8px; border: 1px solid var(--border);
+      background: #fff; color: var(--primary); font-weight: 700; font-size: 14px;
+      cursor: pointer; transition: all 0.15s;
+    }
+    .char-btn:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    .content { flex: 1; padding: 22px; max-width: 1020px; width: 100%; margin: 0 auto; }
+    .fade-in { animation: fadeIn 0.22s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Cards & Typography */
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+    .card-title { font-size: 16.5px; font-weight: 800; color: var(--primary); margin-bottom: 12px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .badge { display: inline-block; padding: 3px 10px; border-radius: 99px; font-size: 11.5px; font-weight: 700; }
+    .badge-blue { background: var(--accent-light); color: var(--primary); }
+    .badge-ok   { background: var(--ok-bg); color: #065f46; }
+    .badge-err  { background: var(--err-bg); color: #9f1239; }
+    .badge-warn { background: var(--warn-bg); color: #92400e; }
+
+    .formula-box {
+      background: #eff6ff; border: 1.5px solid #bfdbfe;
+      border-radius: 11px; padding: 12px 16px;
+      font-size: 14px; font-weight: 700; color: var(--primary);
+      margin: 10px 0;
+    }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; margin-top: 8px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th, td { padding: 9px 11px; border: 1px solid var(--border); text-align: left; vertical-align: top; }
+    th { background: #f8fafc; font-weight: 800; color: var(--primary); }
+    tr:hover td { background: #f8fafc; }
+
+    /* 9 Prepositions Visual Grid */
+    .prep-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(105px, 1fr));
+      gap: 10px;
+      margin: 12px 0;
+    }
+    .prep-card {
+      background: #f8fafc; border: 1px solid var(--border); border-radius: 12px;
+      padding: 10px 6px; text-align: center;
+    }
+    .prep-word { font-weight: 800; color: var(--primary); font-size: 14px; margin-top: 4px; }
+    .prep-vi { font-size: 11.5px; color: var(--muted); }
+
+    /* Sub-tabs */
+    .tabs {
+      display: flex; flex-wrap: wrap; gap: 7px;
+      background: var(--card); padding: 8px; border-radius: 14px;
+      border: 1px solid var(--border); margin-bottom: 18px;
+    }
+    .tab-btn {
+      padding: 8px 14px; border-radius: 10px; border: none; background: transparent;
+      font-size: 13px; font-weight: 700; color: var(--muted); cursor: pointer; transition: all 0.15s;
+    }
+    .tab-btn:hover { background: var(--bg); color: var(--text); }
+    .tab-btn.active { background: var(--accent); color: #fff; }
+
+    /* Buttons & Inputs */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 9px 16px; border-radius: 10px; border: none;
+      font-size: 13.5px; font-weight: 700; cursor: pointer; transition: all 0.15s;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-dark); }
+    .btn-ok { background: var(--ok); color: #fff; }
+    .btn-ok:hover { background: #047857; }
+    .btn-warn { background: var(--warn-bg); color: #92400e; }
+    .btn-warn:hover { background: #fde68a; }
+    .btn-ghost { background: var(--bg); color: var(--text); border: 1px solid var(--border); }
+    .btn-ghost:hover { background: #e2e8f0; }
+    .btn-danger { background: var(--err); color: #fff; }
+    .btn-danger:hover { background: #be123c; }
+    .btn-sm { padding: 6px 12px; font-size: 12.5px; }
+
+    .input, .textarea, .select {
+      width: 100%; padding: 10px 14px; border-radius: 10px;
+      border: 1.5px solid #cbd5e1; font-size: 14px; font-family: inherit;
+      outline: none; background: #fff; transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .input:focus, .textarea:focus, .select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15); }
+    .input.ok { border-color: var(--ok); background: #ecfdf5; }
+    .input.err { border-color: var(--err); background: #fff1f2; }
+
+    /* MCQ */
+    .mcq-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 12px; }
+    .mcq-opt {
+      text-align: left; padding: 11px 14px; border-radius: 11px;
+      border: 1.5px solid var(--border); background: #fff; color: var(--text);
+      font-size: 14px; font-weight: 500; cursor: pointer; transition: all 0.15s;
+    }
+    .mcq-opt:hover { border-color: var(--accent); background: #f8fafc; }
+    .mcq-opt.selected { border-color: var(--accent); background: var(--accent); color: #fff; }
+    .mcq-opt.correct { border-color: var(--ok); background: var(--ok-bg); color: #065f46; font-weight: 700; }
+    .mcq-opt.wrong { border-color: var(--err); background: var(--err-bg); color: #9f1239; }
+
+    .feedback { margin-top: 12px; padding: 11px 14px; border-radius: 10px; font-size: 13.5px; display: none; }
+    .feedback.show { display: block; }
+    .feedback.ok { background: var(--ok-bg); color: #065f46; border: 1px solid #a7f3d0; }
+    .feedback.err { background: var(--err-bg); color: #9f1239; border: 1px solid #fecdd3; }
+    .feedback.info { background: #f8fafc; color: var(--text); border: 1px solid var(--border); }
+
+    /* Traps */
+    .trap-box {
+      background: #fffbeb; border: 1.5px solid #fcd34d; border-radius: var(--radius);
+      padding: 20px; margin-bottom: 18px;
+    }
+    .trap-item { padding: 10px 0; border-bottom: 1px dashed #fde68a; font-size: 14px; }
+    .trap-item:last-child { border-bottom: none; padding-bottom: 0; }
+
+    /* Vocab Cards */
+    .vocab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+    .vocab-card {
+      background: #fff; border: 1.5px solid var(--border); border-radius: 14px;
+      padding: 14px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .art-pill { padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: 800; color: #fff; }
+    .art-der { background: var(--der); }
+    .art-das { background: var(--das); }
+    .art-die { background: var(--die); }
+    .art-other { background: var(--muted); }
+
+    /* 3D Flashcards */
+    .perspective { perspective: 1000px; max-width: 520px; margin: 0 auto 16px; cursor: pointer; }
+    .flip-inner {
+      position: relative; width: 100%; height: 245px;
+      transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-inner.flipped { transform: rotateY(180deg); }
+    .flip-face {
+      position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+      border-radius: 20px; padding: 24px; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; text-align: center;
+      border: 2px solid var(--accent-light); background: #fff; box-shadow: 0 8px 24px rgba(30, 58, 138, 0.08);
+    }
+    .flip-back { transform: rotateY(180deg); background: #f8fafc; border-color: #93c5fd; }
+
+    /* Satzbau */
+    .sb-drop {
+      min-height: 52px; padding: 10px; border-radius: 12px;
+      background: #f8fafc; border: 2px dashed #cbd5e1;
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px;
+    }
+    .sb-pool { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .chip {
+      padding: 7px 13px; border-radius: 9px; font-size: 14px; font-weight: 600;
+      cursor: pointer; border: 1.5px solid #cbd5e1; background: #fff; color: var(--text);
+      transition: all 0.15s;
+    }
+    .chip:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-light); }
+    .chip.picked { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .chip:disabled { opacity: 0.3; cursor: not-allowed; }
+
+    /* Reading & Writing */
+    .reading-passage {
+      background: #f8fafc; border: 1px solid var(--border); border-radius: 12px;
+      padding: 18px; font-size: 15px; line-height: 1.78; margin-bottom: 16px;
+    }
+    mark.ev-hl { background: #fef08a; color: #0f172a; padding: 2px 4px; border-radius: 4px; font-weight: 600; }
+    .det-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 12px; align-items: center; }
+    .det-pill {
+      padding: 4px 10px; border-radius: 99px; font-size: 12px; font-weight: 700;
+      background: var(--bg); color: var(--muted); border: 1px solid var(--border);
+    }
+    .det-pill.hit { background: var(--ok-bg); color: #065f46; border-color: #6ee7b7; }
+
+    /* Exam */
+    .exam-bar {
+      position: sticky; top: 64px; z-index: 20;
+      background: var(--primary); color: #fff; border-radius: 14px;
+      padding: 12px 18px; display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 12px; margin-bottom: 14px;
+      box-shadow: 0 6px 20px rgba(30, 58, 138, 0.25);
+    }
+    .exam-timer { font-family: monospace; font-size: 20px; font-weight: 800; color: #fde047; }
+    .exam-nav-grid {
+      display: flex; flex-wrap: wrap; gap: 5px;
+      background: #fff; padding: 12px; border-radius: 12px; border: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+    .q-dot {
+      width: 30px; height: 28px; border-radius: 7px; border: 1px solid var(--border);
+      background: #f8fafc; color: var(--muted); font-size: 11.5px; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+    }
+    .q-dot.answered { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .bar-chart-row { margin-bottom: 12px; }
+    .bar-chart-head { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+    .bar-chart-track { width: 100%; height: 10px; background: var(--border); border-radius: 99px; overflow: hidden; }
+    .bar-chart-fill { height: 100%; border-radius: 99px; transition: width 0.5s ease; }
+
+    /* Toast & Modal */
+    .toast {
+      position: fixed; bottom: 20px; right: 20px; z-index: 100;
+      background: #0f172a; color: #fff; padding: 11px 18px; border-radius: 12px;
+      font-size: 13.5px; font-weight: 600; box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      transform: translateY(90px); opacity: 0; transition: all 0.3s ease; pointer-events: none;
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55);
+      z-index: 90; display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: #fff; border-radius: 18px; max-width: 420px; width: 100%;
+      padding: 24px; box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    }
+    .sb-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.5);
+      z-index: 40; display: none;
+    }
+    .sb-backdrop.open { display: block; }
+
+    @media (max-width: 960px) {
+      .sidebar { position: fixed; left: 0; top: 0; transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); }
+      .menu-btn, .close-sb-btn { display: inline-flex; }
+      .content { padding: 14px; }
+      .topbar { padding: 10px 14px; }
+      .char-lbl { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="sb-backdrop" class="sb-backdrop" onclick="toggleSidebar(false)"></div>
+
+<div class="app-shell">
+  <!-- Sidebar -->
+  <aside id="sidebar" class="sidebar">
+    <div class="sidebar-header">
+      <div class="brand">
+        <div class="brand-logo">L5</div>
+        <div>
+          <div class="brand-title">Motive A1 – Lektion 5</div>
+          <div class="brand-sub">Master: Wo ist ...?</div>
+        </div>
+      </div>
+      <button class="close-sb-btn" onclick="toggleSidebar(false)" aria-label="Đóng">✕</button>
+    </div>
+
+    <div class="sidebar-stats">
+      <div class="prog-row">
+        <span>Tiến độ Lektion 5</span>
+        <span id="sb-pct" style="color:var(--accent)">0%</span>
+      </div>
+      <div class="prog-track">
+        <div id="sb-bar" class="prog-fill" style="width:0%"></div>
+      </div>
+      <div class="stat-grid-3">
+        <div class="stat-box">
+          <div id="sb-done" class="stat-val">0</div>
+          <div class="stat-lbl">Đã đạt</div>
+        </div>
+        <div class="stat-box">
+          <div id="sb-acc" class="stat-val ok">0%</div>
+          <div class="stat-lbl">Chính xác</div>
+        </div>
+        <div class="stat-box">
+          <div id="sb-err" class="stat-val err">0</div>
+          <div class="stat-lbl">Lỗi sai</div>
+        </div>
+      </div>
+    </div>
+
+    <nav class="nav-list">
+      <button class="nav-btn active" data-nav="theory" onclick="navigate('theory')">
+        <span>📘 1. Lý thuyết & Redemittel</span>
+      </button>
+      <button class="nav-btn" data-nav="vocab" onclick="navigate('vocab')">
+        <span>🗂️ 2. 60 Từ vựng & Flashcards</span>
+      </button>
+      <button class="nav-btn" data-nav="part5a" onclick="navigate('part5a')">
+        <span>🗺️ 3. Luyện 5A: GPS & denn (28)</span>
+      </button>
+      <button class="nav-btn" data-nav="part5b" onclick="navigate('part5b')">
+        <span>🛋️ 4. Luyện 5B: 9 Giới từ Dativ (28)</span>
+      </button>
+      <button class="nav-btn" data-nav="part5c" onclick="navigate('part5c')">
+        <span>🏙️ 5. Luyện 5C: für + Akk & Số lớn (25)</span>
+      </button>
+      <button class="nav-btn" data-nav="readwrite" onclick="navigate('readwrite')">
+        <span>📄 6. Đọc hiểu & Viết Lektion 5</span>
+      </button>
+      <button class="nav-btn" data-nav="exam" onclick="navigate('exam')">
+        <span>⏱️ 7. Đề thi 40 câu & Sổ lỗi sai</span>
+        <span id="fehler-badge" class="nav-badge hidden">0</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button class="btn-reset-all" onclick="openModal('resetAll')">↺ Đặt lại toàn bộ tiến độ</button>
+    </div>
+  </aside>
+
+  <!-- Main Area -->
+  <div class="main-wrap">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="menu-btn" onclick="toggleSidebar(true)" aria-label="Menu">☰</button>
+        <div>
+          <div id="topbar-title" class="topbar-title">1. Lý thuyết, Công thức & Redemittel</div>
+          <div id="topbar-sub" class="topbar-sub">Hueber MOTIVE A1 – Lektion 5 (trang 37–44)</div>
+        </div>
+      </div>
+
+      <div class="char-bar">
+        <span class="char-lbl">Ký tự Đức:</span>
+        <button class="char-btn" onmousedown="event.preventDefault()" onclick="insertGermanChar('ä')">ä</button>
+        <button class="char-btn" onmousedown="event.preventDefault()" onclick="insertGermanChar('ö')">ö</button>
+        <button class="char-btn" onmousedown="event.preventDefault()" onclick="insertGermanChar('ü')">ü</button>
+        <button class="char-btn" onmousedown="event.preventDefault()" onclick="insertGermanChar('ß')">ß</button>
+        <button class="char-btn" onmousedown="event.preventDefault()" onclick="insertGermanChar('Ä')">Ä</button>
+        <button class="char-btn" onmousedown="event.preventDefault()" onclick="insertGermanChar('Ö')">Ö</button>
+        <button class="char-btn" onmousedown="event.preventDefault()" onclick="insertGermanChar('Ü')">Ü</button>
+      </div>
+    </header>
+
+    <main id="app-main" class="content"></main>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<div id="modal" class="modal-backdrop">
+  <div class="modal-box fade-in">
+    <h3 id="modal-title" style="font-size:18px;font-weight:800;margin-bottom:8px;color:var(--primary)">Xác nhận</h3>
+    <p id="modal-body" style="font-size:14px;color:var(--muted);margin-bottom:20px"></p>
+    <div style="display:flex;justify-content:flex-end;gap:10px">
+      <button class="btn btn-ghost" onclick="closeModal()">Hủy</button>
+      <button class="btn btn-danger" onclick="executeModalAction()">Xác nhận</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ============================================================================
+// 1. 60 CORE VOCABULARY ITEMS (MOTIVE A1 - LEKTION 5)
+// ============================================================================
+const VOCAB_DATA = [
+  // Nhóm 1: Địa điểm thành phố (18 từ)
+  { id: "v1", cat: "city", art: "die", word: "Bank", pl: "Banken", vi: "ngân hàng", ex: "Die Bank ist neben dem Supermarkt." },
+  { id: "v2", cat: "city", art: "die", word: "Apotheke", pl: "Apotheken", vi: "hiệu thuốc", ex: "Günter kauft Tabletten in der Apotheke." },
+  { id: "v3", cat: "city", art: "der", word: "Bahnhof", pl: "Bahnhöfe", vi: "nhà ga", ex: "Rechts neben der Post ist der Bahnhof." },
+  { id: "v4", cat: "city", art: "der", word: "Flughafen", pl: "Flughäfen", vi: "sân bay", ex: "Der Flughafen ist groß." },
+  { id: "v5", cat: "city", art: "das", word: "Krankenhaus", pl: "Krankenhäuser", vi: "bệnh viện", ex: "Das Krankenhaus ist neben dem Kino." },
+  { id: "v6", cat: "city", art: "das", word: "Schwimmbad", pl: "Schwimmbäder", vi: "hồ bơi", ex: "Ines und Raul mögen das Schwimmbad." },
+  { id: "v7", cat: "city", art: "die", word: "Haltestelle", pl: "Haltestellen", vi: "trạm dừng xe buýt", ex: "Die Haltestelle ist neben dem Hotel." },
+  { id: "v8", cat: "city", art: "der", word: "Parkplatz", pl: "Parkplätze", vi: "bãi đỗ xe", ex: "Das Blumengeschäft ist neben dem Parkplatz." },
+  { id: "v9", cat: "city", art: "der", word: "Supermarkt", pl: "Supermärkte", vi: "siêu thị", ex: "Ihr Fahrrad steht vor dem Supermarkt." },
+  { id: "v10", cat: "city", art: "die", word: "Post", pl: "—", vi: "bưu điện", ex: "Das Fahrrad steht hinter der Post." },
+  { id: "v11", cat: "city", art: "das", word: "Geschäft", pl: "Geschäfte", vi: "cửa hàng", ex: "Ines kennt schon ihre Lieblingsgeschäfte." },
+  { id: "v12", cat: "city", art: "der", word: "Park", pl: "Parks", vi: "công viên", ex: "Im Park sind keine Kinder mehr." },
+  { id: "v13", cat: "city", art: "die", word: "Fabrik", pl: "Fabriken", vi: "nhà máy", ex: "Er arbeitet in einer Fabrik." },
+  { id: "v14", cat: "city", art: "das", word: "Kino", pl: "Kinos", vi: "rạp chiếu phim", ex: "Für die Kinder sind die Kinos wichtig." },
+  { id: "v15", cat: "city", art: "der", word: "Sportplatz", pl: "Sportplätze", vi: "sân thể thao", ex: "Am Sportplatz gibt es Training." },
+  { id: "v16", cat: "city", art: "das", word: "Hotel", pl: "Hotels", vi: "khách sạn", ex: "Die Bushaltestelle ist neben dem Hotel." },
+  { id: "v17", cat: "city", art: "die", word: "Disco", pl: "Discos", vi: "sàn nhảy / câu lạc bộ", ex: "Manuela ist nicht in der Disco." },
+  { id: "v18", cat: "city", art: "das", word: "Restaurant", pl: "Restaurants", vi: "nhà hàng", ex: "Im Restaurant essen wir zusammen." },
+
+  // Nhóm 2: Phòng & Nội thất (18 từ)
+  { id: "v19", cat: "home", art: "das", word: "Wohnzimmer", pl: "Wohnzimmer", vi: "phòng khách", ex: "Das ist Stefans Wohnzimmer." },
+  { id: "v20", cat: "home", art: "die", word: "Küche", pl: "Küchen", vi: "nhà bếp", ex: "Der Herd steht in der Küche." },
+  { id: "v21", cat: "home", art: "das", word: "Schlafzimmer", pl: "Schlafzimmer", vi: "phòng ngủ", ex: "Das Bett steht im Schlafzimmer." },
+  { id: "v22", cat: "home", art: "der", word: "Flur", pl: "Flure", vi: "hành lang", ex: "Der Flur ist klein." },
+  { id: "v23", cat: "home", art: "das", word: "Badezimmer", pl: "Badezimmer", vi: "phòng tắm", ex: "Im Badezimmer ist eine Dusche." },
+  { id: "v24", cat: "home", art: "der", word: "Balkon", pl: "Balkone", vi: "ban công", ex: "Die neue Wohnung hat einen Balkon." },
+  { id: "v25", cat: "home", art: "der", word: "Schrank", pl: "Schränke", vi: "cái tủ", ex: "Der Schrank steht neben der Tür." },
+  { id: "v26", cat: "home", art: "der", word: "Kühlschrank", pl: "Kühlschränke", vi: "tủ lạnh", ex: "Der Herd steht neben dem Kühlschrank." },
+  { id: "v27", cat: "home", art: "der", word: "Herd", pl: "Herde", vi: "bếp nấu", ex: "Norbert sucht neben dem Herd." },
+  { id: "v28", cat: "home", art: "der", word: "Sessel", pl: "Sessel", vi: "ghế bành", ex: "Der Sessel steht vor dem Fernseher." },
+  { id: "v29", cat: "home", art: "der", word: "Teppich", pl: "Teppiche", vi: "tấm thảm", ex: "Der Teppich liegt auf dem Boden." },
+  { id: "v30", cat: "home", art: "das", word: "Waschbecken", pl: "Waschbecken", vi: "bồn rửa mặt", ex: "Im WC ist ein Waschbecken." },
+  { id: "v31", cat: "home", art: "die", word: "Badewanne", pl: "Badewannen", vi: "bồn tắm", ex: "Die Badewanne ist im Bad." },
+  { id: "v32", cat: "home", art: "das", word: "Regal", pl: "Regale", vi: "cái kệ / giá sách", ex: "Das Bücherregal hängt über der Gitarre." },
+  { id: "v33", cat: "home", art: "das", word: "Sofa", pl: "Sofas", vi: "ghế sô-pha", ex: "Die Brille liegt auf dem Sofa." },
+  { id: "v34", cat: "home", art: "das", word: "Bett", pl: "Betten", vi: "cái giường", ex: "Das Bett steht rechts an der Wand." },
+  { id: "v35", cat: "home", art: "die", word: "Waschmaschine", pl: "Waschmaschinen", vi: "máy giặt", ex: "Wir brauchen noch eine Waschmaschine." },
+  { id: "v36", cat: "home", art: "der", word: "Fernseher", pl: "Fernseher", vi: "tivi", ex: "Der Fernseher steht unter dem Fenster." },
+
+  // Nhóm 3: Chỉ đường, Vị trí & Thành phố (12 từ)
+  { id: "v37", cat: "dir", art: "—", word: "geradeaus", pl: "—", vi: "đi thẳng", ex: "Gehen Sie zuerst geradeaus." },
+  { id: "v38", cat: "dir", art: "—", word: "nach links", pl: "—", vi: "rẽ trái", ex: "Dann gehen Sie nach links." },
+  { id: "v39", cat: "dir", art: "—", word: "nach rechts", pl: "—", vi: "rẽ phải", ex: "Gehen Sie geradeaus und dann nach rechts." },
+  { id: "v40", cat: "dir", art: "die", word: "Ampel", pl: "Ampeln", vi: "đèn giao thông", ex: "Günter steht vor einer roten Ampel." },
+  { id: "v41", cat: "dir", art: "die", word: "Brücke", pl: "Brücken", vi: "cây cầu", ex: "Die alte Brücke ist 800 Jahre alt." },
+  { id: "v42", cat: "dir", art: "die", word: "Altstadt", pl: "Altstädte", vi: "phố cổ", ex: "Die Altstadt liegt direkt am Neckar." },
+  { id: "v43", cat: "dir", art: "der", word: "Einwohner", pl: "Einwohner", vi: "cư dân / dân số", ex: "Heidelberg hat 175.000 Einwohner." },
+  { id: "v44", cat: "dir", art: "die", word: "Sehenswürdigkeit", pl: "Sehenswürdigkeiten", vi: "danh lam thắng cảnh", ex: "Im Zentrum gibt es viele Sehenswürdigkeiten." },
+  { id: "v45", cat: "dir", art: "der", word: "Fluss", pl: "Flüsse", vi: "dòng sông", ex: "Berlin liegt an dem Fluss Spree." },
+  { id: "v46", cat: "dir", art: "der", word: "See", pl: "Seen", vi: "cái hồ", ex: "Zürich liegt am Zürichsee." },
+  { id: "v47", cat: "dir", art: "die", word: "Tür", pl: "Türen", vi: "cửa ra vào", ex: "Der Schrank steht neben der Tür." },
+  { id: "v48", cat: "dir", art: "die", word: "Wand", pl: "Wände", vi: "bức tường", ex: "Die Gitarre hängt an der Wand." },
+
+  // Nhóm 4: Động từ & Tính từ (12 từ)
+  { id: "v49", cat: "verb", art: "—", word: "wissen", pl: "—", vi: "biết (er weiß)", ex: "Tut mir leid, das weiß ich nicht." },
+  { id: "v50", cat: "verb", art: "—", word: "tragen", pl: "—", vi: "đeo / mang (er trägt)", ex: "Günter trägt einen MP3-Player." },
+  { id: "v51", cat: "verb", art: "—", word: "suchen", pl: "—", vi: "tìm kiếm", ex: "Ich suche meinen Autoschlüssel." },
+  { id: "v52", cat: "verb", art: "—", word: "stehen", pl: "—", vi: "đứng (thẳng đứng)", ex: "Der Tisch steht im Wohnzimmer." },
+  { id: "v53", cat: "verb", art: "—", word: "liegen", pl: "—", vi: "nằm (nằm ngang)", ex: "Zwei Bücher liegen auf dem Tisch." },
+  { id: "v54", cat: "verb", art: "—", word: "hängen", pl: "—", vi: "treo (trên tường/trần)", ex: "Die Lampe hängt über dem Tisch." },
+  { id: "v55", cat: "verb", art: "—", word: "einschalten", pl: "—", vi: "bật lên (thiết bị)", ex: "Sie muss das GPS-Handy einschalten." },
+  { id: "v56", cat: "verb", art: "—", word: "besuchen", pl: "—", vi: "đến thăm", ex: "Ich besuche meine Eltern fünfmal im Jahr." },
+  { id: "v57", cat: "verb", art: "—", word: "blind", pl: "—", vi: "mù (không thấy đường)", ex: "Günter Möller ist blind." },
+  { id: "v58", cat: "verb", art: "—", word: "fremd", pl: "—", vi: "xa lạ / không phải người địa phương", ex: "Ich bin hier auch fremd." },
+  { id: "v59", cat: "verb", art: "—", word: "wichtig", pl: "—", vi: "quan trọng", ex: "Für Pablo ist die Arbeit sehr wichtig." },
+  { id: "v60", cat: "verb", art: "—", word: "ruhig", pl: "—", vi: "yên tĩnh", ex: "Unsere Wohnung ist klein, aber ruhig." }
+];
+
+// ============================================================================
+// 2. MODULE 3 DATA — 5A (28 ITEMS)
+// ============================================================================
+const P5A_MCQ = [
+  { id: "a_m1", q: "Tut mir leid, das ___ ich nicht. Ich bin hier auch fremd.", opts: ["wisse", "weißt", "weiß", "wissen"], ans: 2, exp: "Động từ 'wissen' chia với ngôi 'ich' là 'weiß'." },
+  { id: "a_m2", q: "Günter ___ einen MP3-Player mit GPS.", opts: ["tragt", "trägt", "tragst", "trägst"], ans: 1, exp: "'tragen' biến âm a → ä ở ngôi er/es/sie → trägt." },
+  { id: "a_m3", q: "Manuelas Eltern sehen das Handy ___ Supermarkt. (der Supermarkt)", opts: ["in der", "im", "in den", "in das"], ans: 1, exp: "Wo? in + Dativ maskulin: in dem = im Supermarkt." },
+  { id: "a_m4", q: "Das Fahrrad steht hinter ___ Post. (die Post)", opts: ["die", "dem", "der", "den"], ans: 2, exp: "hinter + Dativ feminin (die Post) → hinter der Post." },
+  { id: "a_m5", q: "Links neben ___ Tennisplätzen ist der Supermarkt. (Plural)", opts: ["die", "der", "dem", "den"], ans: 3, exp: "Dativ Plural luôn là 'den' + danh từ thêm '-n' → neben den Tennisplätzen." },
+  { id: "a_m6", q: "Die Bushaltestelle ist neben ___ Hotel. (das Hotel)", opts: ["dem", "der", "das", "den"], ans: 0, exp: "neben + Dativ neutrum (das Hotel) → neben dem Hotel." },
+  { id: "a_m7", q: "Bea Schröder ist nicht nervös, ___ an ihrem Fahrrad ist ein GPS-Sender.", opts: ["aber", "denn", "oder", "deshalb"], ans: 1, exp: "Giải thích nguyên nhân (bởi vì) dùng liên từ 'denn' (vị trí 0)." },
+  { id: "a_m8", q: "Gehen Sie zuerst ___, dann nach rechts und dann nach links.", opts: ["links", "geradeaus", "neben", "hinter"], ans: 1, exp: "'geradeaus' = đi thẳng." },
+  { id: "a_m9", q: "___ du, wo hier eine Bank ist?", opts: ["Wissen", "Weiß", "Weißt", "Wisst"], ans: 2, exp: "Ngôi 'du' của 'wissen' là 'weißt'." },
+  { id: "a_m10", q: "Manuela ist ___ Disco. (die Disco)", opts: ["im", "in dem", "in der", "in den"], ans: 2, exp: "die Disco (giống cái) + Wo? → in der Disco." }
+];
+
+const P5A_FILL = [
+  { id: "a_f1", prompt: "___ (wissen) ihr, wo der Bahnhof ist?", ans: ["Wisst", "wisst"], hint: "Ngôi ihr của wissen" },
+  { id: "a_f2", prompt: "Bea ___ (wissen), wo ihr Fahrrad steht.", ans: ["weiß"], hint: "Ngôi er/es/sie của wissen" },
+  { id: "a_f3", prompt: "Die Kinder sind ___ (trong = in dem) Park. (der Park)", ans: ["im"], hint: "in + dem = im" },
+  { id: "a_f4", prompt: "Frau Schröder kauft Tabletten ___ ___ (trong) Apotheke. (die Apotheke)", ans: ["in der"], hint: "in + Dativ feminin" },
+  { id: "a_f5", prompt: "Herr Müller ist ___ (trong) Krankenhaus. (das Krankenhaus)", ans: ["im"], hint: "in + dem = im" },
+  { id: "a_f6", prompt: "Die Bank ist neben ___ (der) Supermarkt.", ans: ["dem"], hint: "Dativ maskulin: dem" },
+  { id: "a_f7", prompt: "Rechts neben ___ (die) Post ist der Bahnhof.", ans: ["der"], hint: "Dativ feminin: der" },
+  { id: "a_f8", prompt: "Das Blumengeschäft ist neben ___ (der) Parkplatz.", ans: ["dem"], hint: "Dativ maskulin: dem" },
+  { id: "a_f9", prompt: "Günter braucht das GPS, ___ (bởi vì) er ist blind.", ans: ["denn"], hint: "Liên từ chỉ nguyên nhân (vị trí 0)" },
+  { id: "a_f10", prompt: "Entschuldigung, wo ist hier eine Bank? — Gehen Sie ___ (rẽ trái).", ans: ["nach links"], hint: "nach links" }
+];
+
+const P5A_DENN = [
+  { id: "a_d1", prompt: "Nối với denn: Bea Schröder kann nicht nach Hause fahren. + Ihr Fahrrad ist nicht mehr da.", ans: ["Bea Schröder kann nicht nach Hause fahren, denn ihr Fahrrad ist nicht mehr da."], hint: "Giữ nguyên trật tự vế 2 sau 'denn'" },
+  { id: "a_d2", prompt: "Nối với denn: Die Polizei kann das Fahrrad zurückbringen. + Das GPS zeigt seine Position.", ans: ["Die Polizei kann das Fahrrad zurückbringen, denn das GPS zeigt seine Position."], hint: "..., denn das GPS zeigt seine Position." },
+  { id: "a_d3", prompt: "Nối với denn: Manuela muss das GPS im Handy einschalten. + Ihre Eltern wollen wissen, wo sie ist.", ans: ["Manuela muss das GPS im Handy einschalten, denn ihre Eltern wollen wissen, wo sie ist."], hint: "..., denn ihre Eltern wollen wissen, wo sie ist." },
+  { id: "a_d4", prompt: "Nối với denn: Manuela findet das GPS nicht gut. + Sie will frei sein.", ans: ["Manuela findet das GPS nicht gut, denn sie will frei sein."], hint: "..., denn sie will frei sein." },
+  { id: "a_d5", prompt: "Nối với denn: Günter Möller braucht das GPS. + Er kann nicht sehen.", ans: ["Günter Möller braucht das GPS, denn er kann nicht sehen."], hint: "..., denn er kann nicht sehen." }
+];
+
+const P5A_SATZBAU = [
+  { id: "a_s1", words: ["Gehen", "Sie", "geradeaus", "und", "dann", "nach", "rechts."], ans: "Gehen Sie geradeaus und dann nach rechts." },
+  { id: "a_s2", words: ["Die", "Bank", "ist", "neben", "dem", "Supermarkt."], ans: "Die Bank ist neben dem Supermarkt." },
+  { id: "a_s3", words: ["Tut", "mir", "leid,", "das", "weiß", "ich", "nicht."], ans: "Tut mir leid, das weiß ich nicht." }
+];
+
+// ============================================================================
+// 3. MODULE 4 DATA — 5B (28 ITEMS)
+// ============================================================================
+const P5B_MCQ = [
+  { id: "b_m1", q: "Die Gitarre ___ rechts an der Wand.", opts: ["steht", "liegt", "hängt", "sitzt"], ans: 2, exp: "Vật treo trên tường (Gitarre, Bild, Regal) dùng 'hängen' → hängt." },
+  { id: "b_m2", q: "Zwei Bücher ___ auf dem Tisch.", opts: ["stehen", "liegen", "hängen", "sind"], ans: 1, exp: "Sách đặt nằm ngang trên bàn dùng 'liegen' → liegen." },
+  { id: "b_m3", q: "Der Fernseher ___ rechts unter dem Fenster.", opts: ["steht", "liegt", "hängt", "kommt"], ans: 0, exp: "Đồ nội thất / tivi đứng thẳng dùng 'stehen' → steht." },
+  { id: "b_m4", q: "Der Schrank steht neben ___ Tür. (die Tür)", opts: ["die", "dem", "der", "den"], ans: 2, exp: "neben + Dativ feminin (die Tür) → neben der Tür." },
+  { id: "b_m5", q: "Das Bücherregal hängt ___ der Gitarre. (phía trên, không chạm)", opts: ["auf", "über", "unter", "vor"], ans: 1, exp: "'über' = phía trên (không tiếp xúc bề mặt)." },
+  { id: "b_m6", q: "Der Sessel steht ___ dem Bett und dem Schrank.", opts: ["neben", "hinter", "zwischen", "vor"], ans: 2, exp: "'zwischen A und B' = ở giữa A và B." },
+  { id: "b_m7", q: "Norbert sucht den Schlüssel unter ___ Stühlen. (Plural)", opts: ["die", "der", "dem", "den"], ans: 3, exp: "Dativ Plural: 'den' + danh từ thêm '-n' → unter den Stühlen." },
+  { id: "b_m8", q: "Die Lampe hängt ___ dem Küchentisch.", opts: ["auf", "unter", "über", "hinter"], ans: 2, exp: "Đèn trần treo phía trên bàn ăn → über dem Küchentisch." },
+  { id: "b_m9", q: "Die Lampe steht ___ dem Fernseher. (phía sau)", opts: ["vor", "hinter", "auf", "in"], ans: 1, exp: "'hinter' = phía sau." },
+  { id: "b_m10", q: "Wo ist der Autoschlüssel? — Er liegt auf ___ Boden. (der Boden)", opts: ["den", "der", "dem", "das"], ans: 2, exp: "auf + Dativ maskulin (der Boden) → auf dem Boden." }
+];
+
+const P5B_FILL = [
+  { id: "b_f1", prompt: "Der Fernseher steht unter ___ (das) Fenster.", ans: ["dem"], hint: "Dativ neutrum: dem" },
+  { id: "b_f2", prompt: "Die Gitarre hängt an ___ (die) Wand.", ans: ["der"], hint: "Dativ feminin: der" },
+  { id: "b_f3", prompt: "Zwei Bücher liegen ___ ___ (trên cái) Tisch. (der Tisch)", ans: ["auf dem"], hint: "auf + Dativ maskulin" },
+  { id: "b_f4", prompt: "Die Lampe steht hinter ___ (der) Fernseher.", ans: ["dem"], hint: "Dativ maskulin: dem" },
+  { id: "b_f5", prompt: "Der Sessel steht vor ___ (der) Fernseher.", ans: ["dem"], hint: "Dativ maskulin: dem" },
+  { id: "b_f6", prompt: "Der Herd steht neben ___ (der) Kühlschrank.", ans: ["dem"], hint: "Dativ maskulin: dem" },
+  { id: "b_f7", prompt: "Der Tisch steht zwischen ___ (die - Plural) Stühlen.", ans: ["den"], hint: "Dativ Plural: den" },
+  { id: "b_f8", prompt: "Norbert sucht ___ (trong = in dem) Bücherregal.", ans: ["im"], hint: "in + dem = im" },
+  { id: "b_f9", prompt: "Das Foto liegt auf ___ (das) Sofa.", ans: ["dem"], hint: "Dativ neutrum: dem" },
+  { id: "b_f10", prompt: "Die Stühle ___ (đứng - stehen) in der Küche.", ans: ["stehen"], hint: "Plural của stehen" }
+];
+
+const P5B_SATZBAU = [
+  { id: "b_s1", words: ["Der", "Schrank", "steht", "neben", "der", "Tür."], ans: "Der Schrank steht neben der Tür." },
+  { id: "b_s2", words: ["Das", "Bücherregal", "hängt", "über", "der", "Gitarre."], ans: "Das Bücherregal hängt über der Gitarre." },
+  { id: "b_s3", words: ["Zwei", "Bücher", "liegen", "auf", "dem", "Tisch."], ans: "Zwei Bücher liegen auf dem Tisch." },
+  { id: "b_s4", words: ["Der", "Herd", "steht", "neben", "dem", "Kühlschrank."], ans: "Der Herd steht neben dem Kühlschrank." },
+  { id: "b_s5", words: ["Liegt", "mein", "Kugelschreiber", "auf", "dem", "Boden?"], ans: "Liegt mein Kugelschreiber auf dem Boden?" }
+];
+
+const P5B_TRANSLATE = [
+  { id: "b_t1", vi: "Cái tivi đứng dưới cửa sổ.", ans: ["Der Fernseher steht unter dem Fenster."], kw: ["fernseher", "steht", "unter dem fenster"] },
+  { id: "b_t2", vi: "Cây đàn ghi-ta treo trên tường.", ans: ["Die Gitarre hängt an der Wand."], kw: ["gitarre", "hängt", "an der wand"] },
+  { id: "b_t3", vi: "Cái ghế bành đứng giữa cái giường và cái tủ.", ans: ["Der Sessel steht zwischen dem Bett und dem Schrank."], kw: ["sessel", "zwischen dem bett und dem schrank"] }
+];
+
+// ============================================================================
+// 4. MODULE 5 DATA — 5C (25 ITEMS)
+// ============================================================================
+const P5C_MCQ = [
+  { id: "c_m1", q: "Heidelberg ist die richtige Stadt für ___! (ich)", opts: ["ich", "mir", "mich", "mein"], ans: 2, exp: "Giới từ 'für' luôn đi với Akkusativ → ich thành 'mich'." },
+  { id: "c_m2", q: "Für ___ ist die Arbeit sehr wichtig. (Pablo = er)", opts: ["er", "ihm", "ihn", "sein"], ans: 2, exp: "für + Akkusativ của 'er' là 'ihn'." },
+  { id: "c_m3", q: "Für ___ haben wir immer Platz! (du)", opts: ["du", "dir", "dich", "dein"], ans: 2, exp: "für + Akkusativ của 'du' là 'dich'." },
+  { id: "c_m4", q: "Sind Sehenswürdigkeiten für ___ wichtig? (ihr)", opts: ["ihr", "euch", "uns", "sie"], ans: 1, exp: "für + Akkusativ của 'ihr' là 'euch'." },
+  { id: "c_m5", q: "Nein, sie sind für ___ nicht wichtig. (wir)", opts: ["wir", "uns", "euch", "mich"], ans: 1, exp: "für + Akkusativ của 'wir' là 'uns'." },
+  { id: "c_m6", q: "Thành phố nào nằm bên sông Donau và có cung điện Schloss Schönbrunn?", opts: ["Berlin", "Zürich", "Wien", "Heidelberg"], ans: 2, exp: "Wien (Áo): 1.750.000 dân, sông Donau, Schloss Schönbrunn, Stephansdom." },
+  { id: "c_m7", q: "Thành phố nào có 3.500.000 dân và nằm bên sông Spree?", opts: ["Berlin", "Wien", "Zürich", "Mannheim"], ans: 0, exp: "Berlin: 3,5 Millionen Einwohner, Fluss Spree, Museumsinsel, Brandenburger Tor." },
+  { id: "c_m8", q: "Số '390.000' (dân số Zürich) đọc bằng tiếng Đức là gì?", opts: ["dreihundertneuntausend", "dreihundertneunzigtausend", "dreitausendneunhundert", "drei Millionen neunzigtausend"], ans: 1, exp: "390.000 = dreihundertneunzigtausend." },
+  { id: "c_m9", q: "Số '3.500.000' có thể đọc là '3,5 Millionen' hoặc:", opts: ["dreieinhalb Millionen", "drei Millionen fünf", "fünfunddreißig Millionen", "dreihundertfünfzigtausend"], ans: 0, exp: "3,5 Millionen = dreieinhalb Millionen." },
+  { id: "c_m10", q: "Die Kinder mögen Heidelberg. Für ___ sind die Kinos und Sportplätze wichtig. (Plural)", opts: ["ihnen", "euch", "sie", "ihn"], ans: 2, exp: "Akkusativ của 'sie' (số nhiều) vẫn là 'sie'." }
+];
+
+const P5C_FILL = [
+  { id: "c_f1", prompt: "Julia mag Heidelberg. Für ___ (Julia) sind die Altstadt und die Sehenswürdigkeiten wichtig.", ans: ["sie"], hint: "Akkusativ của sie (cô ấy)" },
+  { id: "c_f2", prompt: "Pablo mag Heidelberg. Für ___ (Pablo) ist die Arbeit wichtig.", ans: ["ihn"], hint: "Akkusativ của er" },
+  { id: "c_f3", prompt: "Ines und Raul mögen Heidelberg. Für ___ (die Kinder) sind die Kinos wichtig.", ans: ["sie"], hint: "Akkusativ của sie (họ)" },
+  { id: "c_f4", prompt: "Das ist meine Stadt, das ist die Stadt für ___ (ich).", ans: ["mich"], hint: "Akkusativ của ich" },
+  { id: "c_f5", prompt: "Es ist nicht deine Stadt, nicht die Stadt für ___ (du).", ans: ["dich"], hint: "Akkusativ của du" },
+  { id: "c_f6", prompt: "Gibt es die Stadt für dich und mich, gibt es die Stadt für ___ (wir)?", ans: ["uns"], hint: "Akkusativ của wir" },
+  { id: "c_f7", prompt: "Ist Heidelberg die richtige Stadt für ___ (ihr)?", ans: ["euch"], hint: "Akkusativ của ihr" },
+  { id: "c_f8", prompt: "Für ___ (Sie - lịch sự) ist ein ruhiger Park sehr wichtig, Herr Müller.", ans: ["Sie"], hint: "Akkusativ của Sie vẫn viết hoa: Sie" },
+  { id: "c_f9", prompt: "Das Kind mag den Park. Für ___ (das Kind = es) ist der Spielplatz toll.", ans: ["es"], hint: "Akkusativ của es là es" }
+];
+
+const P5C_FEHLER = [
+  { id: "c_fs1", buggy: "Für ihm ist die Arbeit sehr wichtig.", ans: ["Für ihn ist die Arbeit sehr wichtig."], hint: "'für' đi với Akkusativ → đổi 'ihm' thành 'ihn'." },
+  { id: "c_fs2", buggy: "Die Bücher liegen auf den Tisch.", ans: ["Die Bücher liegen auf dem Tisch."], hint: "Wo? + auf + Dativ maskulin → 'auf dem Tisch'." },
+  { id: "c_fs3", buggy: "Sie kann nicht fahren, denn ist ihr Fahrrad weg.", ans: ["Sie kann nicht fahren, denn ihr Fahrrad ist weg."], hint: "Sau 'denn' (vị trí 0) không đảo ngữ → S + V." },
+  { id: "c_fs4", buggy: "Norbert sucht unter den Stühle.", ans: ["Norbert sucht unter den Stühlen."], hint: "Dativ Plural phải thêm '-n' vào danh từ → 'Stühlen'." }
+];
+
+const P5C_TRANSLATE = [
+  { id: "c_t1", vi: "Đối với tôi, một căn hộ ở trung tâm rất quan trọng.", ans: ["Für mich ist eine Wohnung im Zentrum sehr wichtig."], kw: ["für mich", "wohnung", "zentrum", "wichtig"] },
+  { id: "c_t2", vi: "Heidelberg có 175.000 cư dân và nằm bên sông Neckar.", ans: ["Heidelberg hat 175.000 Einwohner und liegt am Neckar.", "Heidelberg hat 175000 Einwohner und liegt am Neckar."], kw: ["heidelberg", "einwohner", "neckar"] }
+];
+
+// ============================================================================
+// 5. MODULE 6 DATA — READING (2 TEXTS x 6 Q) & WRITING (2 TASKS)
+// ============================================================================
+const READING_TEXTS = [
+  {
+    id: "rd1",
+    title: "Bài đọc 1 (5A): Das alles kann Ihr GPS ...",
+    text: "Bea Schröder muss einkaufen. Ihr Fahrrad steht vor dem Supermarkt. Es ist ganz neu. Nach einer halben Stunde will Frau Schröder nach Hause fahren. Doch ihr Fahrrad ist weg. Bea Schröder ist aber nicht nervös. Sie weiß, ihr Fahrrad steht in einer Straße hinter der Post. Denn an ihrem Fahrrad ist ein GPS-Sender. Schon bald kann die Polizei das Fahrrad zurückholen. — „Ich mag das Ding nicht, es ist schrecklich!“ Manuela ist wütend. Sie ist 14 Jahre alt und möchte mit ihren Freunden ausgehen. Doch sie muss ihr GPS-Handy mitnehmen und es auch einschalten. Denn dann können ihre Eltern sehen, wo sie ist. Experten meinen: „Zu viel Kontrolle ist schlecht. Kinder brauchen auch Freiheit.“ — Günter Möller steht vor einer roten Ampel und wartet. Er trägt einen MP3-Player. Er will in der Apotheke Tabletten kaufen. „Rosenapotheke“, sagt Günter laut. Er geht los: Zuerst geradeaus, dann nach rechts, dann nach links. Richtig: Links neben dem Supermarkt ist die Apotheke. Günter Möller ist blind, er kann nicht sehen. In seinem MP3-Player ist ein GPS, das GPS beschreibt den Weg.",
+    questions: [
+      { q: "1. Chiếc xe đạp mới của bà Bea Schröder bị mất khi đỗ trước siêu thị.", ans: 0, ev: "Ihr Fahrrad steht vor dem Supermarkt. Es ist ganz neu.", exp: "Xe đạp mới đỗ trước siêu thị và sau nửa tiếng thì biến mất." },
+      { q: "2. Bà Bea Schröder rất hoảng loạn vì không biết xe đạp ở đâu.", ans: 1, ev: "Bea Schröder ist aber nicht nervös. Sie weiß, ihr Fahrrad steht in einer Straße hinter der Post.", exp: "Bà không hề lo lắng vì có bộ phát GPS gắn trên xe." },
+      { q: "3. Manuela 14 tuổi và rất thích mang theo chiếc điện thoại có GPS.", ans: 1, ev: "„Ich mag das Ding nicht, es ist schrecklich!“ Manuela ist wütend.", exp: "Manuela rất tức giận và ghét thiết bị đó." },
+      { q: "4. Các chuyên gia cho rằng kiểm soát quá mức là không tốt cho trẻ em.", ans: 0, ev: "Experten meinen: „Zu viel Kontrolle ist schlecht. Kinder brauchen auch Freiheit.“", exp: "Đúng với ý kiến chuyên gia trong bài." },
+      { q: "5. Ông Günter Möller muốn đến bưu điện để gửi thư.", ans: 1, ev: "Er will in der Apotheke Tabletten kaufen.", exp: "Ông muốn đến hiệu thuốc (Rosenapotheke) mua thuốc." },
+      { q: "6. GPS trong máy MP3 giúp ông Günter chỉ đường vì ông bị mù.", ans: 0, ev: "Günter Möller ist blind, er kann nicht sehen. In seinem MP3-Player ist ein GPS, das GPS beschreibt den Weg.", exp: "Chính xác." }
+    ]
+  },
+  {
+    id: "rd2",
+    title: "Bài đọc 2 (5C): E-Mail von Julia aus Heidelberg",
+    text: "Hallo Brigitta, ja, Heidelberg ist die richtige Stadt für uns, und besonders für mich. Du weißt, ich mag keine Großstädte. Heidelberg hat 175.000 Einwohner, das finde ich genau richtig. Die Altstadt ist sehr schön, sie liegt direkt am Neckar. Im Zentrum gibt es viele Sehenswürdigkeiten, wie zum Beispiel die alte Brücke. Sie ist 800 Jahre alt. Ich denke, auch Pablo ist zufrieden. Du weißt, für ihn ist die Arbeit sehr wichtig und seine Stelle hier ist sehr interessant. Auch Ines und Raul finden es schön hier. Die Sehenswürdigkeiten in der Altstadt sind für sie nicht so wichtig, aber die Kinos, Geschäfte, Sportplätze und Schwimmbäder. Für Raul ist Fußball sehr wichtig, er hat dreimal in der Woche Training. Ines kennt schon ihre Lieblingsgeschäfte. Die Wohnung ist sehr schön. Sie ist nicht sehr groß, aber für uns groß genug. Und sie hat auch einen Balkon! Wir brauchen noch eine Waschmaschine, die Möbel haben wir schon. Liebe Grüße, Julia.",
+    questions: [
+      { q: "1. Julia rất thích sống ở những siêu đô thị lớn (Großstädte).", ans: 1, ev: "Du weißt, ich mag keine Großstädte.", exp: "Julia không thích các thành phố quá lớn." },
+      { q: "2. Khu phố cổ Heidelberg nằm ngay bên sông Neckar và có cây cầu cổ 800 năm tuổi.", ans: 0, ev: "Die Altstadt ist sehr schön, sie liegt direkt am Neckar. Im Zentrum gibt es viele Sehenswürdigkeiten, wie zum Beispiel die alte Brücke. Sie ist 800 Jahre alt.", exp: "Thông tin chính xác." },
+      { q: "3. Pablo không hài lòng với công việc ở Heidelberg.", ans: 1, ev: "Ich denke, auch Pablo ist zufrieden. Du weißt, für ihn ist die Arbeit sehr wichtig und seine Stelle hier ist sehr interessant.", exp: "Pablo hài lòng vì công việc mới rất thú vị." },
+      { q: "4. Đối với Ines và Raul, các danh lam thắng cảnh ở phố cổ là quan trọng nhất.", ans: 1, ev: "Die Sehenswürdigkeiten in der Altstadt sind für sie nicht so wichtig, aber die Kinos, Geschäfte, Sportplätze und Schwimmbäder.", exp: "Các bé thích rạp phim, cửa hàng, sân thể thao và hồ bơi hơn." },
+      { q: "5. Căn hộ mới của Julia có ban công.", ans: 0, ev: "Und sie hat auch einen Balkon!", exp: "Đúng." },
+      { q: "6. Gia đình Julia vẫn cần mua thêm một chiếc máy giặt.", ans: 0, ev: "Wir brauchen noch eine Waschmaschine, die Möbel haben wir schon.", exp: "Đồ nội thất đã có đủ, chỉ cần thêm máy giặt." }
+    ]
+  }
+];
+
+const WRITING_TASKS = [
+  {
+    id: "wr1",
+    title: "Đề 1 (Einstieg): So wohnen wir — Nơi ở, gia đình & bạn bè",
+    prompt: "Viết một đoạn văn (45–60 từ) theo mẫu của Carmen (trang 37): Bạn sống ở đâu, căn hộ/nhà thế nào, gia đình và bạn thân sống ở đâu và bạn gặp họ bao lâu một lần?",
+    checklist: ["Nơi ở & loại nhà (Ich wohne in... Dort habe ich eine Wohnung / ein Haus)", "Mô tả nhà (Sie/Es ist klein/groß, aber schön/ruhig)", "Gia đình & tần suất thăm (Meine Eltern wohnen in... Ich besuche sie...)", "Bạn bè & hoạt động (Meine Freundin / Meinen Freund treffe ich...)"],
+    sample: "Ich wohne in Ho-Chi-Minh-Stadt. Dort habe ich eine Wohnung. Sie ist nicht sehr groß, aber sie ist hell und schön. Meine Eltern wohnen in Da Nang. Sie haben ein Haus mit Garten. Leider kann ich sie nur drei- oder viermal im Jahr besuchen. Meinen Freund Nam treffe ich immer am Wochenende, denn er wohnt auch hier.",
+    sampleVi: "Tôi sống ở TP. Hồ Chí Minh. Ở đó tôi có một căn hộ. Nó không lớn lắm nhưng sáng sủa và đẹp. Bố mẹ tôi sống ở Đà Nẵng. Họ có một ngôi nhà có vườn. Tiếc là tôi chỉ có thể thăm họ 3 hoặc 4 lần một năm. Bạn tôi Nam thì tôi gặp vào mỗi cuối tuần vì cậu ấy cũng sống ở đây."
+  },
+  {
+    id: "wr2",
+    title: "Đề 2 (5B & 5C): Căn phòng & Thành phố yêu thích của tôi",
+    prompt: "Viết một đoạn văn (50–70 từ) mô tả vị trí đồ đạc trong phòng bạn và những gì quan trọng đối với bạn ở thành phố (dùng giới từ Dativ, stehen/liegen/hängen, denn, für + Akkusativ).",
+    checklist: ["Ít nhất 3 giới từ Dativ (im, in der, auf dem, neben, unter, über, an der...)", "Dùng đúng động từ vị trí (steht, liegt, hängt)", "Dùng liên từ denn (vị trí 0)", "Dùng cấu trúc für mich / für uns ist/sind ... wichtig"],
+    sample: "Das ist mein Wohnzimmer. Der Schrank steht links neben der Tür und das Sofa steht vor dem Fenster. Auf dem Tisch liegen meine Bücher. Über dem Tisch hängt eine schöne Lampe. Ich liebe meine Stadt, denn hier gibt es viele Parks und Cafés. Für mich sind gute Restaurants und schnelle Busse sehr wichtig.",
+    sampleVi: "Đây là phòng khách của tôi. Cái tủ đứng bên trái cạnh cửa và ghế sô-pha đứng trước cửa sổ. Trên bàn có những quyển sách của tôi. Phía trên bàn treo một cái đèn đẹp. Tôi yêu thành phố của mình vì ở đây có nhiều công viên và quán cà phê. Đối với tôi, những nhà hàng ngon và xe buýt nhanh rất quan trọng."
+  }
+];
+
+// ============================================================================
+// 6. STATE & PERSISTENCE
+// ============================================================================
+const STORAGE_KEY = "motive_a1_lektion5_master_v1";
+
+let state = {
+  completed: {},
+  attempts: 0,
+  correctTotal: 0,
+  vocabKnown: {},
+  fehlerbuch: [],
+  writingDrafts: {},
+  examHistory: []
+};
+
+let currentView = "theory";
+let subTabs = { vocab: "list", part5a: "mcq", part5b: "mcq", part5c: "mcq", readwrite: "lesen", exam: "test" };
+let lastFocusedInput = null;
+let pendingModalAction = null;
+
+document.addEventListener("focusin", (e) => {
+  if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) {
+    lastFocusedInput = e.target;
+  }
+});
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) state = { ...state, ...JSON.parse(raw) };
+  } catch (e) {}
+}
+
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  updateSidebarStats();
+}
+
+function recordResult(id, isCorrect, fehlerObj = null) {
+  state.attempts++;
+  if (isCorrect) {
+    state.correctTotal++;
+    state.completed[id] = true;
+  } else if (fehlerObj) {
+    const idx = state.fehlerbuch.findIndex(f => f.id === id);
+    if (idx >= 0) state.fehlerbuch[idx] = fehlerObj;
+    else state.fehlerbuch.unshift(fehlerObj);
+  }
+  saveState();
+}
+
+function removeFehler(id) {
+  state.fehlerbuch = state.fehlerbuch.filter(f => f.id !== id);
+  saveState();
+}
+
+function getTotalTrackable() {
+  // 5A: 28, 5B: 28, 5C: 25, Reading: 12 -> 93
+  return P5A_MCQ.length + P5A_FILL.length + P5A_DENN.length + P5A_SATZBAU.length +
+         P5B_MCQ.length + P5B_FILL.length + P5B_SATZBAU.length + P5B_TRANSLATE.length +
+         P5C_MCQ.length + P5C_FILL.length + P5C_FEHLER.length + P5C_TRANSLATE.length + 12;
+}
+
+function updateSidebarStats() {
+  const total = getTotalTrackable();
+  const done = Object.keys(state.completed).length;
+  const pct = Math.min(100, Math.round((done / total) * 100));
+  const acc = state.attempts > 0 ? Math.round((state.correctTotal / state.attempts) * 100) : 0;
+
+  document.getElementById("sb-pct").textContent = pct + "%";
+  document.getElementById("sb-bar").style.width = pct + "%";
+  document.getElementById("sb-done").textContent = `${done}/${total}`;
+  document.getElementById("sb-acc").textContent = acc + "%";
+  document.getElementById("sb-err").textContent = state.fehlerbuch.length;
+
+  const badge = document.getElementById("fehler-badge");
+  if (state.fehlerbuch.length > 0) {
+    badge.textContent = state.fehlerbuch.length;
+    badge.classList.remove("hidden");
+  } else {
+    badge.classList.add("hidden");
+  }
+}
+
+// ============================================================================
+// 7. UI UTILITIES
+// ============================================================================
+function toggleSidebar(open) {
+  document.getElementById("sidebar").classList.toggle("open", open);
+  document.getElementById("sb-backdrop").classList.toggle("open", open);
+}
+
+let toastTimer = null;
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove("show"), 2300);
+}
+
+function insertGermanChar(ch) {
+  if (lastFocusedInput && document.body.contains(lastFocusedInput)) {
+    const s = lastFocusedInput.selectionStart ?? lastFocusedInput.value.length;
+    const e = lastFocusedInput.selectionEnd ?? lastFocusedInput.value.length;
+    const v = lastFocusedInput.value;
+    lastFocusedInput.value = v.slice(0, s) + ch + v.slice(e);
+    lastFocusedInput.focus();
+    lastFocusedInput.selectionStart = lastFocusedInput.selectionEnd = s + ch.length;
+    lastFocusedInput.dispatchEvent(new Event("input", { bubbles: true }));
+  } else {
+    const ta = document.createElement("textarea");
+    ta.value = ch;
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); showToast(`Đã sao chép "${ch}"`); } catch (err) {}
+    document.body.removeChild(ta);
+  }
+}
+
+function openModal(action) {
+  pendingModalAction = action;
+  const t = document.getElementById("modal-title");
+  const b = document.getElementById("modal-body");
+  if (action === "resetAll") {
+    t.textContent = "Đặt lại toàn bộ tiến độ?";
+    b.textContent = "Mọi tiến độ luyện tập, từ vựng đã thuộc, sổ lỗi sai và lịch sử đề thi sẽ bị xóa khỏi trình duyệt này.";
+  } else if (action === "clearFehler") {
+    t.textContent = "Xóa toàn bộ Sổ lỗi sai?";
+    b.textContent = "Tất cả các câu sai đang lưu trong Fehlerbuch sẽ bị xóa sạch.";
+  }
+  document.getElementById("modal").classList.add("open");
+}
+
+function closeModal() { document.getElementById("modal").classList.remove("open"); pendingModalAction = null; }
+
+function executeModalAction() {
+  if (pendingModalAction === "resetAll") {
+    state = { completed: {}, attempts: 0, correctTotal: 0, vocabKnown: {}, fehlerbuch: [], writingDrafts: {}, examHistory: [] };
+    saveState();
+    showToast("Đã đặt lại toàn bộ tiến độ!");
+    navigate("theory");
+  } else if (pendingModalAction === "clearFehler") {
+    state.fehlerbuch = [];
+    saveState();
+    showToast("Đã xóa toàn bộ Sổ lỗi sai!");
+    renderExamAndFehler();
+  }
+  closeModal();
+}
+
+function norm(s) { return s.trim().replace(/\s+/g, " ").toLowerCase(); }
+function normNoPunct(s) { return s.trim().replace(/[.!?]+$/, "").replace(/\s+/g, " ").toLowerCase(); }
+
+// ============================================================================
+// 8. NAVIGATION
+// ============================================================================
+const VIEW_META = {
+  theory: { t: "1. Lý thuyết, Công thức & Redemittel", s: "Motive A1 – Lektion 5: Dativ, 9 giới từ, wissen/tragen, denn & für + Akkusativ" },
+  vocab: { t: "2. Kho 60 Từ vựng & Flashcards 3D", s: "4 nhóm từ chuẩn Lektion 5 • Flashcards 3D • Mini-game der/das/die" },
+  part5a: { t: "3. Luyện 5A – Định hướng, wissen, denn & im/in der (28 bài)", s: "10 Trắc nghiệm • 10 Điền từ • 5 Nối câu denn • 3 Satzbau" },
+  part5b: { t: "4. Luyện 5B – Nội thất, 9 Giới từ Dativ & stehen/liegen/hängen (28 bài)", s: "10 Trắc nghiệm • 10 Điền từ • 5 Satzbau • 3 Dịch Việt–Đức" },
+  part5c: { t: "5. Luyện 5C – für + Akkusativ, Đại từ Akkusativ & Số lớn (25 bài)", s: "10 Trắc nghiệm • 9 Điền đại từ • 4 Sửa lỗi • 2 Dịch Việt–Đức" },
+  readwrite: { t: "6. Đọc hiểu & Viết Lektion 5", s: "GPS im Alltag & Heidelberg E-Mail • Viết có nhận diện cấu trúc tự động" },
+  exam: { t: "7. Đề thi tổng hợp (40 câu) & Sổ lỗi sai", s: "30 phút • Thang điểm 100 • Ôn lại câu sai trực tiếp" }
+};
+
+function navigate(view) {
+  currentView = view;
+  toggleSidebar(false);
+  document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.nav === view));
+  document.getElementById("topbar-title").textContent = VIEW_META[view].t;
+  document.getElementById("topbar-sub").textContent = VIEW_META[view].s;
+
+  if (view === "theory") renderTheory();
+  else if (view === "vocab") renderVocab();
+  else if (view === "part5a") renderPart5A();
+  else if (view === "part5b") renderPart5B();
+  else if (view === "part5c") renderPart5C();
+  else if (view === "readwrite") renderReadWrite();
+  else if (view === "exam") renderExamAndFehler();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+// ============================================================================
+// 9. MODULE 1 — THEORY, SVG 9 PREPOSITIONS, 4 TRAPS & REDEMITTEL
+// ============================================================================
+function renderTheory() {
+  const preps = [
+    { w: "in", vi: "ở trong", svg: `<rect x="18" y="16" width="34" height="32" rx="4" fill="#cbd5e1" stroke="#475569" stroke-width="2"/><circle cx="35" cy="32" r="7" fill="#dc2626"/>` },
+    { w: "auf", vi: "ở trên (chạm)", svg: `<rect x="18" y="26" width="34" height="24" rx="4" fill="#cbd5e1" stroke="#475569" stroke-width="2"/><circle cx="35" cy="19" r="7" fill="#dc2626"/>` },
+    { w: "über", vi: "phía trên (hở)", svg: `<rect x="18" y="30" width="34" height="22" rx="4" fill="#cbd5e1" stroke="#475569" stroke-width="2"/><circle cx="35" cy="13" r="7" fill="#dc2626"/>` },
+    { w: "unter", vi: "ở dưới", svg: `<rect x="18" y="10" width="34" height="22" rx="4" fill="#cbd5e1" stroke="#475569" stroke-width="2"/><circle cx="35" cy="44" r="7" fill="#dc2626"/>` },
+    { w: "vor", vi: "ở phía trước", svg: `<rect x="22" y="12" width="30" height="26" rx="4" fill="#cbd5e1" stroke="#475569" stroke-width="2"/><circle cx="24" cy="42" r="7" fill="#dc2626"/>` },
+    { w: "hinter", vi: "ở phía sau", svg: `<circle cx="46" cy="20" r="7" fill="#dc2626"/><rect x="16" y="20" width="32" height="26" rx="4" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>` },
+    { w: "neben", vi: "ở bên cạnh", svg: `<rect x="10" y="18" width="28" height="28" rx="4" fill="#cbd5e1" stroke="#475569" stroke-width="2"/><circle cx="54" cy="34" r="7" fill="#dc2626"/>` },
+    { w: "an", vi: "sát / áp vào", svg: `<rect x="16" y="18" width="28" height="28" rx="4" fill="#cbd5e1" stroke="#475569" stroke-width="2"/><circle cx="51" cy="32" r="7" fill="#dc2626"/>` },
+    { w: "zwischen", vi: "ở giữa", svg: `<rect x="6" y="20" width="18" height="24" rx="3" fill="#cbd5e1" stroke="#475569" stroke-width="2"/><circle cx="35" cy="32" r="7" fill="#dc2626"/><rect x="46" y="20" width="18" height="24" rx="3" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>` }
+  ];
+
+  document.getElementById("app-main").innerHTML = `
+    <div class="fade-in">
+      <!-- 1. Dativ Table -->
+      <div class="card" style="border-top:4px solid var(--accent)">
+        <div class="card-title">1. Mạo từ xác định ở Cách 3 (Dativ) — Trả lời câu hỏi "Wo?"</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Giống (Genus)</th><th>Nominativ</th><th>Dativ (sau giới từ Wo?)</th><th>Rút gọn thường gặp</th></tr></thead>
+            <tbody>
+              <tr><td class="g-der">Maskulin (der)</td><td><span class="g-der">der</span> Stuhl / Supermarkt</td><td><span class="g-der">dem</span> Stuhl / Supermarkt</td><td>in dem = <b>im</b> | an dem = <b>am</b></td></tr>
+              <tr><td class="g-das">Neutrum (das)</td><td><span class="g-das">das</span> Regal / Hotel</td><td><span class="g-das">dem</span> Regal / Hotel</td><td>in dem = <b>im</b> | an dem = <b>am</b></td></tr>
+              <tr><td class="g-die">Feminin (die)</td><td><span class="g-die">die</span> Lampe / Apotheke</td><td><span class="g-die">der</span> Lampe / Apotheke</td><td>in der / an der (không rút gọn)</td></tr>
+              <tr><td class="g-pl">Plural (die)</td><td><span class="g-pl">die</span> Stühle / Fotos</td><td><span class="g-pl">den</span> Stühle<span class="kw">n</span> / Fotos</td><td>Thêm <b>-n</b> (trừ đuôi <b>-n, -s</b>)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 2. 9 Prepositions Visual SVG -->
+      <div class="card">
+        <div class="card-title">2. Sơ đồ 9 giới từ vị trí (Wo? + Dativ) & Động từ stehen / liegen / hängen</div>
+        <div class="prep-grid">
+          ${preps.map(p => `
+            <div class="prep-card">
+              <svg width="70" height="58" viewBox="0 0 70 58">${p.svg}</svg>
+              <div class="prep-word">${p.w}</div>
+              <div class="prep-vi">${p.vi}</div>
+            </div>
+          `).join("")}
+        </div>
+        <div class="formula-box">
+          • <b>stehen</b> (đứng thẳng): <i>Der Schrank <b>steht</b> neben der Tür. Der Fernseher <b>steht</b> unter dem Fenster.</i><br/>
+          • <b>liegen</b> (nằm ngang): <i>Zwei Bücher <b>liegen</b> auf dem Tisch. Der Teppich <b>liegt</b> auf dem Boden.</i><br/>
+          • <b>hängen</b> (treo trên tường/trần): <i>Die Gitarre <b>hängt</b> an der Wand. Die Lampe <b>hängt</b> über dem Tisch.</i>
+        </div>
+      </div>
+
+      <!-- 3. wissen, tragen & denn -->
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-bottom:18px">
+        <div class="card" style="margin-bottom:0">
+          <div class="card-title">3. Chia động từ wissen & tragen</div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Ngôi</th><th>wissen (biết)</th><th>tragen (đeo/mang)</th></tr></thead>
+              <tbody>
+                <tr><td>ich</td><td><span class="kw">weiß</span></td><td>trage</td></tr>
+                <tr><td>du</td><td><span class="kw">weißt</span></td><td><span class="kw">trägst</span></td></tr>
+                <tr><td>er/es/sie</td><td><span class="kw">weiß</span></td><td><span class="kw">trägt</span></td></tr>
+                <tr><td>wir / sie/Sie</td><td>wissen</td><td>tragen</td></tr>
+                <tr><td>ihr</td><td>wisst</td><td>tragt</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:0">
+          <div class="card-title">4. Liên từ denn (bởi vì) — Vị trí 0</div>
+          <p style="font-size:14px;margin-bottom:10px">Liên từ <b>denn</b> nối 2 mệnh đề chính, đứng ở <b>Vị trí 0</b> nên <b>KHÔNG đảo động từ</b> (trật tự sau <i>denn</i> vẫn là Chủ ngữ + Động từ ở vị trí 2):</p>
+          <div class="formula-box">
+            [Mệnh đề 1], <span class="kw">denn</span> + [Chủ ngữ] + [Động từ (Vị trí 2)] + ...
+          </div>
+          <p style="font-size:13.5px;margin-top:8px">
+            • <i>Bea Schröder kann nicht nach Hause fahren, <span class="kw">denn</span> ihr Fahrrad <b>ist</b> nicht mehr da.</i><br/>
+            • <i>Günter braucht das GPS, <span class="kw">denn</span> er <b>kann</b> nicht sehen.</i>
+          </p>
+        </div>
+      </div>
+
+      <!-- 5. für + Akkusativ & Numbers -->
+      <div class="card">
+        <div class="card-title">5. Giới từ für + Akkusativ, Đại từ Akkusativ & Số lớn</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Nominativ</th><th>ich</th><th>du</th><th>er</th><th>sie</th><th>es</th><th>wir</th><th>ihr</th><th>sie</th><th>Sie</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Akkusativ (sau für)</strong></td><td class="kw">mich</td><td class="kw">dich</td><td class="kw">ihn</td><td>sie</td><td>es</td><td class="kw">uns</td><td class="kw">euch</td><td>sie</td><td>Sie</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="formula-box" style="margin-top:12px">
+          • <b>für + Akkusativ:</b> <i>Für <b>mich</b> ist die Altstadt wichtig. Für <b>ihn</b> (Pablo) ist die Arbeit wichtig.</i><br/>
+          • <b>Số lớn:</b> 390.000 = <i>dreihundertneunzigtausend</i> | 1.750.000 = <i>eine Million siebenhundertfünfzigtausend</i> | 3.500.000 = <i>3,5 Millionen (dreieinhalb Millionen)</i>.
+        </div>
+      </div>
+
+      <!-- 4 Traps -->
+      <div class="trap-box">
+        <div class="card-title" style="color:#92400e">⚠️ 4 Bẫy hay sai ở Lektion 5</div>
+        <div class="trap-item"><strong>Bẫy 1 — Quên thêm -n ở Dativ Plural:</strong> ❌ <i>unter den Stühle</i> → ✅ <b>unter den Stühlen</b> (trừ danh từ tận cùng bằng -s/-n như <i>den Fotos</i>).</div>
+        <div class="trap-item"><strong>Bẫy 2 — Nhầm im vs in der:</strong> <i>in dem = <b>im</b></i> (dùng cho der/das: im Park, im Hotel) ≠ <b>in der</b> (dùng cho die: in der Post, in der Apotheke).</div>
+        <div class="trap-item"><strong>Bẫy 3 — Đảo động từ sai sau denn:</strong> ❌ <i>..., denn ist er blind.</i> → ✅ <b>..., denn er ist blind.</b></div>
+        <div class="trap-item"><strong>Bẫy 4 — Dùng Dativ (ihm/mir/dir) sau für:</strong> ❌ <i>Für ihm / Für mir</i> → ✅ <b>Für ihn / Für mich / Für dich</b> (vì <i>für</i> luôn đi với Akkusativ).</div>
+      </div>
+
+      <!-- Redemittel -->
+      <div class="card">
+        <div class="card-title">💬 Bảng Redemittel trọng tâm Lektion 5</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Tình huống</th><th>Mẫu câu tiếng Đức</th><th>Nghĩa tiếng Việt</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Hỏi & chỉ đường</strong></td><td>Entschuldigung, wo ist hier eine Apotheke?<br/>Gehen Sie geradeaus / nach links / nach rechts.<br/>Tut mir leid, das weiß ich nicht. Ich bin hier auch fremd.</td><td>Xin lỗi, hiệu thuốc ở đây chỗ nào ạ?<br/>Đi thẳng / rẽ trái / rẽ phải.<br/>Xin lỗi, tôi không biết. Tôi cũng mới đến đây.</td></tr>
+              <tr><td><strong>Mô tả căn hộ</strong></td><td>Das ist mein Wohnzimmer. Wo ist dein Schrank?<br/>Hier. Er steht neben der Tür.</td><td>Đây là phòng khách của tôi. Tủ của bạn ở đâu?<br/>Ở đây. Nó đứng cạnh cửa.</td></tr>
+              <tr><td><strong>Tìm đồ vật</strong></td><td>Ich suche meinen Kugelschreiber. Liegt er auf dem Tisch?<br/>Nein. — Liegt er auf dem Boden? — Ja, da liegt er.</td><td>Tôi tìm bút bi. Nó có nằm trên bàn không?<br/>Không. — Nó nằm trên sàn à? — Đúng rồi.</td></tr>
+              <tr><td><strong>Đánh giá</strong></td><td>Für mich sind Kinos sehr wichtig. Und für dich?<br/>Auch nicht. / Für mich auch. / Doch, für mich sind sie wichtig.</td><td>Với tôi rạp phim rất quan trọng. Còn bạn?<br/>Tôi cũng không. / Với tôi cũng vậy. / Có chứ...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+// ============================================================================
+// 10. MODULE 2 — 60 VOCABULARY, 3D FLASHCARDS & ARTICLE MINI-GAME
+// ============================================================================
+let vCat = "all";
+let vArt = "all";
+let vSearch = "";
+let fcOrder = VOCAB_DATA.map((_, i) => i);
+let fcIdx = 0;
+let gameScore = 0;
+let gameStreak = 0;
+let gameItem = null;
+
+function renderVocab() {
+  const tab = subTabs.vocab;
+  document.getElementById("app-main").innerHTML = `
+    <div class="fade-in">
+      <div class="tabs">
+        <button class="tab-btn ${tab==='list'?'active':''}" onclick="subTabs.vocab='list';renderVocab()">📋 Danh sách 60 từ</button>
+        <button class="tab-btn ${tab==='fc'?'active':''}" onclick="subTabs.vocab='fc';renderVocab()">🃏 Flashcards 3D</button>
+        <button class="tab-btn ${tab==='game'?'active':''}" onclick="subTabs.vocab='game';renderVocab()">⚡ Mini-game der / das / die</button>
+      </div>
+      <div id="vocab-stage"></div>
+    </div>
+  `;
+  if (tab === "list") renderVocabList();
+  else if (tab === "fc") renderVocabFC();
+  else renderVocabGame();
+}
+
+function getFilteredVocab() {
+  const q = vSearch.trim().toLowerCase();
+  return VOCAB_DATA.filter(v => {
+    const okC = vCat === "all" || v.cat === vCat;
+    const okA = vArt === "all" || v.art === vArt;
+    const okQ = !q || v.word.toLowerCase().includes(q) || v.vi.toLowerCase().includes(q);
+    return okC && okA && okQ;
+  });
+}
+
+function renderVocabList() {
+  const st = document.getElementById("vocab-stage");
+  st.innerHTML = `
+    <div class="card" style="padding:14px">
+      <div style="display:flex;flex-wrap:wrap;gap:8px">
+        <input class="input" style="flex:1;min-width:190px" value="${vSearch}" oninput="vSearch=this.value;drawVocabCards()" placeholder="Tìm từ tiếng Đức hoặc nghĩa tiếng Việt..." />
+        <select class="select" style="width:auto" onchange="vCat=this.value;drawVocabCards()">
+          <option value="all" ${vCat==='all'?'selected':''}>Tất cả 4 nhóm (60)</option>
+          <option value="city" ${vCat==='city'?'selected':''}>Địa điểm thành phố (18)</option>
+          <option value="home" ${vCat==='home'?'selected':''}>Phòng & Nội thất (18)</option>
+          <option value="dir" ${vCat==='dir'?'selected':''}>Chỉ đường & Vị trí (12)</option>
+          <option value="verb" ${vCat==='verb'?'selected':''}>Động từ & Tính từ (12)</option>
+        </select>
+        <select class="select" style="width:auto" onchange="vArt=this.value;drawVocabCards()">
+          <option value="all" ${vArt==='all'?'selected':''}>Mọi giống</option>
+          <option value="der" ${vArt==='der'?'selected':''}>der (Maskulin)</option>
+          <option value="das" ${vArt==='das'?'selected':''}>das (Neutrum)</option>
+          <option value="die" ${vArt==='die'?'selected':''}>die (Feminin)</option>
+        </select>
+      </div>
+    </div>
+    <div id="vocab-cards-grid" class="vocab-grid"></div>
+  `;
+  drawVocabCards();
+}
+
+function drawVocabCards() {
+  const grid = document.getElementById("vocab-cards-grid");
+  if (!grid) return;
+  const items = getFilteredVocab();
+  if (items.length === 0) {
+    grid.innerHTML = `<div class="card" style="grid-column:1/-1;text-align:center;color:var(--muted)">Không tìm thấy từ vựng phù hợp.</div>`;
+    return;
+  }
+  grid.innerHTML = items.map(v => {
+    const known = !!state.vocabKnown[v.id];
+    const pillCls = v.art === "der" ? "art-der" : v.art === "das" ? "art-das" : v.art === "die" ? "art-die" : "art-other";
+    const wordCls = v.art === "der" ? "g-der" : v.art === "das" ? "g-das" : v.art === "die" ? "g-die" : "";
+    return `
+      <div class="vocab-card" style="${known ? 'border-color:#6ee7b7;background:#f0fdf4' : ''}">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+            <span class="art-pill ${pillCls}">${v.art === '—' ? 'Từ loại' : v.art}</span>
+            <button class="btn btn-sm ${known?'btn-ok':'btn-ghost'}" style="padding:3px 8px;font-size:11px" onclick="toggleVocabKnown('${v.id}')">${known?'✓ Đã thuộc':'Đánh dấu'}</button>
+          </div>
+          <div class="${wordCls}" style="font-size:16px">${v.art === '—' ? '' : v.art + ' '}${v.word}</div>
+          ${v.pl !== '—' ? `<div style="font-size:12px;color:var(--muted)">Plural: die ${v.pl}</div>` : ''}
+          <div style="font-size:12.5px;color:var(--muted);font-style:italic;margin-top:6px">"${v.ex}"</div>
+        </div>
+        <div style="margin-top:10px;padding-top:8px;border-top:1px solid var(--border);font-weight:700;font-size:14px">${v.vi}</div>
+      </div>
+    `;
+  }).join("");
+}
+
+function toggleVocabKnown(id) {
+  if (state.vocabKnown[id]) delete state.vocabKnown[id];
+  else state.vocabKnown[id] = true;
+  saveState();
+  if (subTabs.vocab === "list") drawVocabCards();
+  else if (subTabs.vocab === "fc") renderVocabFC();
+}
+
+function renderVocabFC() {
+  const st = document.getElementById("vocab-stage");
+  const list = fcOrder.map(i => VOCAB_DATA[i]);
+  if (fcIdx >= list.length) fcIdx = 0;
+  const v = list[fcIdx];
+  const known = !!state.vocabKnown[v.id];
+  const knownCnt = Object.keys(state.vocabKnown).length;
+  const wordCls = v.art === "der" ? "g-der" : v.art === "das" ? "g-das" : v.art === "die" ? "g-die" : "";
+
+  st.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;max-width:520px;margin:0 auto 10px;font-size:12.5px;font-weight:700;color:var(--muted)">
+      <span>Thẻ ${fcIdx + 1} / ${list.length} • Đã thuộc: <b style="color:var(--ok)">${knownCnt}/60</b></span>
+      <button class="btn btn-ghost btn-sm" onclick="shuffleVocabFC()">🔀 Xáo trộn</button>
+    </div>
+    <div class="perspective" onclick="document.getElementById('vfc-in').classList.toggle('flipped')">
+      <div id="vfc-in" class="flip-inner">
+        <div class="flip-face">
+          <span class="badge ${known?'badge-ok':'badge-blue'}" style="margin-bottom:12px">${known?'✓ Đã thuộc':'Lektion 5'}</span>
+          <div class="${wordCls}" style="font-size:28px;font-weight:800">${v.art === '—' ? '' : v.art + ' '}${v.word}</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:16px">👆 Bấm vào thẻ để xem nghĩa & ví dụ</div>
+        </div>
+        <div class="flip-face flip-back">
+          <div style="font-size:22px;font-weight:800;color:var(--text);margin-bottom:6px">${v.vi}</div>
+          ${v.pl !== '—' ? `<div style="font-size:13.5px;font-weight:700;color:var(--primary);margin-bottom:10px">Plural: die ${v.pl}</div>` : ''}
+          <div style="font-size:13px;color:var(--muted);background:#fff;border:1px solid var(--border);padding:7px 12px;border-radius:8px;font-style:italic">"${v.ex}"</div>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap">
+      <button class="btn btn-ghost" onclick="fcIdx=(fcIdx-1+60)%60;renderVocabFC()">← Trước</button>
+      <button class="btn ${known?'btn-warn':'btn-ok'}" onclick="toggleVocabKnown('${v.id}')">${known?'↺ Ôn lại':'✓ Đã thuộc'}</button>
+      <button class="btn btn-primary" onclick="fcIdx=(fcIdx+1)%60;renderVocabFC()">Tiếp theo →</button>
+    </div>
+  `;
+}
+
+function shuffleVocabFC() {
+  for (let i = fcOrder.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [fcOrder[i], fcOrder[j]] = [fcOrder[j], fcOrder[i]];
+  }
+  fcIdx = 0;
+  renderVocabFC();
+  showToast("Đã xáo trộn 60 thẻ từ vựng!");
+}
+
+function renderVocabGame() {
+  const nouns = VOCAB_DATA.filter(v => v.art === "der" || v.art === "das" || v.art === "die");
+  gameItem = nouns[Math.floor(Math.random() * nouns.length)];
+  document.getElementById("vocab-stage").innerHTML = `
+    <div class="card" style="max-width:460px;margin:0 auto;text-align:center;padding:28px 20px">
+      <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:18px">
+        <span style="color:var(--muted)">Điểm: <b style="color:var(--primary)">${gameScore}</b></span>
+        <span class="badge badge-warn">🔥 Streak: ${gameStreak}</span>
+      </div>
+      <div style="font-size:30px;font-weight:800;color:var(--primary);margin-bottom:4px">${gameItem.word}</div>
+      <div style="font-size:14px;color:var(--muted);margin-bottom:22px">(${gameItem.vi})</div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px">
+        <button class="btn" style="background:#eff6ff;color:var(--der);border:1.5px solid #bfdbfe;font-size:17px;padding:12px" onclick="ansGame('der')">der</button>
+        <button class="btn" style="background:#f0fdf4;color:var(--das);border:1.5px solid #bbf7d0;font-size:17px;padding:12px" onclick="ansGame('das')">das</button>
+        <button class="btn" style="background:#fef2f2;color:var(--die);border:1.5px solid #fecaca;font-size:17px;padding:12px" onclick="ansGame('die')">die</button>
+      </div>
+      <div id="game-fb" style="margin-top:16px;font-weight:700;font-size:14px;min-height:24px"></div>
+    </div>
+  `;
+}
+
+function ansGame(choice) {
+  const fb = document.getElementById("game-fb");
+  if (choice === gameItem.art) {
+    gameScore += 10;
+    gameStreak++;
+    fb.style.color = "var(--ok)";
+    fb.textContent = `✅ Chính xác! ${gameItem.art} ${gameItem.word}`;
+    setTimeout(renderVocabGame, 650);
+  } else {
+    gameStreak = 0;
+    fb.style.color = "var(--err)";
+    fb.textContent = `❌ Sai rồi! Đáp án đúng: ${gameItem.art} ${gameItem.word}`;
+    setTimeout(renderVocabGame, 1200);
+  }
+}
+
+// ============================================================================
+// 11. SHARED EXERCISE RENDERERS (MCQ, FILL, SATZBAU, TRANSLATE)
+// ============================================================================
+function renderMCQList(list, sourceLabel, container) {
+  container.innerHTML = list.map((q, idx) => {
+    const done = !!state.completed[q.id];
+    return `
+      <div class="card" style="${done ? 'border-color:#6ee7b7' : ''}">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px">
+          <div style="font-weight:700;font-size:15px"><span style="color:var(--accent)">Câu ${idx + 1}:</span> ${q.q}</div>
+          ${done ? '<span class="badge badge-ok">Đã đạt</span>' : ''}
+        </div>
+        <div class="mcq-grid">
+          ${q.opts.map((opt, oi) => `
+            <button class="mcq-opt opt-${q.id}" onclick="handleMCQ('${q.id}', ${oi}, '${sourceLabel}')">
+              <strong style="color:var(--muted);margin-right:6px">${String.fromCharCode(65 + oi)}.</strong> ${opt}
+            </button>
+          `).join("")}
+        </div>
+        <div id="fb-${q.id}" class="feedback"></div>
+      </div>
+    `;
+  }).join("");
+}
+
+function findMCQ(id) { return [...P5A_MCQ, ...P5B_MCQ, ...P5C_MCQ].find(x => x.id === id); }
+
+function handleMCQ(qId, chosenIdx, sourceLabel) {
+  const q = findMCQ(qId);
+  const fb = document.getElementById(`fb-${qId}`);
+  document.querySelectorAll(`.opt-${qId}`).forEach((b, i) => {
+    b.classList.remove("correct", "wrong");
+    if (i === chosenIdx) b.classList.add(i === q.ans ? "correct" : "wrong");
+  });
+
+  const isOk = chosenIdx === q.ans;
+  fb.className = "feedback show " + (isOk ? "ok" : "err");
+  if (isOk) {
+    fb.innerHTML = `<strong>✅ Chính xác!</strong> ${q.exp}`;
+    recordResult(q.id, true);
+  } else {
+    fb.innerHTML = `<strong>❌ Chưa đúng!</strong> Đáp án đúng: <b>${q.opts[q.ans]}</b>. ${q.exp} <div style="font-size:12px;margin-top:4px">(Đã lưu vào Sổ lỗi sai)</div>`;
+    recordResult(q.id, false, {
+      id: q.id, source: sourceLabel, type: "mcq", q: q.q, opts: q.opts, ans: q.ans,
+      userAns: q.opts[chosenIdx], correctText: q.opts[q.ans], exp: q.exp
+    });
+  }
+}
+
+function renderFillList(list, sourceLabel, container, isWide = false) {
+  container.innerHTML = list.map((f, idx) => {
+    const done = !!state.completed[f.id];
+    return `
+      <div class="card" style="${done ? 'border-color:#6ee7b7' : ''}">
+        <div style="display:flex;justify-content:space-between;margin-bottom:8px">
+          <span class="badge badge-blue">Câu ${idx + 1}</span>
+          ${done ? '<span class="badge badge-ok">Đã đạt</span>' : ''}
+        </div>
+        <p style="font-weight:600;font-size:15px;margin-bottom:12px">${f.prompt}</p>
+        <div style="margin-bottom:10px">
+          <input id="inp-${f.id}" class="input" style="${isWide ? '' : 'max-width:340px'}" placeholder="Nhập đáp án..." onkeydown="if(event.key==='Enter') handleFill('${f.id}','${sourceLabel}')" />
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          <button class="btn btn-primary btn-sm" onclick="handleFill('${f.id}','${sourceLabel}')">Kiểm tra</button>
+          <button class="btn btn-ghost btn-sm" onclick="showHint('${f.id}')">💡 Gợi ý</button>
+          <button class="btn btn-warn btn-sm" onclick="revealFill('${f.id}')">👀 Đáp án</button>
+        </div>
+        <div id="fb-${f.id}" class="feedback"></div>
+      </div>
+    `;
+  }).join("");
+}
+
+function findFill(id) {
+  return [...P5A_FILL, ...P5A_DENN, ...P5B_FILL, ...P5C_FILL, ...P5C_FEHLER].find(x => x.id === id);
+}
+
+function handleFill(fId, sourceLabel) {
+  const f = findFill(fId);
+  const inp = document.getElementById(`inp-${fId}`);
+  const fb = document.getElementById(`fb-${fId}`);
+  const val = inp.value.trim();
+  if (!val) { fb.className = "feedback show err"; fb.textContent = "Vui lòng nhập đáp án."; return; }
+
+  const isOk = f.ans.some(a => normNoPunct(a) === normNoPunct(val));
+  inp.classList.toggle("ok", isOk);
+  inp.classList.toggle("err", !isOk);
+
+  fb.className = "feedback show " + (isOk ? "ok" : "err");
+  if (isOk) {
+    fb.innerHTML = `<strong>✅ Chính xác!</strong> Đáp án chuẩn: <b>${f.ans[0]}</b>`;
+    recordResult(f.id, true);
+  } else {
+    fb.innerHTML = `<strong>❌ Chưa đúng.</strong> Gợi ý: ${f.hint}. <span style="font-size:12px">(Đã lưu vào Sổ lỗi sai)</span>`;
+    recordResult(f.id, false, {
+      id: f.id, source: sourceLabel, type: "fill", q: f.prompt || f.buggy,
+      ans: f.ans, userAns: val, correctText: f.ans[0], exp: f.hint
+    });
+  }
+}
+
+function showHint(fId) {
+  const f = findFill(fId);
+  const fb = document.getElementById(`fb-${fId}`);
+  fb.className = "feedback show info";
+  fb.innerHTML = `💡 <strong>Gợi ý:</strong> ${f.hint}`;
+}
+
+function revealFill(fId) {
+  const f = findFill(fId);
+  document.getElementById(`inp-${fId}`).value = f.ans[0];
+  const fb = document.getElementById(`fb-${fId}`);
+  fb.className = "feedback show info";
+  fb.innerHTML = `👀 Đáp án chuẩn: <b>${f.ans[0]}</b>`;
+}
+
+// Satzbau
+const sbState = {};
+function renderSatzbauList(list, container) {
+  list.forEach(s => { if (!sbState[s.id]) sbState[s.id] = []; });
+  container.innerHTML = list.map((s, idx) => {
+    const done = !!state.completed[s.id];
+    return `
+      <div class="card" style="${done ? 'border-color:#6ee7b7' : ''}">
+        <div style="display:flex;justify-content:space-between;margin-bottom:10px">
+          <span class="badge badge-blue">Sắp xếp câu ${idx + 1}</span>
+          ${done ? '<span class="badge badge-ok">Đã đạt</span>' : ''}
+        </div>
+        <div id="sb-drop-${s.id}" class="sb-drop"></div>
+        <div id="sb-pool-${s.id}" class="sb-pool"></div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          <button class="btn btn-primary btn-sm" onclick="checkSB('${s.id}')">Kiểm tra</button>
+          <button class="btn btn-ghost btn-sm" onclick="sbState['${s.id}'].pop();updateSBUI('${s.id}')">↩ Hoàn tác</button>
+          <button class="btn btn-ghost btn-sm" onclick="resetSB('${s.id}')">Làm lại</button>
+          <button class="btn btn-warn btn-sm" onclick="revealSB('${s.id}')">Đáp án</button>
+        </div>
+        <div id="fb-${s.id}" class="feedback"></div>
+      </div>
+    `;
+  }).join("");
+  list.forEach(s => updateSBUI(s.id));
+}
+
+function findSB(id) { return [...P5A_SATZBAU, ...P5B_SATZBAU].find(x => x.id === id); }
+
+function updateSBUI(id) {
+  const s = findSB(id);
+  const picked = sbState[id] || [];
+  const drop = document.getElementById(`sb-drop-${id}`);
+  const pool = document.getElementById(`sb-pool-${id}`);
+  if (!drop || !pool) return;
+
+  drop.innerHTML = picked.length === 0
+    ? `<span style="font-size:13px;color:var(--muted)">Bấm vào các từ bên dưới để ghép câu...</span>`
+    : picked.map((wi, pos) => `<button class="chip picked" onclick="sbState['${id}'].splice(${pos},1);updateSBUI('${id}')">${s.words[wi]}</button>`).join("");
+
+  pool.innerHTML = s.words.map((w, wi) => `
+    <button class="chip" ${picked.includes(wi) ? 'disabled' : ''} onclick="sbState['${id}'].push(${wi});updateSBUI('${id}')">${w}</button>
+  `).join("");
+}
+
+function resetSB(id) { sbState[id] = []; updateSBUI(id); document.getElementById(`fb-${id}`).className = "feedback"; }
+function checkSB(id) {
+  const s = findSB(id);
+  const built = sbState[id].map(i => s.words[i]).join(" ");
+  const fb = document.getElementById(`fb-${id}`);
+  if (built === s.ans) {
+    fb.className = "feedback show ok";
+    fb.innerHTML = `✅ <strong>Chính xác!</strong> ${s.ans}`;
+    recordResult(s.id, true);
+  } else {
+    fb.className = "feedback show err";
+    fb.innerHTML = `❌ <strong>Chưa đúng.</strong> Kiểm tra lại vị trí động từ và giới từ Dativ.`;
+    recordResult(s.id, false);
+  }
+}
+function revealSB(id) {
+  const s = findSB(id);
+  const fb = document.getElementById(`fb-${id}`);
+  fb.className = "feedback show info";
+  fb.innerHTML = `👀 Đáp án chuẩn: <b>${s.ans}</b>`;
+}
+
+// Translate
+function renderTranslateList(list, container) {
+  container.innerHTML = list.map((t, idx) => {
+    const done = !!state.completed[t.id];
+    return `
+      <div class="card" style="${done ? 'border-color:#6ee7b7' : ''}">
+        <div style="display:flex;justify-content:space-between;margin-bottom:8px">
+          <span class="badge badge-blue">Dịch Việt → Đức ${idx + 1}</span>
+          ${done ? '<span class="badge badge-ok">Đã đạt</span>' : ''}
+        </div>
+        <p style="font-weight:700;font-size:15px;margin-bottom:10px">${t.vi}</p>
+        <textarea id="tr-${t.id}" class="textarea" rows="2" placeholder="Nhập câu tiếng Đức của bạn..."></textarea>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">
+          <button class="btn btn-primary btn-sm" onclick="checkTrans('${t.id}')">Kiểm tra</button>
+          <button class="btn btn-warn btn-sm" onclick="document.getElementById('tr-ans-${t.id}').classList.toggle('show')">👀 Hiện câu mẫu</button>
+        </div>
+        <div id="tr-fb-${t.id}" class="feedback"></div>
+        <div id="tr-ans-${t.id}" class="feedback info"><strong>Câu mẫu chuẩn:</strong> ${t.ans.join("<br/><i>Hoặc:</i> ")}</div>
+      </div>
+    `;
+  }).join("");
+}
+
+function checkTrans(id) {
+  const t = [...P5B_TRANSLATE, ...P5C_TRANSLATE].find(x => x.id === id);
+  const val = document.getElementById(`tr-${id}`).value.trim();
+  const fb = document.getElementById(`tr-fb-${id}`);
+  if (!val) { fb.className = "feedback show err"; fb.textContent = "Hãy nhập bản dịch trước."; return; }
+  const exact = t.ans.some(a => normNoPunct(a) === normNoPunct(val));
+  const hasKw = t.kw.every(k => norm(val).includes(k));
+  if (exact || hasKw) {
+    fb.className = "feedback show ok";
+    fb.innerHTML = exact ? "✅ <strong>Chính xác tuyệt đối!</strong>" : "✅ <strong>Rất tốt!</strong> Bạn đã dùng đủ từ khóa chính. Đối chiếu thêm với câu mẫu bên dưới.";
+    document.getElementById(`tr-ans-${id}`).classList.add("show");
+    recordResult(t.id, true);
+  } else {
+    fb.className = "feedback show err";
+    fb.innerHTML = "💡 Hãy kiểm tra lại mạo từ Dativ / Akkusativ hoặc bấm 'Hiện câu mẫu'.";
+    recordResult(t.id, false);
+  }
+}
+
+// ============================================================================
+// 12. MODULES 3, 4, 5 — PART 5A, 5B, 5C
+// ============================================================================
+function renderPart5A() {
+  const tab = subTabs.part5a;
+  document.getElementById("app-main").innerHTML = `
+    <div class="fade-in">
+      <div class="tabs">
+        <button class="tab-btn ${tab==='mcq'?'active':''}" onclick="subTabs.part5a='mcq';renderPart5A()">A. Trắc nghiệm (10)</button>
+        <button class="tab-btn ${tab==='fill'?'active':''}" onclick="subTabs.part5a='fill';renderPart5A()">B. Điền từ (10)</button>
+        <button class="tab-btn ${tab==='denn'?'active':''}" onclick="subTabs.part5a='denn';renderPart5A()">C. Nối câu với denn (5)</button>
+        <button class="tab-btn ${tab==='sb'?'active':''}" onclick="subTabs.part5a='sb';renderPart5A()">D. Sắp xếp câu (3)</button>
+      </div>
+      <div id="p5a-stage"></div>
+    </div>
+  `;
+  const st = document.getElementById("p5a-stage");
+  if (tab === "mcq") renderMCQList(P5A_MCQ, "5A - Định hướng & denn", st);
+  else if (tab === "fill") renderFillList(P5A_FILL, "5A - Điền từ", st);
+  else if (tab === "denn") renderFillList(P5A_DENN, "5A - Nối câu denn", st, true);
+  else renderSatzbauList(P5A_SATZBAU, st);
+}
+
+function renderPart5B() {
+  const tab = subTabs.part5b;
+  document.getElementById("app-main").innerHTML = `
+    <div class="fade-in">
+      <div class="tabs">
+        <button class="tab-btn ${tab==='mcq'?'active':''}" onclick="subTabs.part5b='mcq';renderPart5B()">A. Trắc nghiệm (10)</button>
+        <button class="tab-btn ${tab==='fill'?'active':''}" onclick="subTabs.part5b='fill';renderPart5B()">B. Điền từ phòng/bếp Stefan (10)</button>
+        <button class="tab-btn ${tab==='sb'?'active':''}" onclick="subTabs.part5b='sb';renderPart5B()">C. Sắp xếp câu (5)</button>
+        <button class="tab-btn ${tab==='tr'?'active':''}" onclick="subTabs.part5b='tr';renderPart5B()">D. Dịch Việt–Đức (3)</button>
+      </div>
+      <div id="p5b-stage"></div>
+    </div>
+  `;
+  const st = document.getElementById("p5b-stage");
+  if (tab === "mcq") renderMCQList(P5B_MCQ, "5B - 9 Giới từ Dativ", st);
+  else if (tab === "fill") renderFillList(P5B_FILL, "5B - Điền từ Dativ", st);
+  else if (tab === "sb") renderSatzbauList(P5B_SATZBAU, st);
+  else renderTranslateList(P5B_TRANSLATE, st);
+}
+
+function renderPart5C() {
+  const tab = subTabs.part5c;
+  document.getElementById("app-main").innerHTML = `
+    <div class="fade-in">
+      <div class="tabs">
+        <button class="tab-btn ${tab==='mcq'?'active':''}" onclick="subTabs.part5c='mcq';renderPart5C()">A. Trắc nghiệm (10)</button>
+        <button class="tab-btn ${tab==='fill'?'active':''}" onclick="subTabs.part5c='fill';renderPart5C()">B. Điền đại từ sau für (9)</button>
+        <button class="tab-btn ${tab==='fs'?'active':''}" onclick="subTabs.part5c='fs';renderPart5C()">C. Sửa lỗi sai (4)</button>
+        <button class="tab-btn ${tab==='tr'?'active':''}" onclick="subTabs.part5c='tr';renderPart5C()">D. Dịch Việt–Đức (2)</button>
+      </div>
+      <div id="p5c-stage"></div>
+    </div>
+  `;
+  const st = document.getElementById("p5c-stage");
+  if (tab === "mcq") renderMCQList(P5C_MCQ, "5C - für + Akk & Số lớn", st);
+  else if (tab === "fill") renderFillList(P5C_FILL, "5C - Đại từ Akkusativ", st);
+  else if (tab === "fs") {
+    renderFillList(P5C_FEHLER.map(x => ({ ...x, prompt: `<span style="color:var(--err);font-weight:700">❌ Câu sai:</span> <strong>${x.buggy}</strong><br/><span style="font-size:12.5px;color:var(--muted)">Gõ lại câu đúng hoàn chỉnh:</span>` })), "5C - Sửa lỗi sai", st, true);
+  } else renderTranslateList(P5C_TRANSLATE, st);
+}
+
+// ============================================================================
+// 13. MODULE 6 — READING & WRITING
+// ============================================================================
+function renderReadWrite() {
+  const tab = subTabs.readwrite;
+  document.getElementById("app-main").innerHTML = `
+    <div class="fade-in">
+      <div class="tabs">
+        <button class="tab-btn ${tab==='lesen'?'active':''}" onclick="subTabs.readwrite='lesen';renderReadWrite()">📖 Đọc hiểu (2 bài / 12 câu)</button>
+        <button class="tab-btn ${tab==='schreiben'?'active':''}" onclick="subTabs.readwrite='schreiben';renderReadWrite()">✍️ Viết A1 (2 đề có nhận diện cấu trúc)</button>
+      </div>
+      <div id="rw-stage"></div>
+    </div>
+  `;
+  const st = document.getElementById("rw-stage");
+
+  if (tab === "lesen") {
+    st.innerHTML = READING_TEXTS.map(rt => `
+      <div class="card">
+        <div class="card-title">${rt.title}</div>
+        <div id="rt-text-${rt.id}" class="reading-passage">${rt.text}</div>
+        <div style="display:flex;flex-direction:column;gap:12px">
+          ${rt.questions.map((q, qi) => {
+            const qId = `${rt.id}_q${qi}`;
+            const done = !!state.completed[qId];
+            return `
+              <div style="padding:12px 14px;border:1px solid ${done?'#6ee7b7':'var(--border)'};border-radius:12px;background:#fff">
+                <div style="font-weight:600;font-size:14px;margin-bottom:8px">${q.q}</div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap">
+                  <button class="btn btn-sm btn-ghost rd-btn-${qId}" onclick="checkRead('${rt.id}',${qi},0)">Richtig</button>
+                  <button class="btn btn-sm btn-ghost rd-btn-${qId}" onclick="checkRead('${rt.id}',${qi},1)">Falsch</button>
+                </div>
+                <div id="fb-${qId}" class="feedback" style="margin-top:8px"></div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      </div>
+    `).join("");
+  } else {
+    st.innerHTML = WRITING_TASKS.map(wt => {
+      const draft = state.writingDrafts[wt.id] || "";
+      return `
+        <div class="card">
+          <div class="card-title">${wt.title}</div>
+          <p style="font-size:14px;color:var(--muted);margin-bottom:10px">${wt.prompt}</p>
+          <div style="background:#f8fafc;border:1px solid var(--border);border-radius:10px;padding:12px;margin-bottom:10px">
+            <div style="font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px">Checklist yêu cầu:</div>
+            ${wt.checklist.map(c => `<label style="display:flex;align-items:center;gap:8px;font-size:13px;margin-bottom:4px;cursor:pointer"><input type="checkbox"/> ${c}</label>`).join("")}
+          </div>
+          <div id="det-${wt.id}" class="det-row"></div>
+          <textarea id="wr-${wt.id}" class="textarea" rows="5" oninput="onWrite('${wt.id}')" placeholder="Viết đoạn văn tiếng Đức của bạn tại đây...">${draft}</textarea>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;flex-wrap:wrap;gap:8px">
+            <span id="wc-${wt.id}" style="font-size:12.5px;font-weight:700;color:var(--muted)">Số từ: 0</span>
+            <button class="btn btn-warn btn-sm" onclick="document.getElementById('wr-sample-${wt.id}').classList.toggle('show')">👀 Xem / Ẩn Bài mẫu + Dịch</button>
+          </div>
+          <div id="wr-sample-${wt.id}" class="feedback info" style="margin-top:12px">
+            <div><strong>Bài mẫu (Deutsch):</strong><br/>${wt.sample}</div>
+            <div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--border);color:var(--muted)"><strong>Dịch tiếng Việt:</strong> ${wt.sampleVi}</div>
+          </div>
+        </div>
+      `;
+    }).join("");
+    WRITING_TASKS.forEach(wt => updateWriterUI(wt.id));
+  }
+}
+
+function checkRead(rtId, qi, chosen) {
+  const rt = READING_TEXTS.find(x => x.id === rtId);
+  const q = rt.questions[qi];
+  const qId = `${rtId}_q${qi}`;
+  const fb = document.getElementById(`fb-${qId}`);
+
+  const pEl = document.getElementById(`rt-text-${rtId}`);
+  if (pEl && q.ev) pEl.innerHTML = rt.text.replace(q.ev, `<mark class="ev-hl">${q.ev}</mark>`);
+
+  document.querySelectorAll(`.rd-btn-${qId}`).forEach((b, i) => {
+    b.style.background = ""; b.style.color = "";
+    if (i === chosen) { b.style.background = i === q.ans ? "var(--ok)" : "var(--err)"; b.style.color = "#fff"; }
+  });
+
+  if (chosen === q.ans) {
+    fb.className = "feedback show ok";
+    fb.innerHTML = `✅ <strong>Chính xác!</strong> ${q.exp}`;
+    recordResult(qId, true);
+  } else {
+    fb.className = "feedback show err";
+    fb.innerHTML = `❌ <strong>Chưa đúng.</strong> Đáp án: <b>${q.ans === 0 ? 'Richtig' : 'Falsch'}</b>. ${q.exp}`;
+    recordResult(qId, false);
+  }
+}
+
+function onWrite(id) {
+  state.writingDrafts[id] = document.getElementById(`wr-${id}`).value;
+  saveState();
+  updateWriterUI(id);
+}
+
+function updateWriterUI(id) {
+  const text = state.writingDrafts[id] || "";
+  const lower = text.toLowerCase();
+  const wc = text.trim() ? text.trim().split(/\s+/).length : 0;
+  const wcEl = document.getElementById(`wc-${id}`);
+  if (wcEl) wcEl.textContent = `Số từ: ${wc}`;
+
+  const detEl = document.getElementById(`det-${id}`);
+  if (detEl) {
+    const tokens = [
+      { lbl: "im", re: /\bim\b/ },
+      { lbl: "in der", re: /\bin\s+der\b/ },
+      { lbl: "auf dem", re: /\bauf\s+dem\b/ },
+      { lbl: "neben", re: /\bneben\b/ },
+      { lbl: "unter", re: /\bunter\b/ },
+      { lbl: "über", re: /\büber\b/ },
+      { lbl: "vor", re: /\bvor\b/ },
+      { lbl: "hinter", re: /\bhinter\b/ },
+      { lbl: "zwischen", re: /\bzwischen\b/ },
+      { lbl: "denn", re: /\bdenn\b/ },
+      { lbl: "für mich/dich/ihn/uns", re: /\bfür\s+(mich|dich|ihn|uns|euch|sie)\b/ },
+      { lbl: "steht", re: /\bsteht\b/ },
+      { lbl: "liegt", re: /\bliegt\b/ },
+      { lbl: "hängt", re: /\bhängt\b/ }
+    ];
+    detEl.innerHTML = tokens.map(t => {
+      const hit = t.re.test(lower);
+      return `<span class="det-pill ${hit ? 'hit' : ''}">${hit ? '✓' : '○'} ${t.lbl}</span>`;
+    }).join("");
+  }
+}
+
+// ============================================================================
+// 14. MODULE 7 — 40-QUESTION TIMED EXAM & INTERACTIVE FEHLERBUCH
+// ============================================================================
+let examQs = [];
+let examAns = {};
+let examTimer = null;
+let examSec = 1800;
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function renderExamAndFehler() {
+  clearInterval(examTimer);
+  const tab = subTabs.exam;
+  document.getElementById("app-main").innerHTML = `
+    <div class="fade-in">
+      <div class="tabs">
+        <button class="tab-btn ${tab==='test'?'active':''}" onclick="subTabs.exam='test';renderExamAndFehler()">⏱️ Đề thi tổng hợp (40 câu – 30 phút)</button>
+        <button class="tab-btn ${tab==='fehler'?'active':''}" onclick="subTabs.exam='fehler';renderExamAndFehler()">📕 Sổ lỗi sai (${state.fehlerbuch.length})</button>
+      </div>
+      <div id="ef-stage"></div>
+    </div>
+  `;
+  if (tab === "test") renderExamIntro(document.getElementById("ef-stage"));
+  else renderFehlerbuch(document.getElementById("ef-stage"));
+}
+
+function renderExamIntro(container) {
+  container.innerHTML = `
+    <div style="max-width:680px;margin:0 auto">
+      <div class="card" style="text-align:center;padding:34px 24px">
+        <div style="font-size:44px;margin-bottom:10px">⏱️</div>
+        <h2 style="font-size:22px;font-weight:800;color:var(--primary);margin-bottom:10px">Đề thi tổng hợp Lektion 5 (40 câu)</h2>
+        <p style="font-size:14.5px;color:var(--muted);margin-bottom:22px">
+          Trộn ngẫu nhiên <strong>30 câu Trắc nghiệm</strong> + <strong>10 câu Điền từ</strong> từ cả 3 phần 5A, 5B, 5C.<br/>
+          Thời gian: <strong>30 phút</strong> • Thang điểm <strong>100</strong> • Xếp loại chuẩn Đức.
+        </p>
+        <button class="btn btn-primary" style="padding:12px 28px;font-size:15px" onclick="startExam()">Bắt đầu làm đề ngay</button>
+      </div>
+
+      ${state.examHistory.length > 0 ? `
+        <div class="card">
+          <div class="card-title">📈 Lịch sử làm đề gần đây</div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            ${state.examHistory.slice(0, 6).map(h => `
+              <div style="display:flex;justify-content:space-between;padding:10px 12px;background:#f8fafc;border-radius:10px;font-size:13.5px">
+                <span style="color:var(--muted)">${h.date}</span>
+                <strong style="color:${h.score>=60?'var(--ok)':'var(--err)'}">${h.score}/100 điểm (${h.correct}/${h.total} đúng)</strong>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      ` : ''}
+    </div>
+  `;
+}
+
+function startExam() {
+  const mcqPool = [
+    ...P5A_MCQ.map(x => ({ ...x, part: "5A", type: "mcq" })),
+    ...P5B_MCQ.map(x => ({ ...x, part: "5B", type: "mcq" })),
+    ...P5C_MCQ.map(x => ({ ...x, part: "5C", type: "mcq" }))
+  ];
+  const fillPool = [
+    ...P5A_FILL.map(x => ({ ...x, part: "5A", type: "fill" })),
+    ...P5B_FILL.map(x => ({ ...x, part: "5B", type: "fill" })),
+    ...P5C_FILL.map(x => ({ ...x, part: "5C", type: "fill" }))
+  ];
+
+  examQs = shuffle([
+    ...shuffle(mcqPool).slice(0, 30),
+    ...shuffle(fillPool).slice(0, 10)
+  ]);
+  examAns = {};
+  examSec = 30 * 60;
+
+  renderExamActive();
+  clearInterval(examTimer);
+  examTimer = setInterval(() => {
+    examSec--;
+    const el = document.getElementById("ex-timer");
+    if (el) {
+      const m = String(Math.floor(examSec / 60)).padStart(2, "0");
+      const s = String(examSec % 60).padStart(2, "0");
+      el.textContent = `${m}:${s}`;
+    }
+    if (examSec <= 0) submitExam();
+  }, 1000);
+}
+
+function renderExamActive() {
+  const st = document.getElementById("ef-stage");
+  st.innerHTML = `
+    <div class="fade-in">
+      <div class="exam-bar">
+        <div style="display:flex;align-items:center;gap:10px">
+          <span style="font-size:13px;opacity:0.85">Thời gian:</span>
+          <span id="ex-timer" class="exam-timer">30:00</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px">
+          <span id="ex-cnt" style="font-size:13px;font-weight:700">Đã làm: 0/40</span>
+          <button class="btn btn-ok btn-sm" onclick="submitExam()">Nộp bài</button>
+        </div>
+      </div>
+
+      <div class="exam-nav-grid">
+        ${examQs.map((_, i) => `<button id="dot-${i}" class="q-dot" onclick="document.getElementById('ex-card-${i}').scrollIntoView({behavior:'smooth',block:'center'})">${i + 1}</button>`).join("")}
+      </div>
+
+      ${examQs.map((q, idx) => `
+        <div id="ex-card-${idx}" class="card">
+          <div style="display:flex;justify-content:space-between;margin-bottom:8px">
+            <span class="badge badge-blue">Câu ${idx + 1} / 40 ${q.type==='fill'?'(Điền từ)':'(Trắc nghiệm)'}</span>
+            <span style="font-size:11.5px;color:var(--muted);font-weight:700">Phần ${q.part}</span>
+          </div>
+          <p style="font-weight:700;font-size:15px;margin-bottom:10px">${q.type==='mcq' ? q.q : q.prompt}</p>
+          ${q.type === 'mcq' ? `
+            <div class="mcq-grid">
+              ${q.opts.map((opt, oi) => `
+                <button class="mcq-opt ex-g-${idx}" onclick="pickExOpt(${idx}, ${oi})">
+                  <strong>${String.fromCharCode(65 + oi)}.</strong> ${opt}
+                </button>
+              `).join("")}
+            </div>
+          ` : `
+            <input class="input" style="max-width:360px" placeholder="Nhập đáp án..." oninput="typeExFill(${idx}, this.value)" />
+          `}
+        </div>
+      `).join("")}
+
+      <div style="text-align:center;margin-top:20px">
+        <button class="btn btn-ok" style="padding:12px 32px;font-size:15px" onclick="submitExam()">Nộp bài & Chấm điểm</button>
+      </div>
+    </div>
+  `;
+}
+
+function updateExCnt() {
+  const c = Object.keys(examAns).filter(k => examAns[k] !== "" && examAns[k] !== undefined).length;
+  const el = document.getElementById("ex-cnt");
+  if (el) el.textContent = `Đã làm: ${c}/40`;
+}
+function pickExOpt(idx, oi) {
+  examAns[idx] = oi;
+  document.querySelectorAll(`.ex-g-${idx}`).forEach((b, i) => b.classList.toggle("selected", i === oi));
+  const dot = document.getElementById(`dot-${idx}`);
+  if (dot) dot.classList.add("answered");
+  updateExCnt();
+}
+function typeExFill(idx, val) {
+  examAns[idx] = val.trim();
+  const dot = document.getElementById(`dot-${idx}`);
+  if (dot) dot.classList.toggle("answered", val.trim().length > 0);
+  updateExCnt();
+}
+
+function submitExam() {
+  clearInterval(examTimer);
+  let correct = 0;
+  const parts = { "5A": { c: 0, t: 0 }, "5B": { c: 0, t: 0 }, "5C": { c: 0, t: 0 } };
+  const details = [];
+
+  examQs.forEach((q, idx) => {
+    parts[q.part].t++;
+    let ok = false;
+    let userTxt = "(Bỏ trống)";
+    let rightTxt = "";
+
+    if (q.type === "mcq") {
+      rightTxt = q.opts[q.ans];
+      if (examAns[idx] !== undefined) userTxt = q.opts[examAns[idx]];
+      ok = examAns[idx] === q.ans;
+    } else {
+      rightTxt = q.ans[0];
+      if (examAns[idx]) userTxt = examAns[idx];
+      ok = examAns[idx] && q.ans.some(a => normNoPunct(a) === normNoPunct(examAns[idx]));
+    }
+
+    if (ok) {
+      correct++;
+      parts[q.part].c++;
+    } else {
+      recordResult(q.id, false, {
+        id: q.id, source: `Đề thi (${q.part})`, type: q.type,
+        q: q.type === "mcq" ? q.q : q.prompt, opts: q.opts, ans: q.ans,
+        userAns: userTxt, correctText: rightTxt, exp: q.type === "mcq" ? q.exp : q.hint
+      });
+    }
+    details.push({ idx: idx + 1, q, ok, userTxt, rightTxt });
+  });
+
+  const score = Math.round((correct / examQs.length) * 100);
+  const grade = score >= 90 ? "Sehr gut (Xuất sắc!)" : score >= 80 ? "Gut (Giỏi!)" : score >= 70 ? "Befriedigend (Khá)" : score >= 60 ? "Ausreichend (Đạt)" : "Nicht bestanden (Chưa đạt)";
+
+  state.examHistory.unshift({ date: new Date().toLocaleString("vi-VN"), score, correct, total: examQs.length });
+  saveState();
+
+  document.getElementById("ef-stage").innerHTML = `
+    <div class="fade-in">
+      <div class="card" style="text-align:center;padding:30px">
+        <div style="font-size:14px;font-weight:800;color:${score>=60?'var(--ok)':'var(--err)'};text-transform:uppercase">${grade}</div>
+        <div style="font-size:48px;font-weight:800;color:var(--primary);margin:6px 0">${score}<span style="font-size:22px;color:var(--muted)">/100</span></div>
+        <p style="font-size:14px;color:var(--muted);margin-bottom:18px">Bạn trả lời đúng <strong>${correct}/${examQs.length}</strong> câu hỏi.</p>
+        <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap">
+          <button class="btn btn-primary" onclick="startExam()">Làm đề mới</button>
+          <button class="btn btn-ghost" onclick="subTabs.exam='fehler';renderExamAndFehler()">Mở Sổ lỗi sai</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">📊 Biểu đồ phân tích điểm theo từng phần (5A, 5B, 5C)</div>
+        ${Object.entries(parts).map(([name, d]) => {
+          const p = d.t ? Math.round((d.c / d.t) * 100) : 0;
+          return `
+            <div class="bar-chart-row">
+              <div class="bar-chart-head">
+                <span>Phần ${name}</span>
+                <span style="color:${p>=60?'var(--ok)':'var(--err)'}">${d.c}/${d.t} (${p}%)</span>
+              </div>
+              <div class="bar-chart-track">
+                <div class="bar-chart-fill" style="width:${p}%;background:${p>=60?'var(--ok)':'var(--err)'}"></div>
+              </div>
+            </div>
+          `;
+        }).join("")}
+      </div>
+
+      <h3 style="font-size:16px;font-weight:800;color:var(--primary);margin:16px 0 10px">Chi tiết 40 câu hỏi:</h3>
+      ${details.map(d => `
+        <div class="card" style="border-color:${d.ok?'#a7f3d0':'#fecdd3'};padding:14px 16px">
+          <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:4px">
+            <span style="color:var(--muted)">Câu ${d.idx} — Phần ${d.q.part}</span>
+            <span style="color:${d.ok?'var(--ok)':'var(--err)'}">${d.ok ? '✅ Đúng' : '❌ Sai'}</span>
+          </div>
+          <p style="font-weight:700;font-size:14px;margin-bottom:6px">${d.q.type==='mcq' ? d.q.q : d.q.prompt}</p>
+          <div style="font-size:13px">Bạn trả lời: <strong style="color:${d.ok?'var(--ok)':'var(--err)'}">${d.userTxt}</strong></div>
+          ${!d.ok ? `<div style="font-size:13px;color:var(--ok)">Đáp án đúng: <strong>${d.rightTxt}</strong></div>` : ''}
+          <div style="font-size:12.5px;color:var(--muted);margin-top:4px">Giải thích: ${d.q.type==='mcq' ? d.q.exp : d.q.hint}</div>
+        </div>
+      `).join("")}
+    </div>
+  `;
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function renderFehlerbuch(container) {
+  if (state.fehlerbuch.length === 0) {
+    container.innerHTML = `
+      <div class="card" style="text-align:center;padding:48px 24px;max-width:520px;margin:0 auto">
+        <div style="font-size:48px;margin-bottom:10px">🎉</div>
+        <h3 style="font-size:19px;font-weight:800;color:var(--primary);margin-bottom:6px">Sổ lỗi sai đang trống!</h3>
+        <p style="font-size:14px;color:var(--muted)">Mọi câu làm sai trong quá trình luyện tập hoặc làm đề thi sẽ tự động lưu tại đây để bạn ôn lại.</p>
+      </div>
+    `;
+    return;
+  }
+
+  container.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px">
+      <span style="font-size:14px;font-weight:700;color:var(--muted)">Có <strong style="color:var(--err)">${state.fehlerbuch.length}</strong> câu cần ôn lại:</span>
+      <button class="btn btn-ghost btn-sm" onclick="openModal('clearFehler')">🗑️ Xóa tất cả</button>
+    </div>
+
+    ${state.fehlerbuch.map(f => `
+      <div class="card" style="border-color:#fecdd3">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:6px">
+          <span class="badge badge-err">${f.source}</span>
+          <button class="btn btn-ghost btn-sm" onclick="removeFehler('${f.id}');renderExamAndFehler();">✕ Xóa</button>
+        </div>
+        <p style="font-weight:700;font-size:15px;margin-bottom:6px">${f.q}</p>
+        <p style="font-size:12.5px;color:var(--err);margin-bottom:12px">Lần trước bạn trả lời: <strong>${f.userAns}</strong></p>
+
+        ${f.type === 'mcq' && f.opts ? `
+          <div class="mcq-grid">
+            ${f.opts.map((opt, oi) => `
+              <button class="mcq-opt" onclick="retryFBMCQ('${f.id}', ${oi})">
+                <strong>${String.fromCharCode(65 + oi)}.</strong> ${opt}
+              </button>
+            `).join("")}
+          </div>
+        ` : `
+          <div style="display:flex;flex-wrap:wrap;gap:8px">
+            <input id="fb-inp-${f.id}" class="input" style="max-width:340px" placeholder="Nhập lại đáp án đúng..." onkeydown="if(event.key==='Enter') retryFBFill('${f.id}')" />
+            <button class="btn btn-primary btn-sm" onclick="retryFBFill('${f.id}')">Kiểm tra</button>
+          </div>
+        `}
+        <div id="fbmsg-${f.id}" class="feedback"></div>
+      </div>
+    `).join("")}
+  `;
+}
+
+function retryFBMCQ(id, chosenIdx) {
+  const f = state.fehlerbuch.find(x => x.id === id);
+  const msg = document.getElementById(`fbmsg-${id}`);
+  if (chosenIdx === f.ans) {
+    showToast("🎉 Chính xác! Đã gỡ khỏi Sổ lỗi sai.");
+    removeFehler(id);
+    renderExamAndFehler();
+  } else {
+    msg.className = "feedback show err";
+    msg.innerHTML = `❌ Vẫn chưa đúng. Giải thích: ${f.exp}`;
+  }
+}
+
+function retryFBFill(id) {
+  const f = state.fehlerbuch.find(x => x.id === id);
+  const val = document.getElementById(`fb-inp-${id}`).value;
+  const msg = document.getElementById(`fbmsg-${id}`);
+  const ok = Array.isArray(f.ans) ? f.ans.some(a => normNoPunct(a) === normNoPunct(val)) : normNoPunct(f.correctText) === normNoPunct(val);
+  if (ok) {
+    showToast("🎉 Chính xác! Đã gỡ khỏi Sổ lỗi sai.");
+    removeFehler(id);
+    renderExamAndFehler();
+  } else {
+    msg.className = "feedback show err";
+    msg.innerHTML = `❌ Chưa đúng. Gợi ý: ${f.exp} (Đáp án chuẩn: <b>${f.correctText}</b>)`;
+  }
+}
+
+// ============================================================================
+// 15. INIT
+// ============================================================================
+loadState();
+updateSidebarStats();
+navigate("theory");
+</script>
+</body>
+</html>

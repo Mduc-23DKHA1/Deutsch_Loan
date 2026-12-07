@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google" content="notranslate" />
+  <title>Đề Thi Thử Goethe A2 – Kỹ Năng Lesen (20 Câu · 30 Phút)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+    .fade-in { animation: fadeIn 0.22s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .flag-stripe { background: linear-gradient(90deg, #0f172a 33.3%, #dc2626 33.3%, #dc2626 66.6%, #eab308 66.6%); }
+    mark.ev-hl { background: #fef08a; color: #0f172a; padding: 1px 4px; border-radius: 4px; font-weight: 700; }
+    /* Chống bôi đen, ấn giữ dịch (iOS/Android) và kéo thả văn bản khi đang thi */
+    body.exam-locked {
+      user-select: none;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      -webkit-touch-callout: none;
+    }
+  </style>
+</head>
+<body translate="no" class="notranslate exam-locked bg-slate-100 text-slate-900 min-h-screen antialiased pb-16">
+
+  <!-- Sticky Exam Header -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-xs">
+    <div class="h-1 w-full flag-stripe"></div>
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-slate-900 to-indigo-700 text-white font-extrabold text-sm flex items-center justify-center shrink-0">
+          A2
+        </div>
+        <div>
+          <h1 class="font-extrabold text-slate-900 text-sm sm:text-base leading-tight">Goethe-Zertifikat A2 – Đề Thi Lesen</h1>
+          <p class="text-xs text-slate-500 font-medium">Chuẩn 4 Phần (Teil 1–4) • 20 câu • 30 phút • Thang điểm 100</p>
+        </div>
+      </div>
+
+      <!-- Timer & Submit -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div class="flex items-center gap-2 bg-slate-900 text-white px-3 py-1.5 rounded-xl">
+          <span class="text-xs text-slate-300 hidden sm:inline">Thời gian:</span>
+          <span id="exam-clock" class="font-mono font-extrabold text-base sm:text-lg text-amber-300">30:00</span>
+          <button id="timer-btn" onclick="toggleTimer()" class="text-xs font-bold px-2 py-0.5 rounded-md bg-white/15 hover:bg-white/25 transition">
+            Bắt đầu
+          </button>
+        </div>
+        <button id="top-submit-btn" onclick="openModal('submit')" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow-xs transition">
+          Nộp bài
+        </button>
+      </div>
+    </div>
+
+    <!-- Teil Navigation & Progress -->
+    <div class="max-w-5xl mx-auto px-4 pb-2.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-wrap gap-1.5">
+        <button onclick="switchTab('t1')" data-tab="t1" class="nav-tab px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition">
+          📰 Teil 1 (Câu 1–5)
+        </button>
+        <button onclick="switchTab('t2')" data-tab="t2" class="nav-tab px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition">
+          🏬 Teil 2 (Câu 6–10)
+        </button>
+        <button onclick="switchTab('t3')" data-tab="t3" class="nav-tab px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition">
+          ✉️ Teil 3 (Câu 11–15)
+        </button>
+        <button onclick="switchTab('t4')" data-tab="t4" class="nav-tab px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition">
+          🌐 Teil 4 (Câu 16–20)
+        </button>
+        <button id="tab-res-btn" onclick="switchTab('result')" data-tab="result" class="nav-tab hidden px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition">
+          🏆 Phiếu điểm
+        </button>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <div id="anticheat-pill" class="text-xs font-bold px-3 py-1 rounded-full border bg-emerald-50 text-emerald-800 border-emerald-200">
+          🛡️ Chống gian lận: 0/3 lỗi
+        </div>
+        <button onclick="enterFullscreen()" class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-800 hover:bg-slate-900 text-white transition" title="Mở toàn màn hình">
+          ⛶ Toàn màn hình
+        </button>
+        <div id="progress-pill" class="text-xs font-bold text-slate-600 bg-slate-100 px-3 py-1 rounded-full border border-slate-200">
+          Đã chọn: 0 / 20
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="app-main" class="max-w-5xl mx-auto px-4 pt-5"></main>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 bg-slate-900 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl shadow-lg transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none"></div>
+
+  <!-- Anti-Cheat Warning Modal -->
+  <div id="cheat-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-rose-950/75 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border-2 border-rose-500 fade-in text-center space-y-3">
+      <div class="text-4xl">🚨</div>
+      <h3 class="text-lg font-extrabold text-rose-700">Cảnh báo rời khỏi phòng thi!</h3>
+      <p id="cheat-modal-body" class="text-sm text-slate-700"></p>
+      <div class="pt-2">
+        <button onclick="closeCheatModal()" class="w-full px-4 py-2.5 rounded-xl text-sm font-extrabold bg-rose-600 hover:bg-rose-700 text-white">
+          Tôi đã hiểu & Quay lại làm bài
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal -->
+  <div id="modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/55 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 fade-in">
+      <h3 id="modal-title" class="text-lg font-extrabold text-slate-900 mb-2">Xác nhận</h3>
+      <p id="modal-body" class="text-sm text-slate-600 mb-5"></p>
+      <div class="flex justify-end gap-2">
+        <button onclick="closeModal()" class="px-4 py-2 rounded-xl text-sm font-bold text-slate-600 bg-slate-100 hover:bg-slate-200">Hủy</button>
+        <button id="modal-ok-btn" onclick="confirmModal()" class="px-4 py-2 rounded-xl text-sm font-bold bg-emerald-600 hover:bg-emerald-700 text-white">Xác nhận</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+// ============================================================================
+// 1. EXAM DATA — GOETHE-ZERTIFIKAT A2 LESEN (4 TEILE, 20 QUESTIONS)
+// ============================================================================
+
+// --- TEIL 1 (Câu 1–5): Bài báo ngắn (Zeitungstext / Magazin) ---
+const TEIL1 = {
+  title: "Ein neues Café für Jung und Alt in Freiburg",
+  subtitle: "Sie lesen in einer Zeitung diesen Text. Wählen Sie für die Aufgaben 1 bis 5 die richtige Lösung a, b oder c.",
+  text: "Seit letztem Monat gibt es in der Freiburger Altstadt ein ganz besonderes Café: das „Café Begegnung“. Die Idee hatte die 28-jährige Studentin Lena Wagner. Sie wollte einen Ort schaffen, an dem sich junge Leute und ältere Menschen treffen und miteinander sprechen können. Im Café gibt es nicht nur leckeren Kaffee und selbst gebackenen Kuchen zu günstigen Preisen, sondern auch ein interessantes Wochenprogramm. Jeden Mittwochnachmittag spielen die Gäste zusammen Brettspiele wie Schach oder Mensch ärgere dich nicht. Besonders beliebt ist der Freitagvormittag: Dann helfen Studenten den Senioren kostenlos bei Fragen zu Smartphones, Tablets und dem Internet. Das Café ist von Dienstag bis Sonntag von 9:00 bis 19:00 Uhr geöffnet, montags bleibt es geschlossen. Weil das Café sehr schnell bekannt geworden ist, sucht Lena jetzt noch zwei freundliche Helfer für das Wochenende.",
+  qs: [
+    {
+      id: "q1",
+      q: "1. Warum hat Lena Wagner das „Café Begegnung“ eröffnet?",
+      opts: [
+        "Sie wollte nur für Studenten ein billiges Café machen.",
+        "Junge und ältere Menschen sollen dort zusammenkommen und reden.",
+        "Sie möchte dort professionelle Schachturniere organisieren."
+      ],
+      ans: 1,
+      ev: "Sie wollte einen Ort schaffen, an dem sich junge Leute und ältere Menschen treffen und miteinander sprechen können.",
+      exp: "Lena mở quán để tạo không gian cho cả người trẻ và người lớn tuổi gặp gỡ, trò chuyện."
+    },
+    {
+      id: "q2",
+      q: "2. Was findet am Mittwochnachmittag im Café statt?",
+      opts: [
+        "Ein Kurs für Smartphones und Tablets.",
+        "Ein Backkurs für Kuchen.",
+        "Gemeinsame Brettspiele."
+      ],
+      ans: 2,
+      ev: "Jeden Mittwochnachmittag spielen die Gäste zusammen Brettspiele",
+      exp: "Chiều thứ Tư hằng tuần khách cùng nhau chơi các trò chơi bàn cờ (Brettspiele)."
+    },
+    {
+      id: "q3",
+      q: "3. Was müssen ältere Menschen am Freitagvormittag für die Smartphone-Hilfe bezahlen?",
+      opts: [
+        "Nichts, die Hilfe ist kostenlos.",
+        "Sie müssen ein Stück Kuchen kaufen.",
+        "Fünf Euro pro Stunde."
+      ],
+      ans: 0,
+      ev: "Dann helfen Studenten den Senioren kostenlos bei Fragen zu Smartphones, Tablets und dem Internet.",
+      exp: "Sinh viên hỗ trợ người lớn tuổi hoàn toàn miễn phí (kostenlos)."
+    },
+    {
+      id: "q4",
+      q: "4. Wann kann man das Café NICHT besuchen?",
+      opts: [
+        "Am Sonntag.",
+        "Am Montag.",
+        "Am Freitagvormittag."
+      ],
+      ans: 1,
+      ev: "montags bleibt es geschlossen.",
+      exp: "Quán đóng cửa vào các ngày thứ Hai (montags bleibt es geschlossen)."
+    },
+    {
+      id: "q5",
+      q: "5. Wen sucht Lena Wagner im Moment?",
+      opts: [
+        "Einen neuen Koch für die Woche.",
+        "Mehr ältere Gäste für das Programm.",
+        "Zwei Helfer für Samstag und Sonntag."
+      ],
+      ans: 2,
+      ev: "sucht Lena jetzt noch zwei freundliche Helfer für das Wochenende.",
+      exp: "Lena đang tìm thêm 2 người phụ giúp cho dịp cuối tuần (Wochenende)."
+    }
+  ]
+};
+
+// --- TEIL 2 (Câu 6–10): Bảng chỉ dẫn trung tâm thương mại (Informationstafel) ---
+const TEIL2 = {
+  title: "Kaufhaus Zentrum – Wegweiser",
+  subtitle: "Sie sind in einem großen Kaufhaus und lesen die Informationstafel. Lesen Sie die Aufgaben 6 bis 10 und den Text. In welchen Stock gehen Sie? Wählen Sie a, b oder c.",
+  floors: [
+    { level: "3. Stock", desc: "Restaurant „Sonnenterrasse“ • Café & Kuchen • Spielbereich für Kinder • Kundentoiletten" },
+    { level: "2. Stock", desc: "Sport & Freizeit (Bälle, Fahrräder, Sportschuhe) • Spielwaren • Computer, Handys & Fernseher • Kundenservice & Reparatur" },
+    { level: "1. Stock", desc: "Damen- und Herrenmode (Mäntel, Jacken, Hosen) • Schuhe • Taschen & Koffer • Änderungsschneiderei (Sửa quần áo)" },
+    { level: "Erdgeschoss (EG)", desc: "Bücher & Zeitschriften • Schreibwaren & Grußkarten • Parfüm & Kosmetik • Uhren & Schmuck • Information" },
+    { level: "Untergeschoss (UG)", desc: "Supermarkt & frische Lebensmittel • Bäckerei • Blumen • Drogerie • Parkhaus-Eingang" }
+  ],
+  qs: [
+    {
+      id: "q6",
+      q: "6. Ihr Laptop funktioniert nicht mehr richtig und Sie möchten ihn reparieren lassen.",
+      opts: ["im Erdgeschoss", "im 2. Stock", "im Untergeschoss"],
+      ans: 1,
+      exp: "Ở tầng 2 (2. Stock) có khu 'Computer, Handys' và 'Kundenservice & Reparatur'."
+    },
+    {
+      id: "q7",
+      q: "7. Sie brauchen eine schöne Geburtstagskarte und einen Kugelschreiber.",
+      opts: ["im Erdgeschoss", "im 1. Stock", "im 3. Stock"],
+      ans: 0,
+      exp: "Ở tầng trệt (Erdgeschoss) có quầy 'Schreibwaren & Grußkarten' (văn phòng phẩm & thiệp chúc mừng)."
+    },
+    {
+      id: "q8",
+      q: "8. Ihre neue Hose ist zu lang und muss kürzer gemacht werden.",
+      opts: ["im Untergeschoss", "im 1. Stock", "im 2. Stock"],
+      ans: 1,
+      exp: "Ở tầng 1 (1. Stock) có tiệm sửa quần áo 'Änderungsschneiderei'."
+    },
+    {
+      id: "q9",
+      q: "9. Sie möchten frisches Brot und Blumen für Ihre Mutter kaufen.",
+      opts: ["im Untergeschoss", "im Erdgeschoss", "im 3. Stock"],
+      ans: 0,
+      exp: "Ở tầng hầm (Untergeschoss) có tiệm bánh (Bäckerei) và hoa tươi (Blumen)."
+    },
+    {
+      id: "q10",
+      q: "10. Sie sind müde vom Einkaufen und möchten ein Stück Kuchen essen.",
+      opts: ["im 1. Stock", "im 2. Stock", "im 3. Stock"],
+      ans: 2,
+      exp: "Ở tầng 3 (3. Stock) có 'Restaurant & Café & Kuchen'."
+    }
+  ]
+};
+
+// --- TEIL 3 (Câu 11–15): Đọc Email từ bạn bè ---
+const TEIL3 = {
+  title: "E-Mail von Tobias",
+  subtitle: "Sie lesen eine E-Mail von Ihrem Freund Tobias. Wählen Sie für die Aufgaben 11 bis 15 die richtige Lösung a, b oder c.",
+  meta: { from: "tobias.meier@mail.de", to: "jonas.klein@mail.de", subject: "Endlich in Hamburg!" },
+  text: "Hallo Jonas,\n\nwie geht es dir? Endlich habe ich Zeit, dir aus meiner neuen Stadt zu schreiben! Seit zwei Wochen arbeite ich jetzt bei einer kleinen IT-Firma in Hamburg. Die Arbeit macht mir großen Spaß, und meine Kollegen sind sehr hilfsbereit. Nur am Anfang war ich etwas nervös, weil alles neu war.\n\nZum Glück habe ich auch schon ein Zimmer in einer netten 3er-WG gefunden. Es liegt zwar nicht direkt im Zentrum, aber ich brauche mit der S-Bahn nur 15 Minuten bis ins Büro. Meine Mitbewohner Anna und Marc kochen abends oft zusammen mit mir.\n\nAm letzten Wochenende habe ich meine erste Hafenrundfahrt gemacht und viele Schiffe gesehen. Leider ist meine Kamera letzte Woche kaputtgegangen, deshalb konnte ich nur Fotos mit meinem alten Handy machen.\n\nHast du im nächsten Monat einmal am Wochenende Zeit, mich zu besuchen? Du kannst natürlich bei mir im Zimmer schlafen! Wenn du kommst, bring bitte unbedingt deine gute Kamera mit — wir können dann tolle Fotos am Hafen machen.\n\nSchreib mir bald!\nViele Grüße\nTobias",
+  qs: [
+    {
+      id: "q11",
+      q: "11. Wie findet Tobias seine neue Arbeit in Hamburg?",
+      opts: [
+        "Er findet die Arbeit langweilig.",
+        "Sie gefällt ihm gut und die Kollegen sind nett.",
+        "Er hat noch keine Arbeit gefunden."
+      ],
+      ans: 1,
+      ev: "Die Arbeit macht mir großen Spaß, und meine Kollegen sind sehr hilfsbereit.",
+      exp: "Tobias rất thích công việc mới và các đồng nghiệp rất sẵn lòng giúp đỡ."
+    },
+    {
+      id: "q12",
+      q: "12. Wie wohnt Tobias im Moment?",
+      opts: [
+        "Allein in einer großen Wohnung im Zentrum.",
+        "In einem Hotel neben dem Bahnhof.",
+        "Mit zwei anderen Personen zusammen in einer WG."
+      ],
+      ans: 2,
+      ev: "ein Zimmer in einer netten 3er-WG gefunden ... Meine Mitbewohner Anna und Marc",
+      exp: "Tobias sống trong căn hộ ghép 3 người (3er-WG) cùng Anna và Marc."
+    },
+    {
+      id: "q13",
+      q: "13. Wie lange fährt Tobias mit der S-Bahn zur Arbeit?",
+      opts: [
+        "Eine Viertelstunde.",
+        "Eine halbe Stunde.",
+        "Fünf Minuten."
+      ],
+      ans: 0,
+      ev: "brauche mit der S-Bahn nur 15 Minuten bis ins Büro.",
+      exp: "15 Minuten = eine Viertelstunde (một phần tư tiếng)."
+    },
+    {
+      id: "q14",
+      q: "14. Warum hat Tobias die Fotos im Hafen mit dem Handy gemacht?",
+      opts: [
+        "Er hat seine Kamera zu Hause vergessen.",
+        "Seine Kamera ist kaputt.",
+        "Er hat gar keine Kamera."
+      ],
+      ans: 1,
+      ev: "Leider ist meine Kamera letzte Woche kaputtgegangen",
+      exp: "Máy ảnh của Tobias bị hỏng tuần trước (kaputtgegangen)."
+    },
+    {
+      id: "q15",
+      q: "15. Was soll Jonas bei seinem Besuch mitbringen?",
+      opts: [
+        "Einen Schlafsack.",
+        "Essen zum Kochen.",
+        "Seine Kamera."
+      ],
+      ans: 2,
+      ev: "bring bitte unbedingt deine gute Kamera mit",
+      exp: "Tobias dặn Jonas nhớ mang theo máy ảnh tốt của cậu ấy."
+    }
+  ]
+};
+
+// --- TEIL 4 (Câu 16–20): Ghép 5 tình huống với 6 mẩu tin Web (a–f, dư 1 tin) ---
+const TEIL4 = {
+  title: "Anzeigen im Internet zuordnen",
+  subtitle: "Fünf Personen suchen etwas im Internet. Lesen Sie die Aufgaben 16 bis 20 und die Anzeigen a bis f. Welche Anzeige passt zu welcher Person? (Eine Anzeige bleibt übrig.)",
+  ads: [
+    { key: "a", url: "www.kochen-mit-spass.de", title: "Kochkurs für Anfänger", txt: "Sie möchten einfache, leckere Gerichte für den Alltag kochen lernen? Jeden Samstag von 14:00 bis 17:00 Uhr. Alle Zutaten sind im Preis inklusive!" },
+    { key: "b", url: "www.fahrrad-werkstatt-fix.de", title: "Schnelle Fahrradreparatur", txt: "Reifen platt oder Licht kaputt? Wir reparieren Ihr Fahrrad schnell und günstig — oft noch am selben Tag! Auch gebrauchte Räder im Angebot." },
+    { key: "c", url: "www.tierpension-glueck.de", title: "Liebevolle Tierbetreuung", txt: "Sie fahren in den Urlaub? Wir kümmern uns zuverlässig um Ihre Katze oder Ihren Hund! Große Zimmer und viel Zeit zum Spielen." },
+    { key: "d", url: "www.musik-studio-klang.de", title: "Musikunterricht für alle", txt: "Klavier, Gitarre oder Geige lernen! Unterricht für Kinder und Erwachsene — einzeln oder in kleinen Gruppen. Erste Probestunde gratis." },
+    { key: "e", url: "www.sprachcafe-international.de", title: "Sprachcafé am Donnerstag", txt: "Neue Leute kennenlernen und kostenlos Deutsch, Englisch oder Spanisch sprechen! Jeden Donnerstag ab 18:30 Uhr im Kulturzentrum." },
+    { key: "f", url: "www.umzug-helfer-studenten.de", title: "Starke Helfer für Ihren Umzug", txt: "Sie ziehen um und brauchen Hilfe beim Möbeltragen? Unsere freundlichen Studenten helfen Ihnen am Wochenende zu fairen Preisen!" }
+  ],
+  qs: [
+    { id: "q16", q: "16. Marco fährt zwei Wochen nach Italien und sucht jemanden, der auf seine Katze aufpasst.", ans: "c", exp: "Tin c (tierpension-glueck.de) nhận chăm sóc chó mèo khi chủ đi du lịch." },
+    { id: "q17", q: "17. Sarah möchte neue Leute treffen und kostenlos Spanisch üben.", ans: "e", exp: "Tin e (sprachcafe-international.de) là câu lạc bộ giao lưu nói tiếng Tây Ban Nha/Đức miễn phí." },
+    { id: "q18", q: "18. Lukas zieht am Wochenende in eine neue Wohnung und kann den schweren Schrank nicht allein tragen.", ans: "f", exp: "Tin f (umzug-helfer-studenten.de) có sinh viên hỗ trợ chuyển nhà và khiêng đồ cuối tuần." },
+    { id: "q19", q: "19. Frau Klein möchte am Wochenende lernen, wie man einfache Gerichte kocht.", ans: "a", exp: "Tin a (kochen-mit-spass.de) mở lớp học nấu ăn cho người mới vào thứ Bảy." },
+    { id: "q20", q: "20. Tims Fahrrad hat ein kaputtes Licht und er braucht schnell Hilfe.", ans: "b", exp: "Tin b (fahrrad-werkstatt-fix.de) sửa đèn và lốp xe đạp nhanh trong ngày." }
+  ]
+};
+
+// ============================================================================
+// 2. STATE & PERSISTENCE
+// ============================================================================
+const STORAGE_KEY = "goethe_a2_lesen_de1_v1";
+
+let state = {
+  answers: {},  // { q1: 1, ..., q16: "c" }
+  graded: false,
+  secLeft: 1800, // 30 minutes
+  violations: 0,
+  violationLog: []
+};
+
+const MAX_VIOLATIONS = 3;
+let lastViolationTs = 0;
+
+let activeTab = "t1";
+let timerInterval = null;
+let timerRunning = false;
+let modalAction = null;
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) state = { ...state, ...JSON.parse(raw) };
+  } catch (e) {}
+}
+
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  updateProgress();
+  updateAntiCheatUI();
+}
+
+function updateProgress() {
+  const cnt = Object.keys(state.answers).filter(k => state.answers[k] !== "" && state.answers[k] !== undefined).length;
+  document.getElementById("progress-pill").textContent = `Đã chọn: ${cnt} / 20`;
+}
+
+// ============================================================================
+// 2B. ANTI-CHEAT ENGINE (CHỐNG BÔI ĐEN, ẤN GIỮ DỊCH & THOÁT TAB TRA TỪ)
+// ============================================================================
+function isExamLocked() {
+  return !state.graded;
+}
+
+function updateAntiCheatUI() {
+  document.body.classList.toggle("exam-locked", isExamLocked());
+  const pill = document.getElementById("anticheat-pill");
+  if (!pill) return;
+  if (state.graded) {
+    pill.textContent = `🛡️ Đã mở khóa ôn tập (${state.violations} lỗi)`;
+    pill.className = "text-xs font-bold px-3 py-1 rounded-full border bg-slate-100 text-slate-600 border-slate-200";
+  } else if (state.violations === 0) {
+    pill.textContent = `🛡️ Chống gian lận: 0/${MAX_VIOLATIONS} lỗi`;
+    pill.className = "text-xs font-bold px-3 py-1 rounded-full border bg-emerald-50 text-emerald-800 border-emerald-200";
+  } else {
+    pill.textContent = `⚠️ Thoát tab: ${state.violations}/${MAX_VIOLATIONS} lỗi`;
+    pill.className = "text-xs font-bold px-3 py-1 rounded-full border bg-rose-100 text-rose-800 border-rose-300";
+  }
+}
+
+function enterFullscreen() {
+  try {
+    const el = document.documentElement;
+    if (!document.fullscreenElement) {
+      if (el.requestFullscreen) el.requestFullscreen().catch(() => {});
+      else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+      showToast("⛶ Đã bật chế độ toàn màn hình!");
+    } else if (document.exitFullscreen) {
+      document.exitFullscreen().catch(() => {});
+    }
+  } catch (e) {}
+}
+
+function registerViolation(reason) {
+  // Chỉ tính lỗi khi đang thi (chưa nộp bài) và đã bắt đầu bấm giờ hoặc chọn ít nhất 1 câu
+  const started = timerRunning || Object.keys(state.answers).length > 0;
+  if (state.graded || !started) return;
+
+  // Chống đếm trùng giữa sự kiện blur và visibilitychange trong vòng 1.5 giây
+  const now = Date.now();
+  if (now - lastViolationTs < 1500) return;
+  lastViolationTs = now;
+
+  state.violations = (state.violations || 0) + 1;
+  const timeStr = new Date().toLocaleTimeString("vi-VN");
+  state.violationLog = state.violationLog || [];
+  state.violationLog.push(`${timeStr} – ${reason}`);
+  saveState();
+
+  if (state.violations >= MAX_VIOLATIONS) {
+    showToast(`🚨 Vi phạm ${MAX_VIOLATIONS}/${MAX_VIOLATIONS} lần thoát tab! Hệ thống tự động nộp bài.`);
+    gradeExam();
+  } else {
+    const body = document.getElementById("cheat-modal-body");
+    body.innerHTML = `Hệ thống phát hiện bạn vừa <strong>${reason}</strong> lúc <b>${timeStr}</b>.<br/>Số lần vi phạm: <strong class="text-rose-600">${state.violations} / ${MAX_VIOLATIONS}</strong>.<br/><span class="text-xs text-slate-500">Nếu vi phạm đủ ${MAX_VIOLATIONS} lần, bài thi sẽ tự động nộp ngay lập tức!</span>`;
+    const m = document.getElementById("cheat-modal");
+    m.classList.remove("hidden");
+    m.classList.add("flex");
+  }
+}
+
+function closeCheatModal() {
+  const m = document.getElementById("cheat-modal");
+  m.classList.add("hidden");
+  m.classList.remove("flex");
+}
+
+function initAntiCheat() {
+  // 1. Chặn chuột phải & menu ấn giữ trên điện thoại (tránh chọn "Dịch" / "Tra cứu")
+  document.addEventListener("contextmenu", (e) => {
+    if (isExamLocked()) {
+      e.preventDefault();
+      showToast("🔒 Không được ấn giữ / chuột phải trong lúc thi!");
+    }
+  });
+
+  // 2. Chặn bôi đen, copy, cắt, kéo thả chữ
+  ["copy", "cut", "selectstart", "dragstart"].forEach((evt) => {
+    document.addEventListener(evt, (e) => {
+      if (isExamLocked()) {
+        e.preventDefault();
+        if (evt === "copy" || evt === "cut") showToast("🔒 Đã khóa sao chép trong lúc làm bài!");
+      }
+    });
+  });
+
+  // 3. Chặn phím tắt Copy / Chọn tất cả / In / Xem mã nguồn
+  document.addEventListener("keydown", (e) => {
+    if (!isExamLocked()) return;
+    const key = e.key.toLowerCase();
+    if ((e.ctrlKey || e.metaKey) && ["c", "a", "x", "u", "p", "s"].includes(key)) {
+      e.preventDefault();
+      showToast("🔒 Phím tắt này đã bị khóa trong chế độ thi!");
+    }
+  });
+
+  // 4. Phát hiện chuyển tab / thu nhỏ trình duyệt / chuyển sang app từ điển
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) registerViolation("chuyển tab / thoát trình duyệt");
+  });
+
+  window.addEventListener("blur", () => {
+    registerViolation("rời khỏi cửa sổ làm bài");
+  });
+}
+
+// ============================================================================
+// 3. TIMER, TOAST & MODAL
+// ============================================================================
+function updateClockUI() {
+  const m = String(Math.floor(state.secLeft / 60)).padStart(2, "0");
+  const s = String(state.secLeft % 60).padStart(2, "0");
+  const el = document.getElementById("exam-clock");
+  if (el) el.textContent = `${m}:${s}`;
+}
+
+function toggleTimer() {
+  if (state.graded) return;
+  const btn = document.getElementById("timer-btn");
+  if (timerRunning) {
+    clearInterval(timerInterval);
+    timerRunning = false;
+    btn.textContent = "Tiếp tục";
+  } else {
+    timerRunning = true;
+    btn.textContent = "Tạm dừng";
+    if (!document.fullscreenElement) enterFullscreen();
+    timerInterval = setInterval(() => {
+      if (state.secLeft > 0) {
+        state.secLeft--;
+        updateClockUI();
+        saveState();
+      } else {
+        clearInterval(timerInterval);
+        timerRunning = false;
+        showToast("⏰ Hết 30 phút! Hệ thống tự động nộp bài.");
+        gradeExam();
+      }
+    }, 1000);
+  }
+}
+
+let toastT = null;
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.remove("translate-y-20", "opacity-0");
+  clearTimeout(toastT);
+  toastT = setTimeout(() => t.classList.add("translate-y-20", "opacity-0"), 2400);
+}
+
+function openModal(action) {
+  modalAction = action;
+  const title = document.getElementById("modal-title");
+  const body = document.getElementById("modal-body");
+  const okBtn = document.getElementById("modal-ok-btn");
+  if (action === "submit") {
+    title.textContent = "Nộp bài & Chấm điểm Lesen A2?";
+    body.textContent = "Hệ thống sẽ chấm toàn bộ 20 câu (thang điểm 100), tô vàng câu dẫn chứng trong bài đọc và hiện giải thích tiếng Việt chi tiết.";
+    okBtn.className = "px-4 py-2 rounded-xl text-sm font-bold bg-emerald-600 hover:bg-emerald-700 text-white";
+    okBtn.textContent = "Nộp bài ngay";
+  } else {
+    title.textContent = "Làm lại toàn bộ đề thi?";
+    body.textContent = "Mọi đáp án đã chọn sẽ bị xóa và đồng hồ sẽ đặt lại về 30:00.";
+    okBtn.className = "px-4 py-2 rounded-xl text-sm font-bold bg-rose-600 hover:bg-rose-700 text-white";
+    okBtn.textContent = "Xác nhận làm lại";
+  }
+  const m = document.getElementById("modal");
+  m.classList.remove("hidden"); m.classList.add("flex");
+}
+
+function closeModal() {
+  const m = document.getElementById("modal");
+  m.classList.add("hidden"); m.classList.remove("flex");
+  modalAction = null;
+}
+
+function confirmModal() {
+  if (modalAction === "submit") gradeExam();
+  else if (modalAction === "reset") resetExam();
+  closeModal();
+}
+
+// ============================================================================
+// 4. GRADING & SCORING (20 QUESTIONS x 5 PTS = 100 PTS)
+// ============================================================================
+function calcScores() {
+  const countOk = (list) => list.filter(q => state.answers[q.id] === q.ans).length;
+  const s1 = countOk(TEIL1.qs);
+  const s2 = countOk(TEIL2.qs);
+  const s3 = countOk(TEIL3.qs);
+  const s4 = countOk(TEIL4.qs);
+  const totalCorrect = s1 + s2 + s3 + s4;
+  return { s1, s2, s3, s4, totalCorrect, score100: totalCorrect * 5 };
+}
+
+function gradeExam() {
+  clearInterval(timerInterval);
+  timerRunning = false;
+  state.graded = true;
+  saveState();
+  document.getElementById("tab-res-btn").classList.remove("hidden");
+  const btn = document.getElementById("top-submit-btn");
+  btn.textContent = "↺ Làm lại";
+  btn.onclick = () => openModal("reset");
+  btn.className = "px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-xs sm:text-sm transition";
+  const sc = calcScores();
+  showToast(`🎯 Hoàn thành! Điểm của bạn: ${sc.score100}/100 (${sc.totalCorrect}/20 câu đúng).`);
+  switchTab("result");
+}
+
+function resetExam() {
+  clearInterval(timerInterval);
+  timerRunning = false;
+  state = { answers: {}, graded: false, secLeft: 1800, violations: 0, violationLog: [] };
+  saveState();
+  updateClockUI();
+  document.getElementById("timer-btn").textContent = "Bắt đầu";
+  document.getElementById("tab-res-btn").classList.add("hidden");
+  const btn = document.getElementById("top-submit-btn");
+  btn.textContent = "Nộp bài";
+  btn.onclick = () => openModal("submit");
+  btn.className = "px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow-xs transition";
+  showToast("Đã đặt lại đề thi mới!");
+  switchTab("t1");
+}
+
+function pickAns(id, val) {
+  if (state.graded) return;
+  state.answers[id] = val;
+  saveState();
+  renderActiveTab();
+}
+
+// ============================================================================
+// 5. NAVIGATION & RENDERERS
+// ============================================================================
+function switchTab(tab) {
+  activeTab = tab;
+  document.querySelectorAll(".nav-tab").forEach(b => {
+    const on = b.dataset.tab === tab;
+    b.className = `nav-tab px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition ${on ? 'bg-indigo-600 text-white shadow-xs' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'} ${b.id==='tab-res-btn' && !state.graded ? 'hidden' : ''}`;
+  });
+  renderActiveTab();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function renderActiveTab() {
+  if (activeTab === "t1") renderTeil1();
+  else if (activeTab === "t2") renderTeil2();
+  else if (activeTab === "t3") renderTeil3();
+  else if (activeTab === "t4") renderTeil4();
+  else renderResult();
+}
+
+function renderMCQCard(q) {
+  const ch = state.answers[q.id];
+  return `
+    <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-xs space-y-2.5">
+      <p class="font-bold text-slate-900 text-sm sm:text-base">${q.q}</p>
+      <div class="grid grid-cols-1 gap-2">
+        ${q.opts.map((opt, oi) => {
+          let cls = "text-left px-4 py-2.5 rounded-xl border text-xs sm:text-sm font-semibold transition ";
+          if (state.graded) {
+            if (oi === q.ans) cls += "bg-emerald-100 border-emerald-500 text-emerald-900";
+            else if (ch === oi) cls += "bg-rose-100 border-rose-500 text-rose-900";
+            else cls += "bg-white border-slate-200 text-slate-400";
+          } else if (ch === oi) {
+            cls += "bg-indigo-600 border-indigo-600 text-white";
+          } else {
+            cls += "bg-white border-slate-300 text-slate-800 hover:border-indigo-400 hover:bg-slate-50";
+          }
+          return `<button onclick="pickAns('${q.id}',${oi})" class="${cls}"><strong class="mr-1.5">${String.fromCharCode(97 + oi)})</strong> ${opt}</button>`;
+        }).join("")}
+      </div>
+      ${state.graded ? `<div class="p-2.5 rounded-xl text-xs sm:text-sm font-semibold ${ch===q.ans?'bg-emerald-50 text-emerald-800':'bg-rose-50 text-rose-800'}">${ch===q.ans?'✅ Chính xác!':`❌ Sai (Đáp án: <b>${String.fromCharCode(97+q.ans)}</b>).`} ${q.exp}</div>` : ''}
+    </div>
+  `;
+}
+
+// --- TEIL 1 ---
+function renderTeil1() {
+  let htmlTxt = TEIL1.text;
+  if (state.graded) {
+    TEIL1.qs.forEach(q => { htmlTxt = htmlTxt.replace(q.ev, `<mark class="ev-hl">${q.ev}</mark>`); });
+  }
+  document.getElementById("app-main").innerHTML = `
+    <div class="fade-in space-y-4">
+      <div class="bg-indigo-50 border border-indigo-200 rounded-2xl p-4">
+        <div class="text-xs font-extrabold uppercase tracking-wider text-indigo-700">Lesen – Teil 1 (25 điểm)</div>
+        <h2 class="font-extrabold text-indigo-950 text-base sm:text-lg mt-0.5">${TEIL1.title}</h2>
+        <p class="text-xs sm:text-sm text-indigo-900 mt-0.5">${TEIL1.subtitle}</p>
+      </div>
+
+      <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-xs">
+        <div class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-2">Zeitungstext</div>
+        <p class="text-sm sm:text-base leading-relaxed text-slate-800">${htmlTxt}</p>
+      </div>
+
+      <div class="space-y-3">
+        ${TEIL1.qs.map(q => renderMCQCard(q)).join("")}
+      </div>
+
+      <div class="flex justify-end pt-2">
+        <button onclick="switchTab('t2')" class="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm">
+          Sang Teil 2 (Bảng chỉ dẫn) →
+        </button>
+      </div>
+    </div>
+  `;
+}
+
+// --- TEIL 2 ---
+function renderTeil2() {
+  document.getElementById("app-main").innerHTML = `
+    <div class="fade-in space-y-4">
+      <div class="bg-blue-50 border border-blue-200 rounded-2xl p-4">
+        <div class="text-xs font-extrabold uppercase tracking-wider text-blue-700">Lesen – Teil 2 (25 điểm)</div>
+        <h2 class="font-extrabold text-blue-950 text-base sm:text-lg mt-0.5">${TEIL2.title}</h2>
+        <p class="text-xs sm:text-sm text-blue-900 mt-0.5">${TEIL2.subtitle}</p>
+      </div>
+
+      <div class="bg-white rounded-2xl p-5 border-2 border-slate-800 shadow-xs space-y-2.5">
+        <div class="text-center font-extrabold text-slate-900 text-base uppercase tracking-wide pb-2 border-b border-slate-200">🏬 KAUFHAUS ZENTRUM – WEGWEISER</div>
+        <div class="divide-y divide-slate-200">
+          ${TEIL2.floors.map(f => `
+            <div class="py-2.5 flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-4">
+              <span class="sm:w-40 shrink-0 font-extrabold text-sm text-indigo-900 bg-indigo-50 px-3 py-1 rounded-lg text-center">${f.level}</span>
+              <span class="text-sm text-slate-800 font-medium">${f.desc}</span>
+            </div>
+          `).join("")}
+        </div>
+      </div>
+
+      <div class="space-y-3">
+        ${TEIL2.qs.map(q => renderMCQCard(q)).join("")}
+      </div>
+
+      <div class="flex justify-between pt-2">
+        <button onclick="switchTab('t1')" class="px-5 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-700 font-bold text-sm hover:bg-slate-50">← Teil 1</button>
+        <button onclick="switchTab('t3')" class="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm">Sang Teil 3 (E-Mail) →</button>
+      </div>
+    </div>
+  `;
+}
+
+// --- TEIL 3 ---
+function renderTeil3() {
+  let htmlTxt = TEIL3.text;
+  if (state.graded) {
+    TEIL3.qs.forEach(q => { htmlTxt = htmlTxt.replace(q.ev, `<mark class="ev-hl">${q.ev}</mark>`); });
+  }
+  document.getElementById("app-main").innerHTML = `
+    <div class="fade-in space-y-4">
+      <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4">
+        <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-700">Lesen – Teil 3 (25 điểm)</div>
+        <h2 class="font-extrabold text-emerald-950 text-base sm:text-lg mt-0.5">${TEIL3.title}</h2>
+        <p class="text-xs sm:text-sm text-emerald-900 mt-0.5">${TEIL3.subtitle}</p>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+        <div class="bg-slate-50 px-5 py-3 border-b border-slate-200 text-xs sm:text-sm space-y-0.5 text-slate-600">
+          <div><strong>Von:</strong> ${TEIL3.meta.from}</div>
+          <div><strong>An:</strong> ${TEIL3.meta.to}</div>
+          <div><strong>Betreff:</strong> <span class="text-slate-900 font-bold">${TEIL3.meta.subject}</span></div>
+        </div>
+        <div class="p-5 sm:p-6 whitespace-pre-line text-sm sm:text-base leading-relaxed text-slate-800">${htmlTxt}</div>
+      </div>
+
+      <div class="space-y-3">
+        ${TEIL3.qs.map(q => renderMCQCard(q)).join("")}
+      </div>
+
+      <div class="flex justify-between pt-2">
+        <button onclick="switchTab('t2')" class="px-5 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-700 font-bold text-sm hover:bg-slate-50">← Teil 2</button>
+        <button onclick="switchTab('t4')" class="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm">Sang Teil 4 (Quảng cáo) →</button>
+      </div>
+    </div>
+  `;
+}
+
+// --- TEIL 4 ---
+function renderTeil4() {
+  document.getElementById("app-main").innerHTML = `
+    <div class="fade-in space-y-4">
+      <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4">
+        <div class="text-xs font-extrabold uppercase tracking-wider text-amber-800">Lesen – Teil 4 (25 điểm)</div>
+        <h2 class="font-extrabold text-amber-950 text-base sm:text-lg mt-0.5">${TEIL4.title}</h2>
+        <p class="text-xs sm:text-sm text-amber-900 mt-0.5">${TEIL4.subtitle}</p>
+      </div>
+
+      <!-- 6 Web Ads -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        ${TEIL4.ads.map(ad => `
+          <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs space-y-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-0.5 rounded-lg bg-indigo-600 text-white font-extrabold text-xs">Tin ${ad.key}</span>
+              <span class="text-xs font-bold text-blue-700 truncate">🌐 ${ad.url}</span>
+            </div>
+            <div class="font-extrabold text-slate-900 text-sm pt-1">${ad.title}</div>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${ad.txt}</p>
+          </div>
+        `).join("")}
+      </div>
+
+      <!-- 5 Matching Questions -->
+      <div class="space-y-3 pt-1">
+        ${TEIL4.qs.map(q => {
+          const ch = state.answers[q.id] || "";
+          const ok = ch === q.ans;
+          return `
+            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-xs space-y-2.5">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <p class="font-bold text-slate-900 text-sm sm:text-base flex-1">${q.q}</p>
+                <div class="flex flex-wrap gap-1.5 shrink-0">
+                  ${TEIL4.ads.map(ad => {
+                    let cls = "w-10 h-10 rounded-xl border-2 font-extrabold text-sm transition ";
+                    if (state.graded) {
+                      if (ad.key === q.ans) cls += "bg-emerald-100 border-emerald-500 text-emerald-900";
+                      else if (ch === ad.key) cls += "bg-rose-100 border-rose-500 text-rose-900";
+                      else cls += "bg-white border-slate-200 text-slate-300";
+                    } else if (ch === ad.key) {
+                      cls += "bg-indigo-600 border-indigo-600 text-white";
+                    } else {
+                      cls += "bg-white border-slate-300 text-slate-700 hover:border-indigo-400";
+                    }
+                    return `<button onclick="pickAns('${q.id}','${ad.key}')" class="${cls}">${ad.key}</button>`;
+                  }).join("")}
+                </div>
+              </div>
+              ${state.graded ? `<div class="p-2.5 rounded-xl text-xs sm:text-sm font-semibold ${ok?'bg-emerald-50 text-emerald-800':'bg-rose-50 text-rose-800'}">${ok?'✅ Chính xác!':`❌ Sai (Đáp án: <b>Tin ${q.ans}</b>).`} ${q.exp}</div>` : ''}
+            </div>
+          `;
+        }).join("")}
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+        <button onclick="switchTab('t3')" class="px-5 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-700 font-bold text-sm hover:bg-slate-50">← Teil 3</button>
+        ${!state.graded ? `
+          <button onclick="openModal('submit')" class="px-7 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm sm:text-base shadow-md">
+            ✅ Nộp bài & Chấm điểm (20 câu)
+          </button>
+        ` : `
+          <button onclick="switchTab('result')" class="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm">🏆 Xem Phiếu điểm →</button>
+        `}
+      </div>
+    </div>
+  `;
+}
+
+// --- RESULT VIEW ---
+function renderResult() {
+  const s = calcScores();
+  const passed = s.score100 >= 60;
+  const grade = s.score100 >= 90 ? "Sehr gut (Xuất sắc!)" : s.score100 >= 80 ? "Gut (Giỏi!)" : s.score100 >= 70 ? "Befriedigend (Khá)" : s.score100 >= 60 ? "Ausreichend (Đạt chuẩn A2)" : "Nicht bestanden (Chưa đạt – cần ≥ 60đ)";
+
+  document.getElementById("app-main").innerHTML = `
+    <div class="fade-in max-w-3xl mx-auto space-y-5">
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border-2 ${passed ? 'border-emerald-300' : 'border-rose-300'} shadow-md text-center space-y-3">
+        <span class="inline-block px-4 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider ${passed ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
+          ${passed ? '🎉 BESTANDEN (ĐẠT CHUẨN GOETHE A2)' : '⚠️ CẦN LUYỆN ĐỌC THÊM'}
+        </span>
+        <div class="text-5xl sm:text-6xl font-extrabold text-slate-900">${s.score100}<span class="text-2xl text-slate-400">/100</span></div>
+        <div class="text-base font-bold ${passed ? 'text-emerald-700' : 'text-rose-700'}">${grade} — Đúng ${s.totalCorrect}/20 câu</div>
+        <div class="pt-3 flex flex-wrap justify-center gap-2">
+          <button onclick="switchTab('t1')" class="px-3.5 py-2 rounded-xl bg-indigo-50 text-indigo-800 font-bold text-xs sm:text-sm hover:bg-indigo-100">Xem Teil 1</button>
+          <button onclick="switchTab('t2')" class="px-3.5 py-2 rounded-xl bg-blue-50 text-blue-800 font-bold text-xs sm:text-sm hover:bg-blue-100">Xem Teil 2</button>
+          <button onclick="switchTab('t3')" class="px-3.5 py-2 rounded-xl bg-emerald-50 text-emerald-800 font-bold text-xs sm:text-sm hover:bg-emerald-100">Xem Teil 3</button>
+          <button onclick="switchTab('t4')" class="px-3.5 py-2 rounded-xl bg-amber-50 text-amber-900 font-bold text-xs sm:text-sm hover:bg-amber-100">Xem Teil 4</button>
+          <button onclick="openModal('reset')" class="px-4 py-2 rounded-xl bg-slate-900 text-white font-bold text-xs sm:text-sm hover:bg-slate-800">↺ Làm lại đề</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        ${[
+          { lbl: "Teil 1 (Báo)", val: s.s1, tab: "t1" },
+          { lbl: "Teil 2 (Chỉ dẫn)", val: s.s2, tab: "t2" },
+          { lbl: "Teil 3 (E-Mail)", val: s.s3, tab: "t3" },
+          { lbl: "Teil 4 (Quảng cáo)", val: s.s4, tab: "t4" }
+        ].map(item => `
+          <div onclick="switchTab('${item.tab}')" class="cursor-pointer bg-white rounded-2xl p-4 border border-slate-200 hover:border-indigo-400 transition text-center">
+            <div class="text-xs font-bold text-slate-500">${item.lbl}</div>
+            <div class="text-2xl font-extrabold mt-1 ${item.val >= 3 ? 'text-emerald-600' : 'text-rose-600'}">${item.val}/5</div>
+            <div class="text-xs font-semibold text-slate-400">${item.val * 5}/25 điểm</div>
+          </div>
+        `).join("")}
+      </div>
+
+      <!-- Báo cáo chống gian lận cho giáo viên kiểm tra -->
+      <div class="bg-white rounded-2xl p-5 border ${state.violations === 0 ? 'border-emerald-200' : 'border-rose-200'} shadow-xs space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="font-extrabold text-sm sm:text-base text-slate-900">🛡️ Báo cáo Chế độ Thi Nghiêm Túc (Dành cho Giáo viên)</h3>
+          <span class="px-3 py-1 rounded-full text-xs font-extrabold ${state.violations === 0 ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
+            ${state.violations === 0 ? '✅ Trung thực (0 lần thoát tab)' : `⚠️ Đã thoát tab ${state.violations}/${MAX_VIOLATIONS} lần`}
+          </span>
+        </div>
+        ${state.violationLog && state.violationLog.length > 0 ? `
+          <ul class="list-disc pl-5 text-xs text-rose-700 space-y-1 pt-1">
+            ${state.violationLog.map(log => `<li>${log}</li>`).join("")}
+          </ul>
+        ` : `<p class="text-xs text-slate-500">Học sinh hoàn thành bài thi liên tục mà không rời khỏi màn hình hay chuyển tab tra từ.</p>`}
+      </div>
+    </div>
+  `;
+}
+
+// ============================================================================
+// 6. INIT
+// ============================================================================
+loadState();
+initAntiCheat();
+updateClockUI();
+updateProgress();
+updateAntiCheatUI();
+if (state.graded) {
+  document.getElementById("tab-res-btn").classList.remove("hidden");
+  const btn = document.getElementById("top-submit-btn");
+  btn.textContent = "↺ Làm lại";
+  btn.onclick = () => openModal("reset");
+  btn.className = "px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-xs sm:text-sm transition";
+  switchTab("result");
+} else {
+  switchTab("t1");
+}
+</script>
+</body>
+</html>

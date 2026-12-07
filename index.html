@@ -3,15 +3,517 @@
 
 <head>
     <meta charset="UTF-8">
-    <title>Deutsch Lernen</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deutsch Lernen | Lernplattform</title>
+
+    <style>
+        :root {
+            --primary: #172554;
+            --background: #f5f7fb;
+            --white: #ffffff;
+            --text: #1e293b;
+            --muted: #64748b;
+            --border: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Segoe UI", system-ui, sans-serif;
+            background: var(--background);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        /* ================= HEADER ================= */
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 22px 5%;
+            background: white;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 23px;
+            font-weight: 800;
+        }
+
+        .flag {
+            width: 32px;
+            height: 22px;
+            border-radius: 4px;
+            background: linear-gradient(to bottom,
+                    #171717 33.33%,
+                    #dd0000 33.33%,
+                    #dd0000 66.66%,
+                    #ffce00 66.66%);
+        }
+
+        .header-text {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        /* ================= HERO ================= */
+
+        .hero {
+            padding: 55px 5%;
+            background: linear-gradient(120deg, #172554, #344e78);
+            color: white;
+        }
+
+        .hero-label {
+            color: #fcd34d;
+            font-size: 12px;
+            letter-spacing: 3px;
+            font-weight: 700;
+        }
+
+        .hero h1 {
+            font-size: clamp(28px, 5vw, 44px);
+            margin: 12px 0;
+        }
+
+        .hero p {
+            color: #dbeafe;
+            line-height: 1.8;
+        }
+
+        /* ================= LAYOUT ================= */
+
+        .layout {
+            display: flex;
+            min-height: 65vh;
+        }
+
+        .sidebar {
+            width: 230px;
+            flex-shrink: 0;
+            background: white;
+            padding: 30px 20px;
+            border-right: 1px solid var(--border);
+        }
+
+        .sidebar h3 {
+            font-size: 12px;
+            letter-spacing: 2px;
+            color: var(--muted);
+            margin-bottom: 20px;
+        }
+
+        .filter-btn {
+            display: block;
+            width: 100%;
+            text-align: left;
+            padding: 14px;
+            margin-bottom: 8px;
+            border: none;
+            border-radius: 8px;
+            background: transparent;
+            color: var(--muted);
+            font-size: 14px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            color: #1d4ed8;
+            background: #e8efff;
+        }
+
+        .filter-btn.active {
+            font-weight: 700;
+        }
+
+        /* ================= CONTENT ================= */
+
+        main {
+            flex: 1;
+            min-width: 0;
+            padding: 30px;
+        }
+
+        .search {
+            width: 100%;
+            max-width: 500px;
+            padding: 14px 18px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            outline: none;
+            background: white;
+            font-size: 15px;
+        }
+
+        .search:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px #dbeafe;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 28px 0 20px;
+        }
+
+        #lesson-count {
+            font-size: 13px;
+            color: var(--muted);
+            font-weight: normal;
+        }
+
+        /* ================= LESSON CARDS ================= */
+
+        .lesson-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 20px;
+        }
+
+        .lesson-card {
+            display: flex;
+            flex-direction: column;
+            min-height: 235px;
+            padding: 24px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            text-decoration: none;
+            color: var(--text);
+            transition: 0.25s ease;
+        }
+
+        .lesson-card:hover {
+            transform: translateY(-5px);
+            border-color: #93c5fd;
+            box-shadow: 0 12px 30px #1e293b12;
+        }
+
+        .badge {
+            align-self: flex-start;
+            padding: 5px 12px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 13px;
+        }
+
+        .A1 {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .A2 {
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
+
+        .B1 {
+            background: #f3e8ff;
+            color: #7e22ce;
+        }
+
+        .lesson-card h3 {
+            margin: 18px 0 8px;
+            font-size: 20px;
+        }
+
+        .description {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .category {
+            margin: 15px 0;
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .open-btn {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: auto;
+            padding: 12px 14px;
+            background: #f1f5f9;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .lesson-card:hover .open-btn {
+            background: var(--primary);
+            color: white;
+        }
+
+        .empty {
+            padding: 30px 0;
+            color: var(--muted);
+        }
+
+        footer {
+            padding: 24px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 13px;
+            border-top: 1px solid var(--border);
+            background: white;
+        }
+
+        /* ================= MOBILE ================= */
+
+        @media (max-width: 768px) {
+            header {
+                padding: 18px 20px;
+            }
+
+            .header-text {
+                display: none;
+            }
+
+            .layout {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                display: flex;
+                width: 100%;
+                padding: 12px;
+                gap: 8px;
+                overflow-x: auto;
+                border-right: none;
+                border-bottom: 1px solid var(--border);
+            }
+
+            .sidebar h3 {
+                display: none;
+            }
+
+            .filter-btn {
+                width: auto;
+                flex-shrink: 0;
+                margin: 0;
+                text-align: center;
+                padding: 12px 18px;
+            }
+
+            main {
+                padding: 20px;
+            }
+
+            .search {
+                max-width: none;
+            }
+
+            .lesson-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
 </head>
 
 <body>
-    <h1>Deutsch Lernen</h1>
 
-    <a href="./a1_lektion5/">A1 - Lektion 5</a>
-    <a href="./a2_thi/">A2 - Đề thi thử</a>
-    <a href="./LienTuDoi/">B1 - Liên từ đôi</a>
+    <header>
+        <div class="logo">
+            <span class="flag"></span>
+            Deutsch Lernen
+        </div>
+
+        <span class="header-text">
+            Online-Lernplattform
+        </span>
+    </header>
+
+    <section class="hero">
+        <span class="hero-label">DEUTSCH ENTDECKEN</span>
+
+        <h1>Willkommen zurück! 👋</h1>
+
+        <p>Jeden Tag ein bisschen besser.</p>
+        <p>Học tiếng Đức, tiến bộ mỗi ngày.</p>
+    </section>
+
+    <div class="layout">
+
+        <aside class="sidebar">
+            <h3>SPRACHNIVEAU</h3>
+
+            <button class="filter-btn active" data-level="All">
+                Tất cả bài học
+            </button>
+
+            <button class="filter-btn" data-level="A1">
+                A1 · Anfänger
+            </button>
+
+            <button class="filter-btn" data-level="A2">
+                A2 · Grundstufe
+            </button>
+
+            <button class="filter-btn" data-level="B1">
+                B1 · Mittelstufe
+            </button>
+        </aside>
+
+        <main>
+
+            <input type="search" id="search" class="search" placeholder="Tìm kiếm bài học..."
+                aria-label="Tìm kiếm bài học">
+
+            <h2 class="section-title">
+                Bibliothek
+                <span id="lesson-count"></span>
+            </h2>
+
+            <div class="lesson-grid" id="lesson-grid"></div>
+
+        </main>
+
+    </div>
+
+    <footer>
+        Deutsch Lernen © 2026 · Lernen ohne Grenzen
+    </footer>
+
+    <script>
+        // ================= LESSON DATA =================
+
+        const lessons = [
+            {
+                id: 1,
+                level: "A1",
+                title: "Lektion 5",
+                description: "Từ vựng và bài tập vận dụng",
+                category: "Wortschatz",
+                url: "./a1_lektion5/"
+            },
+            {
+                id: 2,
+                level: "A2",
+                title: "Goethe Prüfung",
+                description: "Đề thi thử kỹ năng Lesen",
+                category: "Prüfung",
+                url: "./a2_thi/"
+            },
+            {
+                id: 3,
+                level: "B1",
+                title: "Doppelkonjunktionen",
+                description: "Ngữ pháp và bài tập liên từ đôi",
+                category: "Grammatik",
+                url: "./LienTuDoi/"
+            }
+        ];
+
+        // ================= STATE =================
+
+        let currentLevel = "All";
+
+        const grid = document.getElementById("lesson-grid");
+        const search = document.getElementById("search");
+        const count = document.getElementById("lesson-count");
+
+        // ================= RENDER =================
+
+        function renderLessons() {
+
+            const keyword = search.value.toLowerCase().trim();
+
+            const filtered = lessons
+                .filter(lesson => {
+
+                    const matchLevel =
+                        currentLevel === "All" ||
+                        lesson.level === currentLevel;
+
+                    const matchSearch = [
+                        lesson.title,
+                        lesson.description,
+                        lesson.category,
+                        lesson.level
+                    ].join(" ").toLowerCase().includes(keyword);
+
+                    return matchLevel && matchSearch;
+
+                })
+                .sort((a, b) => a.id - b.id);
+
+            count.textContent = `${filtered.length} bài học`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <p class="empty">
+                        Không tìm thấy bài học phù hợp.
+                    </p>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(lesson => `
+                <a class="lesson-card" href="${lesson.url}">
+
+                    <span class="badge ${lesson.level}">
+                        ${lesson.level}
+                    </span>
+
+                    <h3>${lesson.title}</h3>
+
+                    <p class="description">
+                        ${lesson.description}
+                    </p>
+
+                    <span class="category">
+                        ${lesson.category}
+                    </span>
+
+                    <div class="open-btn">
+                        Vào bài học
+                        <span>↗</span>
+                    </div>
+
+                </a>
+            `).join("");
+        }
+
+        // ================= EVENTS =================
+
+        document.querySelectorAll(".filter-btn")
+            .forEach(button => {
+
+                button.addEventListener("click", () => {
+
+                    document.querySelectorAll(".filter-btn")
+                        .forEach(btn => {
+                            btn.classList.remove("active");
+                        });
+
+                    button.classList.add("active");
+
+                    currentLevel = button.dataset.level;
+
+                    renderLessons();
+                });
+            });
+
+        search.addEventListener("input", renderLessons);
+
+        renderLessons();
+
+    </script>
+
 </body>
 
 </html>

@@ -1,0 +1,2435 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Konjunktionen Pro: sowohl... als auch & weder... noch (B1)</title>
+    <style>
+        :root {
+            --primary: #2b4c8c;
+            --primary-dark: #1e3666;
+            --primary-light: #e8eef9;
+            --accent: #e11d48;
+            --accent-light: #ffe4e6;
+            --emerald: #059669;
+            --emerald-light: #d1fae5;
+            --amber: #d97706;
+            --amber-light: #fef3c7;
+            --bg: #f1f5f9;
+            --card: #ffffff;
+            --text: #1e293b;
+            --muted: #64748b;
+            --border: #e2e8f0;
+            --radius: 14px;
+            --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* Layout */
+        .app-shell {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 280px;
+            background: var(--card);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            z-index: 50;
+            transition: transform 0.25s ease;
+            flex-shrink: 0;
+        }
+
+        .sidebar-header {
+            padding: 20px 18px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-logo {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--primary), #4338ca);
+            color: #fff;
+            font-weight: 800;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .brand-title {
+            font-weight: 800;
+            font-size: 15px;
+            color: var(--primary-dark);
+            line-height: 1.2;
+        }
+
+        .brand-sub {
+            font-size: 11px;
+            color: var(--accent);
+            font-weight: 700;
+            margin-top: 2px;
+        }
+
+        .close-sb-btn {
+            display: none;
+            background: transparent;
+            border: none;
+            font-size: 22px;
+            color: var(--muted);
+            cursor: pointer;
+            padding: 4px 8px;
+            border-radius: 8px;
+        }
+
+        .close-sb-btn:hover {
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        .sidebar-stats {
+            margin: 14px 14px 8px;
+            padding: 14px;
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 8px;
+            background: var(--border);
+            border-radius: 99px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), #4f46e5);
+            border-radius: 99px;
+            transition: width 0.4s ease;
+        }
+
+        .stat-mini-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .stat-mini {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 8px;
+            text-align: center;
+        }
+
+        .stat-mini-val {
+            font-size: 14px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .stat-mini-val.xp {
+            color: var(--amber);
+        }
+
+        .stat-mini-lbl {
+            font-size: 11px;
+            color: var(--muted);
+        }
+
+        .nav-list {
+            flex: 1;
+            overflow-y: auto;
+            padding: 10px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .nav-btn {
+            width: 100%;
+            text-align: left;
+            border: none;
+            background: transparent;
+            padding: 11px 12px;
+            border-radius: 11px;
+            cursor: pointer;
+            font-size: 13.5px;
+            font-weight: 600;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            transition: all 0.15s ease;
+        }
+
+        .nav-btn:hover {
+            background: var(--bg);
+        }
+
+        .nav-btn.active {
+            background: var(--primary-light);
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .nav-badge {
+            background: var(--accent);
+            color: #fff;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 2px 7px;
+            border-radius: 99px;
+            min-width: 22px;
+            text-align: center;
+        }
+
+        .nav-badge.hidden {
+            display: none;
+        }
+
+        .sidebar-footer {
+            padding: 12px;
+            border-top: 1px solid var(--border);
+        }
+
+        .btn-reset-all {
+            width: 100%;
+            padding: 9px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: #fff;
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-reset-all:hover {
+            background: var(--accent-light);
+            color: var(--accent);
+            border-color: #fecdd3;
+        }
+
+        /* Main Content */
+        .main-wrap {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 30;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border);
+            padding: 12px 24px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+        }
+
+        .menu-btn {
+            display: none;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 7px 11px;
+            font-size: 18px;
+            cursor: pointer;
+            color: var(--text);
+        }
+
+        .topbar-title {
+            font-size: 17px;
+            font-weight: 800;
+            color: var(--primary-dark);
+        }
+
+        .topbar-sub {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        /* German Special Char Bar */
+        .char-bar {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            background: var(--bg);
+            padding: 4px 6px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+
+        .char-bar-lbl {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--muted);
+            padding: 0 4px;
+        }
+
+        .char-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: #fff;
+            color: var(--primary-dark);
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .char-btn:hover {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+
+        .content {
+            flex: 1;
+            padding: 24px;
+            max-width: 980px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.25s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(6px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Cards & Typography */
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 20px;
+            box-shadow: var(--shadow);
+            margin-bottom: 18px;
+        }
+
+        .card-title {
+            font-size: 17px;
+            font-weight: 800;
+            color: var(--primary-dark);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .conj {
+            color: var(--accent);
+            font-weight: 800;
+            font-style: italic;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 99px;
+            font-size: 11.5px;
+            font-weight: 700;
+        }
+
+        .badge-blue {
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+
+        .badge-red {
+            background: var(--accent-light);
+            color: var(--accent);
+        }
+
+        .badge-green {
+            background: var(--emerald-light);
+            color: var(--emerald);
+        }
+
+        .badge-amber {
+            background: var(--amber-light);
+            color: var(--amber);
+        }
+
+        /* Tables */
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13.5px;
+        }
+
+        th,
+        td {
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            background: #f8fafc;
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+
+        /* Sub-tabs */
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            background: var(--card);
+            padding: 8px;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            margin-bottom: 18px;
+        }
+
+        .tab-btn {
+            padding: 9px 14px;
+            border-radius: 10px;
+            border: none;
+            background: transparent;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--muted);
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .tab-btn:hover {
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        .tab-btn.active {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        /* Buttons & Inputs */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 9px 16px;
+            border-radius: 10px;
+            border: none;
+            font-size: 13.5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-emerald {
+            background: var(--emerald);
+            color: #fff;
+        }
+
+        .btn-emerald:hover {
+            background: #047857;
+        }
+
+        .btn-amber {
+            background: var(--amber-light);
+            color: #92400e;
+        }
+
+        .btn-amber:hover {
+            background: #fde68a;
+        }
+
+        .btn-ghost {
+            background: var(--bg);
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+
+        .btn-ghost:hover {
+            background: #e2e8f0;
+        }
+
+        .btn-danger {
+            background: var(--accent);
+            color: #fff;
+        }
+
+        .btn-danger:hover {
+            background: #be123c;
+        }
+
+        .btn-sm {
+            padding: 6px 12px;
+            font-size: 12.5px;
+        }
+
+        .input,
+        .textarea {
+            width: 100%;
+            padding: 10px 14px;
+            border-radius: 10px;
+            border: 1.5px solid #cbd5e1;
+            font-size: 14px;
+            font-family: inherit;
+            outline: none;
+            transition: border-color 0.15s, box-shadow 0.15s;
+        }
+
+        .input:focus,
+        .textarea:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(43, 76, 140, 0.14);
+        }
+
+        .input.ok {
+            border-color: var(--emerald);
+            background: #ecfdf5;
+        }
+
+        .input.err {
+            border-color: var(--accent);
+            background: #fff1f2;
+        }
+
+        /* MCQ Options */
+        .mcq-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .mcq-opt {
+            text-align: left;
+            padding: 11px 14px;
+            border-radius: 11px;
+            border: 1.5px solid var(--border);
+            background: #fff;
+            color: var(--text);
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .mcq-opt:hover {
+            border-color: var(--primary);
+            background: #f8fafc;
+        }
+
+        .mcq-opt.selected {
+            border-color: var(--primary);
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .mcq-opt.correct {
+            border-color: var(--emerald);
+            background: var(--emerald-light);
+            color: #065f46;
+            font-weight: 700;
+        }
+
+        .mcq-opt.wrong {
+            border-color: var(--accent);
+            background: var(--accent-light);
+            color: #9f1239;
+        }
+
+        .feedback {
+            margin-top: 12px;
+            padding: 11px 14px;
+            border-radius: 10px;
+            font-size: 13.5px;
+            display: none;
+        }
+
+        .feedback.show {
+            display: block;
+        }
+
+        .feedback.ok {
+            background: var(--emerald-light);
+            color: #065f46;
+            border: 1px solid #a7f3d0;
+        }
+
+        .feedback.err {
+            background: var(--accent-light);
+            color: #9f1239;
+            border: 1px solid #fecdd3;
+        }
+
+        .feedback.info {
+            background: #f8fafc;
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+
+        /* Traps Box */
+        .trap-box {
+            background: #fffbeb;
+            border: 1.5px solid #fcd34d;
+            border-radius: var(--radius);
+            padding: 20px;
+            margin-bottom: 18px;
+        }
+
+        .trap-item {
+            padding: 10px 0;
+            border-bottom: 1px dashed #fde68a;
+            font-size: 14px;
+        }
+
+        .trap-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        /* 3D Flashcards */
+        .fc-controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .perspective {
+            perspective: 1000px;
+            max-width: 560px;
+            margin: 0 auto 16px;
+            cursor: pointer;
+        }
+
+        .flip-inner {
+            position: relative;
+            width: 100%;
+            height: 240px;
+            transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+
+        .flip-inner.flipped {
+            transform: rotateY(180deg);
+        }
+
+        .flip-face {
+            position: absolute;
+            inset: 0;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            border-radius: 20px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            border: 2px solid var(--primary-light);
+            background: #fff;
+            box-shadow: 0 8px 24px rgba(43, 76, 140, 0.08);
+        }
+
+        .flip-back {
+            transform: rotateY(180deg);
+            background: #f8fafc;
+            border-color: #c7d2fe;
+        }
+
+        .fc-de {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary-dark);
+            line-height: 1.45;
+        }
+
+        .fc-vi {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 10px;
+        }
+
+        .fc-note {
+            font-size: 13px;
+            color: var(--primary);
+            background: var(--primary-light);
+            padding: 6px 12px;
+            border-radius: 8px;
+        }
+
+        /* Satzbau */
+        .sb-drop {
+            min-height: 52px;
+            padding: 10px;
+            border-radius: 12px;
+            background: #f8fafc;
+            border: 2px dashed #cbd5e1;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .sb-pool {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .chip {
+            padding: 7px 13px;
+            border-radius: 9px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            border: 1.5px solid #cbd5e1;
+            background: #fff;
+            color: var(--text);
+            transition: all 0.15s;
+        }
+
+        .chip:hover:not(:disabled) {
+            border-color: var(--primary);
+            background: var(--primary-light);
+        }
+
+        .chip.picked {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+
+        .chip:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        /* Reading & Writing */
+        .reading-passage {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 18px;
+            font-size: 15px;
+            line-height: 1.75;
+            margin-bottom: 16px;
+        }
+
+        mark.ev-hl {
+            background: #fef08a;
+            color: #0f172a;
+            padding: 2px 4px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        .detector-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 10px 0 14px;
+        }
+
+        .det-pill {
+            padding: 5px 12px;
+            border-radius: 99px;
+            font-size: 12px;
+            font-weight: 700;
+            background: var(--bg);
+            color: var(--muted);
+            border: 1px solid var(--border);
+            transition: all 0.2s;
+        }
+
+        .det-pill.hit {
+            background: var(--emerald-light);
+            color: #065f46;
+            border-color: #6ee7b7;
+        }
+
+        /* Exam Sticky Bar */
+        .exam-bar {
+            position: sticky;
+            top: 68px;
+            z-index: 20;
+            background: var(--primary-dark);
+            color: #fff;
+            border-radius: 14px;
+            padding: 12px 18px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 18px;
+            box-shadow: 0 6px 20px rgba(30, 54, 102, 0.25);
+        }
+
+        .exam-timer {
+            font-family: monospace;
+            font-size: 20px;
+            font-weight: 800;
+            color: #fde047;
+        }
+
+        /* Toast & Modal */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 100;
+            background: #0f172a;
+            color: #fff;
+            padding: 11px 18px;
+            border-radius: 12px;
+            font-size: 13.5px;
+            font-weight: 600;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            transform: translateY(90px);
+            opacity: 0;
+            transition: all 0.3s ease;
+            pointer-events: none;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.55);
+            z-index: 90;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-box {
+            background: #fff;
+            border-radius: 18px;
+            max-width: 420px;
+            width: 100%;
+            padding: 24px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .sb-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.5);
+            z-index: 40;
+            display: none;
+        }
+
+        .sb-backdrop.open {
+            display: block;
+        }
+
+        /* Responsive */
+        @media (max-width: 960px) {
+            .sidebar {
+                position: fixed;
+                left: 0;
+                top: 0;
+                transform: translateX(-100%);
+            }
+
+            .sidebar.open {
+                transform: translateX(0);
+            }
+
+            .menu-btn,
+            .close-sb-btn {
+                display: inline-flex;
+            }
+
+            .content {
+                padding: 16px;
+            }
+
+            .topbar {
+                padding: 10px 16px;
+            }
+
+            .char-bar-lbl {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="sb-backdrop" class="sb-backdrop" onclick="toggleSidebar(false)"></div>
+
+    <div class="app-shell">
+        <!-- Left Sidebar -->
+        <aside id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <div class="brand">
+                    <div class="brand-logo">B1</div>
+                    <div>
+                        <div class="brand-title">Konjunktionen Pro</div>
+                        <div class="brand-sub">sowohl...als auch & weder...noch</div>
+                    </div>
+                </div>
+                <button class="close-sb-btn" onclick="toggleSidebar(false)" aria-label="Đóng">✕</button>
+            </div>
+
+            <div class="sidebar-stats">
+                <div class="progress-label">
+                    <span>Tiến độ luyện tập</span>
+                    <span id="sb-pct" style="color:var(--primary)">0%</span>
+                </div>
+                <div class="progress-track">
+                    <div id="sb-bar" class="progress-fill" style="width:0%"></div>
+                </div>
+                <div class="stat-mini-grid">
+                    <div class="stat-mini">
+                        <div id="sb-xp" class="stat-mini-val xp">0 XP</div>
+                        <div class="stat-mini-lbl">Điểm XP</div>
+                    </div>
+                    <div class="stat-mini">
+                        <div id="sb-done" class="stat-mini-val">0/99</div>
+                        <div class="stat-mini-lbl">Đã hoàn thành</div>
+                    </div>
+                </div>
+            </div>
+
+            <nav class="nav-list">
+                <button class="nav-btn active" data-nav="theory" onclick="navigate('theory')">
+                    <span>📘 1. Lý thuyết & Bẫy hay sai</span>
+                </button>
+                <button class="nav-btn" data-nav="sowohl" onclick="navigate('sowohl')">
+                    <span>✅ 2. Luyện sowohl... als auch</span>
+                </button>
+                <button class="nav-btn" data-nav="weder" onclick="navigate('weder')">
+                    <span>🚫 3. Luyện weder... noch</span>
+                </button>
+                <button class="nav-btn" data-nav="mixed" onclick="navigate('mixed')">
+                    <span>⚖️ 4. Tổng hợp & Sửa lỗi sai</span>
+                </button>
+                <button class="nav-btn" data-nav="readwrite" onclick="navigate('readwrite')">
+                    <span>📄 5. Đọc hiểu & Viết B1</span>
+                </button>
+                <button class="nav-btn" data-nav="exam" onclick="navigate('exam')">
+                    <span>⏱️ 6. Đề thi tổng hợp (40 câu)</span>
+                </button>
+                <button class="nav-btn" data-nav="fehlerbuch" onclick="navigate('fehlerbuch')">
+                    <span>📕 7. Sổ lỗi sai (Fehlerbuch)</span>
+                    <span id="fehler-badge" class="nav-badge hidden">0</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="btn-reset-all" onclick="openModal('resetAll')">↺ Đặt lại toàn bộ tiến độ</button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="main-wrap">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button class="menu-btn" onclick="toggleSidebar(true)" aria-label="Menu">☰</button>
+                    <div>
+                        <div id="topbar-title" class="topbar-title">1. Lý thuyết & Bẫy hay sai</div>
+                        <div id="topbar-sub" class="topbar-sub">Zweiteilige Konjunktionen — Tiếng Đức B1</div>
+                    </div>
+                </div>
+
+                <div class="char-bar">
+                    <span class="char-bar-lbl">Ký tự Đức:</span>
+                    <button class="char-btn" onmousedown="event.preventDefault()"
+                        onclick="insertGermanChar('ä')">ä</button>
+                    <button class="char-btn" onmousedown="event.preventDefault()"
+                        onclick="insertGermanChar('ö')">ö</button>
+                    <button class="char-btn" onmousedown="event.preventDefault()"
+                        onclick="insertGermanChar('ü')">ü</button>
+                    <button class="char-btn" onmousedown="event.preventDefault()"
+                        onclick="insertGermanChar('ß')">ß</button>
+                    <button class="char-btn" onmousedown="event.preventDefault()"
+                        onclick="insertGermanChar('Ä')">Ä</button>
+                    <button class="char-btn" onmousedown="event.preventDefault()"
+                        onclick="insertGermanChar('Ö')">Ö</button>
+                    <button class="char-btn" onmousedown="event.preventDefault()"
+                        onclick="insertGermanChar('Ü')">Ü</button>
+                </div>
+            </header>
+
+            <main id="app-main" class="content"></main>
+        </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <!-- Reusable Custom Modal -->
+    <div id="modal" class="modal-backdrop">
+        <div class="modal-box fade-in">
+            <h3 id="modal-title" style="font-size:18px;font-weight:800;margin-bottom:8px;color:var(--primary-dark)">Xác
+                nhận</h3>
+            <p id="modal-body" style="font-size:14px;color:var(--muted);margin-bottom:20px"></p>
+            <div style="display:flex;justify-content:flex-end;gap:10px">
+                <button class="btn btn-ghost" onclick="closeModal()">Hủy</button>
+                <button id="modal-confirm-btn" class="btn btn-danger" onclick="executeModalAction()">Xác nhận</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ============================================================================
+        // 1. DATA — 20 FLASHCARDS
+        // ============================================================================
+        const FLASHCARDS = [
+            { id: "fc1", type: "sowohl", de: "Sie ist <span class='conj'>sowohl</span> eine kompetente Sängerin <span class='conj'>als auch</span> eine berühmte Autorin.", vi: "Cô ấy vừa là một ca sĩ tài năng vừa là một nhà văn nổi tiếng.", note: "Nối 2 danh từ làm bổ ngữ (Nominativ)." },
+            { id: "fc2", type: "sowohl", de: "Er spricht <span class='conj'>sowohl</span> Deutsch <span class='conj'>als auch</span> Französisch fließend.", vi: "Anh ấy nói trôi chảy cả tiếng Đức lẫn tiếng Pháp.", note: "Nối 2 tân ngữ (Akkusativ)." },
+            { id: "fc3", type: "sowohl", de: "Das Hotel war <span class='conj'>sowohl</span> sauber <span class='conj'>als auch</span> günstig.", vi: "Khách sạn vừa sạch sẽ vừa rẻ.", note: "Nối 2 tính từ (Adjektive)." },
+            { id: "fc4", type: "sowohl", de: "<span class='conj'>Sowohl</span> mein Bruder <span class='conj'>als auch</span> meine Schwester studieren in Berlin.", vi: "Cả anh trai lẫn chị gái tôi đều học đại học ở Berlin.", note: "Nối 2 chủ ngữ → động từ chia số nhiều (studieren)." },
+            { id: "fc5", type: "sowohl", de: "Wir waren im Urlaub <span class='conj'>sowohl</span> in Österreich <span class='conj'>als auch</span> in der Schweiz.", vi: "Trong kỳ nghỉ chúng tôi đã đi cả Áo lẫn Thụy Sĩ.", note: "Nối 2 cụm giới từ chỉ nơi chốn." },
+            { id: "fc6", type: "sowohl", de: "Der Kurs ist <span class='conj'>sowohl</span> für Anfänger <span class='conj'>als auch</span> für Fortgeschrittene geeignet.", vi: "Khóa học phù hợp cho cả người mới bắt đầu lẫn người trình độ cao.", note: "Lặp lại giới từ 'für' cho song song." },
+            { id: "fc7", type: "sowohl", de: "Ich arbeite <span class='conj'>sowohl</span> im Büro <span class='conj'>als auch</span> im Homeoffice.", vi: "Tôi làm việc cả ở văn phòng lẫn ở nhà.", note: "Nối 2 trạng ngữ nơi chốn." },
+            { id: "fc8", type: "sowohl", de: "Das Restaurant bietet <span class='conj'>sowohl</span> vegetarische Gerichte <span class='conj'>als auch</span> Fischspezialitäten an.", vi: "Nhà hàng phục vụ cả món chay lẫn đặc sản cá.", note: "Động từ tách 'anbieten' vẫn đưa 'an' ra cuối câu." },
+            { id: "fc9", type: "sowohl", de: "Sie interessiert sich <span class='conj'>sowohl</span> für Kunst <span class='conj'>als auch</span> für Musik.", vi: "Cô ấy quan tâm cả nghệ thuật lẫn âm nhạc.", note: "sich interessieren für + Akkusativ." },
+            { id: "fc10", type: "sowohl", de: "Man kann das Ticket <span class='conj'>sowohl</span> online <span class='conj'>als auch</span> am Schalter kaufen.", vi: "Người ta có thể mua vé cả trực tuyến lẫn tại quầy.", note: "Nối 2 trạng từ cách thức/nơi chốn." },
+
+            { id: "fc11", type: "weder", de: "Ich bin <span class='conj'>weder</span> nach Frankreich <span class='conj'>noch</span> nach Polen gereist.", vi: "Tôi chưa từng đi du lịch Pháp, cũng chưa đi Ba Lan.", note: "Không dùng thêm 'nicht' — bản thân weder... noch đã phủ định." },
+            { id: "fc12", type: "weder", de: "Ich habe heute <span class='conj'>weder</span> Zeit <span class='conj'>noch</span> Lust.", vi: "Hôm nay tôi không có thời gian mà cũng chẳng có hứng.", note: "KHÔNG viết 'weder keine Zeit noch keine Lust'!" },
+            { id: "fc13", type: "weder", de: "Er trinkt <span class='conj'>weder</span> Kaffee <span class='conj'>noch</span> schwarzen Tee.", vi: "Anh ấy không uống cà phê mà cũng không uống trà đen.", note: "Phủ định cả 2 tân ngữ." },
+            { id: "fc14", type: "weder", de: "Der Film war <span class='conj'>weder</span> spannend <span class='conj'>noch</span> lustig.", vi: "Bộ phim không hấp dẫn mà cũng chẳng hài hước.", note: "Nối 2 tính từ mang nghĩa phủ định." },
+            { id: "fc15", type: "weder", de: "<span class='conj'>Weder</span> hat er angerufen, <span class='conj'>noch</span> hat er eine Nachricht geschrieben.", vi: "Anh ấy chẳng gọi điện, cũng chẳng nhắn tin.", note: "Đảo ngữ (Inversion) khi 'Weder' và 'noch' đứng đầu 2 mệnh đề chính." },
+            { id: "fc16", type: "weder", de: "<span class='conj'>Weder</span> Peter <span class='conj'>noch</span> Anna war gestern auf der Party.", vi: "Cả Peter lẫn Anna hôm qua đều không có mặt ở bữa tiệc.", note: "Nối 2 chủ ngữ số ít: có thể chia số ít (war) hoặc số nhiều (waren)." },
+            { id: "fc17", type: "weder", de: "In diesem Dorf gibt es <span class='conj'>weder</span> einen Supermarkt <span class='conj'>noch</span> eine Apotheke.", vi: "Ở ngôi làng này không có siêu thị mà cũng chẳng có hiệu thuốc.", note: "Dùng mạo từ không xác định 'einen / eine', KHÔNG dùng 'keinen / keine'." },
+            { id: "fc18", type: "weder", de: "Sie kann <span class='conj'>weder</span> schwimmen <span class='conj'>noch</span> Fahrrad fahren.", vi: "Cô ấy không biết bơi mà cũng không biết đi xe đạp.", note: "Nối 2 động từ nguyên mẫu sau Modalverb 'kann'." },
+            { id: "fc19", type: "weder", de: "Das Wetter war <span class='conj'>weder</span> zu heiß <span class='conj'>noch</span> zu kalt.", vi: "Thời tiết không quá nóng mà cũng không quá lạnh.", note: "Nối 2 cụm tính từ với 'zu'." },
+            { id: "fc20", type: "weder", de: "Ich habe das Buch <span class='conj'>weder</span> gekauft <span class='conj'>noch</span> gelesen.", vi: "Tôi không mua cuốn sách đó mà cũng chưa đọc nó.", note: "Nối 2 Partizip II trong thì Perfekt." }
+        ];
+
+        // ============================================================================
+        // 2. MODULE 2 DATA — SOWOHL ... ALS AUCH (30 ITEMS)
+        // ============================================================================
+        const SOWOHL_MCQ = [
+            { id: "s_m1", q: "Sie ist sowohl eine gute Ärztin ___ eine nette Kollegin.", opts: ["noch", "als auch", "oder", "sondern auch"], ans: 1, exp: "Cặp liên từ cố định là 'sowohl ... als auch'." },
+            { id: "s_m2", q: "Sowohl mein Vater als auch meine Mutter ___ gern Kaffee.", opts: ["trinkt", "trinke", "trinken", "trinkst"], ans: 2, exp: "Khi 'sowohl ... als auch' nối 2 chủ ngữ, động từ thường chia ở số nhiều (trinken)." },
+            { id: "s_m3", q: "In meiner Freizeit mache ich ___ Yoga ___ Pilates.", opts: ["weder / noch", "sowohl / als auch", "sowohl / noch", "nicht / als auch"], ans: 1, exp: "Liệt kê tích cực 2 hoạt động -> sowohl ... als auch." },
+            { id: "s_m4", q: "Das neue Smartphone ist sowohl schnell ___ modern.", opts: ["und auch", "als auch", "wie auch", "noch"], ans: 1, exp: "Cặp chuẩn xác là 'sowohl ... als auch'." },
+            { id: "s_m5", q: "Wir reisen im Sommer sowohl ___ Italien als auch ___ Spanien.", opts: ["in / nach", "nach / nach", "zu / zu", "auf / nach"], ans: 1, exp: "Đi đến tên nước không có mạo từ dùng 'nach' -> lặp lại song song: nach Italien ... nach Spanien." },
+            { id: "s_m6", q: "Er interessiert sich sowohl ___ Geschichte als auch ___ Politik.", opts: ["an / an", "für / für", "über / über", "mit / mit"], ans: 1, exp: "'sich interessieren für + Akk.' -> lặp lại giới từ 'für'." },
+            { id: "s_m7", q: "Sowohl die Lehrerin als auch die Schüler ___ zufrieden.", opts: ["ist", "bist", "sind", "seid"], ans: 2, exp: "Có chủ ngữ số nhiều (die Schüler) -> động từ chia số nhiều 'sind'." },
+            { id: "s_m8", q: "Ich habe sowohl einen Hund ___ eine Katze.", opts: ["als auch", "noch", "aber auch", "oder"], ans: 0, exp: "Nối 2 tân ngữ Akkusativ khẳng định -> sowohl ... als auch." },
+            { id: "s_m9", q: "Im Supermarkt kann man sowohl bar ___ mit Karte bezahlen.", opts: ["oder auch", "noch", "als auch", "und"], ans: 2, exp: "sowohl bar als auch mit Karte = cả bằng tiền mặt lẫn bằng thẻ." },
+            { id: "s_m10", q: "Câu nào đặt dấu phẩy ĐÚNG theo quy tắc chính tả tiếng Đức?", opts: ["Ich mag sowohl Tee, als auch Kaffee.", "Ich mag sowohl Tee als auch Kaffee.", "Ich mag, sowohl Tee als auch Kaffee.", "Ich mag sowohl, Tee als auch Kaffee."], ans: 1, exp: "KHÔNG đặt dấu phẩy trước 'als auch' khi nối hai thành phần câu." },
+            { id: "s_m11", q: "Sie spricht sowohl Englisch als auch Spanisch ___.", opts: ["nicht", "sehr gut", "kein", "noch"], ans: 1, exp: "'sowohl ... als auch' dùng trong câu khẳng định." },
+            { id: "s_m12", q: "Die Wohnung hat sowohl einen Balkon ___ eine neue Küche.", opts: ["als auch", "noch", "sondern", "wie"], ans: 0, exp: "Nối 2 danh từ Akkusativ khẳng định -> sowohl ... als auch." }
+        ];
+
+        const SOWOHL_FILL = [
+            { id: "s_f1", prompt: "Er kocht ___ (vừa) gesund ___ ___ (vừa) lecker.", ans: ["sowohl / als auch", "sowohl, als auch", "sowohl ... als auch"], hint: "Nhập 2 phần cách nhau bằng dấu / (VD: sowohl / als auch)", dual: true, a1: "sowohl", a2: "als auch" },
+            { id: "s_f2", prompt: "Sowohl Tom als auch Lisa ___ (wohnen) in München.", ans: ["wohnen"], hint: "Chia động từ số nhiều cho 2 chủ ngữ" },
+            { id: "s_f3", prompt: "Ich lerne ___ Deutsch ___ ___ Englisch. (Điền phần 1 / phần 2)", dual: true, a1: "sowohl", a2: "als auch", hint: "sowohl ... als auch" },
+            { id: "s_f4", prompt: "Sowohl das Zimmer als auch das Bad ___ (sein) sehr hell.", ans: ["sind"], hint: "Chia 'sein' ở số nhiều" },
+            { id: "s_f5", prompt: "Wir besuchen sowohl meine Eltern als auch ___ (mein) Bruder. (Akkusativ)", ans: ["meinen"], hint: "besuchen + Akkusativ maskulin -> meinen" },
+            { id: "s_f6", prompt: "Sie arbeitet sowohl am Vormittag als auch ___ (vào buổi) Nachmittag.", ans: ["am"], hint: "Lặp lại giới từ 'am'" },
+            { id: "s_f7", prompt: "Der Film ist sowohl für Kinder als auch ___ (cho) Erwachsene.", ans: ["für"], hint: "Lặp lại giới từ 'für'" },
+            { id: "s_f8", prompt: "Sowohl mein Chef als auch meine Kollegen ___ (finden) die Idee gut.", ans: ["finden"], hint: "Chia số nhiều: finden" },
+            { id: "s_f9", prompt: "Ich esse gern sowohl Obst als auch ___ (rau củ - Gemüse).", ans: ["Gemüse"], hint: "Viết hoa danh từ Gemüse" },
+            { id: "s_f10", prompt: "Man kann hier sowohl schwimmen ___ ___ Tennis spielen.", dual: true, a1: "als", a2: "auch", hint: "als / auch" }
+        ];
+
+        const SOWOHL_SATZBAU = [
+            { id: "s_s1", words: ["spricht", "Er", "sowohl", "Deutsch", "als", "auch", "Englisch."], ans: "Er spricht sowohl Deutsch als auch Englisch." },
+            { id: "s_s2", words: ["ist", "Das", "Essen", "sowohl", "billig", "als", "auch", "lecker."], ans: "Das Essen ist sowohl billig als auch lecker." },
+            { id: "s_s3", words: ["Sowohl", "Anna", "als", "auch", "Max", "studieren", "Medizin."], ans: "Sowohl Anna als auch Max studieren Medizin." },
+            { id: "s_s4", words: ["arbeitet", "Sie", "sowohl", "im", "Büro", "als", "auch", "zu", "Hause."], ans: "Sie arbeitet sowohl im Büro als auch zu Hause." },
+            { id: "s_s5", words: ["hat", "Die", "Stadt", "sowohl", "viele", "Parks", "als", "auch", "schöne", "Museen."], ans: "Die Stadt hat sowohl viele Parks als auch schöne Museen." }
+        ];
+
+        const SOWOHL_TRANSLATE = [
+            { id: "s_t1", vi: "Tôi thích cả trà lẫn cà phê.", keywords: ["sowohl", "als auch", "tee", "kaffee"], sample: "Ich mag sowohl Tee als auch Kaffee." },
+            { id: "s_t2", vi: "Căn hộ này vừa rộng vừa yên tĩnh.", keywords: ["sowohl", "als auch", "groß", "ruhig"], sample: "Diese Wohnung ist sowohl groß als auch ruhig." },
+            { id: "s_t3", vi: "Cả tôi lẫn bạn tôi đều thích đi du lịch.", keywords: ["sowohl", "als auch", "reisen"], sample: "Sowohl ich als auch mein Freund reisen gern." }
+        ];
+
+        // ============================================================================
+        // 3. MODULE 3 DATA — WEDER ... NOCH (30 ITEMS)
+        // ============================================================================
+        const WEDER_MCQ = [
+            { id: "w_m1", q: "Ich habe heute ___ Zeit ___ Geld.", opts: ["sowohl / als auch", "weder / noch", "weder / als auch", "nicht / noch"], ans: 1, exp: "Phủ định cả 2 danh từ -> weder ... noch." },
+            { id: "w_m2", q: "Câu nào sau đây ĐÚNG ngữ pháp (không bị lỗi phủ định kép)?", opts: ["Ich trinke weder keinen Kaffee noch keinen Tee.", "Ich trinke nicht weder Kaffee noch Tee.", "Ich trinke weder Kaffee noch Tee.", "Ich trinke weder Kaffee noch keinen Tee."], ans: 2, exp: "Bản thân 'weder ... noch' đã mang nghĩa phủ định, tuyệt đối KHÔNG dùng thêm nicht/kein." },
+            { id: "w_m3", q: "Er ist weder nach Frankreich ___ nach Polen gereist.", opts: ["als auch", "oder", "noch", "und"], ans: 2, exp: "Cặp liên từ phủ định cố định là 'weder ... noch'." },
+            { id: "w_m4", q: "Weder ___ er Zeit, noch hat er Lust.", opts: ["haben", "hat", "hast", "habe"], ans: 1, exp: "Khi 'Weder' đứng đầu mệnh đề chính, phải đảo động từ lên vị trí 2 -> Weder hat er Zeit..." },
+            { id: "w_m5", q: "In dem kleinen Dorf gibt es weder ___ Kino noch ___ Theater.", opts: ["kein / kein", "ein / ein", "nicht / nicht", "einen / ein"], ans: 1, exp: "Dùng mạo từ khẳng định 'ein' (das Kino, das Theater), KHÔNG dùng 'kein'." },
+            { id: "w_m6", q: "Der Urlaub war weder erholsam ___ interessant.", opts: ["noch", "als auch", "nicht", "aber"], ans: 0, exp: "weder ... noch = không thư giãn mà cũng chẳng thú vị." },
+            { id: "w_m7", q: "Sie kann weder schwimmen ___ Ski fahren.", opts: ["und", "als auch", "noch", "oder"], ans: 2, exp: "Nối 2 động từ nguyên mẫu mang nghĩa phủ định -> weder ... noch." },
+            { id: "w_m8", q: "Weder hat sie angerufen, ___ hat sie eine E-Mail geschickt.", opts: ["als auch", "noch", "aber", "nicht"], ans: 1, exp: "Nối 2 mệnh đề chính phủ định có đảo ngữ: Weder + V + S, noch + V + S." },
+            { id: "w_m9", q: "Tôi không có ô tô và cũng không có xe đạp. Câu đúng là:", opts: ["Ich habe weder kein Auto noch kein Fahrrad.", "Ich habe weder ein Auto noch ein Fahrrad.", "Ich habe nicht weder ein Auto noch ein Fahrrad.", "Ich habe weder ein Auto als auch ein Fahrrad."], ans: 1, exp: "Dùng 'weder ein Auto noch ein Fahrrad' (bỏ 'kein')." },
+            { id: "w_m10", q: "Er isst weder Fleisch ___ Fisch. Er ist Vegetarier.", opts: ["als auch", "und", "noch", "oder"], ans: 2, exp: "Người ăn chay không ăn cả thịt lẫn cá -> weder Fleisch noch Fisch." },
+            { id: "w_m11", q: "Weder mein Bruder noch meine Schwester ___ heute zu Hause.", opts: ["ist", "bist", "seid", "bin"], ans: 0, exp: "Với 2 chủ ngữ số ít nối bằng weder... noch, động từ có thể chia số ít (ist) hoặc số nhiều (sind)." },
+            { id: "w_m12", q: "Das Kleid ist weder zu groß ___ zu klein. Es passt perfekt!", opts: ["noch", "als auch", "nicht", "kein"], ans: 0, exp: "weder zu groß noch zu klein = không quá rộng cũng không quá chật." }
+        ];
+
+        const WEDER_FILL = [
+            { id: "w_f1", prompt: "Chuyển sang weder... noch: Ich habe kein Geld und keine Zeit. → Ich habe ___ Geld ___ Zeit.", dual: true, a1: "weder", a2: "noch", hint: "Bỏ 'kein/keine', thay bằng weder / noch" },
+            { id: "w_f2", prompt: "Chuyển sang weder... noch: Er spricht nicht Deutsch und nicht Englisch. → Er spricht ___ Deutsch ___ Englisch.", dual: true, a1: "weder", a2: "noch", hint: "Bỏ 'nicht', dùng weder / noch" },
+            { id: "w_f3", prompt: "Chuyển sang weder... noch: Das Zimmer ist nicht groß und nicht hell. → Das Zimmer ist ___ groß ___ hell.", dual: true, a1: "weder", a2: "noch", hint: "weder / noch" },
+            { id: "w_f4", prompt: "Ich habe ___ (không phải kein!) einen Bruder noch eine Schwester.", ans: ["weder"], hint: "weder einen Bruder noch eine Schwester" },
+            { id: "w_f5", prompt: "Weder ___ (haben) er mich angerufen, noch hat er mir geschrieben.", ans: ["hat"], hint: "Đảo ngữ: Weder + hat + er" },
+            { id: "w_f6", prompt: "Sie mag weder Schokolade ___ (cũng không) Eis.", ans: ["noch"], hint: "weder ... noch" },
+            { id: "w_f7", prompt: "Wir waren weder in Berlin noch ___ (ở) Hamburg.", ans: ["in"], hint: "Lặp lại giới từ 'in'" },
+            { id: "w_f8", prompt: "Ich brauche heute weder ein Taxi ___ (cũng không) einen Bus.", ans: ["noch"], hint: "weder ... noch" },
+            { id: "w_f9", prompt: "Weder ___ (können) ich heute kommen, noch habe ich morgen Zeit.", ans: ["kann"], hint: "Đảo ngữ ngôi ich: kann" },
+            { id: "w_f10", prompt: "Das Restaurant hat weder ___ (một - der Parkplatz) Parkplatz noch einen Garten.", ans: ["einen"], hint: "Akkusativ maskulin khẳng định: einen (KHÔNG dùng keinen)" }
+        ];
+
+        const WEDER_SATZBAU = [
+            { id: "w_s1", words: ["habe", "Ich", "weder", "Zeit", "noch", "Lust."], ans: "Ich habe weder Zeit noch Lust." },
+            { id: "w_s2", words: ["trinkt", "Er", "weder", "Kaffee", "noch", "Tee."], ans: "Er trinkt weder Kaffee noch Tee." },
+            { id: "w_s3", words: ["war", "Der", "Film", "weder", "spannend", "noch", "lustig."], ans: "Der Film war weder spannend noch lustig." },
+            { id: "w_s4", words: ["Weder", "hat", "er", "Zeit,", "noch", "hat", "er", "Geld."], ans: "Weder hat er Zeit, noch hat er Geld." },
+            { id: "w_s5", words: ["Weder", "war", "ich", "in", "Rom,", "noch", "war", "ich", "in", "Paris."], ans: "Weder war ich in Rom, noch war ich in Paris." }
+        ];
+
+        const WEDER_TRANSLATE = [
+            { id: "w_t1", vi: "Tôi không ăn thịt cũng không ăn cá.", keywords: ["weder", "noch", "fleisch", "fisch"], sample: "Ich esse weder Fleisch noch Fisch." },
+            { id: "w_t2", vi: "Hôm nay trời không mưa cũng không có tuyết rơi.", keywords: ["weder", "noch", "regnet", "schneit"], sample: "Heute regnet es weder, noch schneit es." },
+            { id: "w_t3", vi: "Anh ấy không có ô tô cũng không có bằng lái xe (Führerschein).", keywords: ["weder", "noch", "auto", "führerschein"], sample: "Er hat weder ein Auto noch einen Führerschein." }
+        ];
+
+        // ============================================================================
+        // 4. MODULE 4 DATA — MIXED MASTERY & ERROR CORRECTION (31 ITEMS)
+        // ============================================================================
+        const MIXED_MCQ = [
+            { id: "mx_1", q: "Ich bin Vegetarier. Ich esse ___ Fleisch ___ Wurst.", opts: ["sowohl / als auch", "weder / noch"], ans: 1, exp: "Người ăn chay (Vegetarier) -> ngữ cảnh phủ định -> weder ... noch." },
+            { id: "mx_2", q: "Das Hotel war fantastisch! Es war ___ sauber ___ sehr ruhig.", opts: ["sowohl / als auch", "weder / noch"], ans: 0, exp: "'fantastisch' -> ngữ cảnh tích cực -> sowohl ... als auch." },
+            { id: "mx_3", q: "Ich bin völlig pleite (cháy túi). Ich habe ___ Bargeld ___ eine Kreditkarte dabei.", opts: ["sowohl / als auch", "weder / noch"], ans: 1, exp: "'pleite' (hết tiền) -> weder ... noch." },
+            { id: "mx_4", q: "Maria ist sehr musikalisch. Sie spielt ___ Klavier ___ Gitarre.", opts: ["sowohl / als auch", "weder / noch"], ans: 0, exp: "'sehr musikalisch' -> chơi được cả 2 nhạc cụ -> sowohl ... als auch." },
+            { id: "mx_5", q: "Leider hatte ich im Urlaub Pech. Das Wetter war ___ sonnig ___ warm.", opts: ["sowohl / als auch", "weder / noch"], ans: 1, exp: "'Leider / Pech' (xui xẻo) -> thời tiết không nắng cũng không ấm -> weder ... noch." },
+            { id: "mx_6", q: "In unserer Firma arbeiten ___ junge Leute ___ erfahrene Experten.", opts: ["sowohl / als auch", "weder / noch"], ans: 0, exp: "Liệt kê tích cực 2 nhóm nhân sự -> sowohl ... als auch." },
+            { id: "mx_7", q: "Er ist sehr schüchtern (nhút nhát). Er hat ___ getanzt ___ mit jemandem gesprochen.", opts: ["sowohl / als auch", "weder / noch"], ans: 1, exp: "Nhút nhát nên không nhảy cũng không nói chuyện -> weder ... noch." },
+            { id: "mx_8", q: "Die Stadt ist ideal für Touristen: Sie bietet ___ Kultur ___ Natur.", opts: ["sowohl / als auch", "weder / noch"], ans: 0, exp: "'ideal für Touristen' -> có cả văn hóa lẫn thiên nhiên -> sowohl ... als auch." },
+            { id: "mx_9", q: "Ich kenne diesen Mann nicht. Ich habe ihn ___ gesehen ___ getroffen.", opts: ["sowohl / als auch", "weder / noch"], ans: 1, exp: "'kenne nicht' -> chưa từng nhìn thấy cũng chưa từng gặp -> weder ... noch." },
+            { id: "mx_10", q: "Im Kurs üben wir ___ die Grammatik ___ die Aussprache.", opts: ["sowohl / als auch", "weder / noch"], ans: 0, exp: "Luyện tập cả ngữ pháp lẫn phát âm -> sowohl ... als auch." },
+            { id: "mx_11", q: "Das Kleid ist langweilig. Es gefällt ___ mir ___ meiner Schwester.", opts: ["sowohl / als auch", "weder / noch"], ans: 1, exp: "'langweilig' -> cả tôi lẫn chị tôi đều không thích -> weder ... noch." },
+            { id: "mx_12", q: "Mein Laptop ist kaputt. Ich kann ___ arbeiten ___ E-Mails schreiben.", opts: ["sowohl / als auch", "weder / noch"], ans: 1, exp: "'kaputt' -> không thể làm việc cũng không thể viết email -> weder ... noch." },
+            { id: "mx_13", q: "Wir haben viel Spaß gehabt: Wir haben ___ gegrillt ___ Musik gehört.", opts: ["sowohl / als auch", "weder / noch"], ans: 0, exp: "'viel Spaß gehabt' -> sowohl ... als auch." },
+            { id: "mx_14", q: "Das Restaurant ist super für alle: Es gibt ___ Pizza ___ Pasta.", opts: ["sowohl / als auch", "weder / noch"], ans: 0, exp: "'super für alle' -> sowohl ... als auch." },
+            { id: "mx_15", q: "Ich war noch nie im Ausland. Ich war ___ in Deutschland ___ in Österreich.", opts: ["sowohl / als auch", "weder / noch"], ans: 1, exp: "'noch nie im Ausland' -> chưa từng ở Đức cũng chưa ở Áo -> weder ... noch." }
+        ];
+
+        const FEHLERSUCHE = [
+            { id: "fs_1", buggy: "Ich habe weder kein Geld noch keine Zeit.", opts: ["Ich habe weder Geld noch Zeit.", "Ich habe nicht weder Geld noch Zeit.", "Ich habe sowohl Geld noch Zeit."], ans: 0, exp: "Lỗi phủ định kép: phải bỏ 'kein / keine' khi dùng 'weder ... noch'." },
+            { id: "fs_2", buggy: "Er spricht sowohl Deutsch noch Englisch.", opts: ["Er spricht sowohl Deutsch als auch Englisch.", "Er spricht weder Deutsch als auch Englisch.", "Er spricht sowohl Deutsch und auch Englisch."], ans: 0, exp: "Ghép sai cặp: 'sowohl' phải đi với 'als auch', không đi với 'noch'." },
+            { id: "fs_3", buggy: "Sowohl mein Bruder als auch meine Schwester wohnt in Berlin.", opts: ["Sowohl mein Bruder als auch meine Schwester wohnen in Berlin.", "Sowohl mein Bruder als auch meine Schwester wohnst in Berlin.", "Sowohl mein Bruder noch meine Schwester wohnt in Berlin."], ans: 0, exp: "Hai chủ ngữ nối bằng 'sowohl ... als auch' luôn chia động từ số nhiều -> wohnen." },
+            { id: "fs_4", buggy: "Ich trinke nicht weder Kaffee noch Tee.", opts: ["Ich trinke weder Kaffee noch Tee.", "Ich trinke kein weder Kaffee noch Tee.", "Ich trinke weder Kaffee als auch Tee."], ans: 0, exp: "Lỗi phủ định kép: bỏ 'nicht' trước 'weder'." },
+            { id: "fs_5", buggy: "Weder er hat angerufen, noch er hat geschrieben.", opts: ["Weder hat er angerufen, noch hat er geschrieben.", "Weder er angerufen hat, noch er geschrieben hat.", "Weder hat er angerufen, als auch hat er geschrieben."], ans: 0, exp: "Khi 'Weder' và 'noch' đứng đầu mệnh đề chính phải đảo động từ lên vị trí 2." },
+            { id: "fs_6", buggy: "Sie ist sowohl eine gute Ärztin, als auch eine gute Mutter.", opts: ["Sie ist sowohl eine gute Ärztin als auch eine gute Mutter.", "Sie ist sowohl eine gute Ärztin noch eine gute Mutter.", "Sie ist weder eine gute Ärztin, als auch eine gute Mutter."], ans: 0, exp: "KHÔNG đặt dấu phẩy trước 'als auch'." },
+            { id: "fs_7", buggy: "Ich bin weder in Frankreich noch in Polen gereist.", opts: ["Ich bin weder nach Frankreich noch nach Polen gereist.", "Ich habe weder nach Frankreich noch nach Polen gereist.", "Ich bin weder in Frankreich als auch in Polen gereist."], ans: 0, exp: "Động từ 'reisen' (đi đến đâu) đi với giới từ 'nach' (+ tên nước), không dùng 'in'." },
+            { id: "fs_8", buggy: "Das Hotel war weder sauber als auch günstig.", opts: ["Das Hotel war weder sauber noch günstig.", "Das Hotel war weder sauber und günstig.", "Das Hotel war nicht sauber noch günstig."], ans: 0, exp: "'weder' phải đi với 'noch', không đi với 'als auch'." },
+            { id: "fs_9", buggy: "Ich habe weder einen Hund noch keine Katze.", opts: ["Ich habe weder einen Hund noch eine Katze.", "Ich habe weder keinen Hund noch eine Katze.", "Ich habe weder ein Hund noch eine Katze."], ans: 0, exp: "Bỏ 'keine', dùng mạo từ khẳng định 'eine Katze'." },
+            { id: "fs_10", buggy: "Sowohl die Kinder als auch die Eltern ist glücklich.", opts: ["Sowohl die Kinder als auch die Eltern sind glücklich.", "Sowohl die Kinder als auch die Eltern seid glücklich.", "Sowohl die Kinder noch die Eltern sind glücklich."], ans: 0, exp: "Chủ ngữ số nhiều -> động từ 'sein' phải chia là 'sind'." }
+        ];
+
+        const GUIDED_COMBINE = [
+            { id: "gc_1", cue: "(+/+) Er spricht Deutsch. Er spricht Spanisch.", sample: "Er spricht sowohl Deutsch als auch Spanisch.", kw: ["sowohl", "als auch"] },
+            { id: "gc_2", cue: "(-/-) Ich mag keinen Kaffee. Ich mag keinen Tee.", sample: "Ich mag weder Kaffee noch Tee.", kw: ["weder", "noch"] },
+            { id: "gc_3", cue: "(+/+) Die Wohnung ist groß. Die Wohnung ist hell.", sample: "Die Wohnung ist sowohl groß als auch hell.", kw: ["sowohl", "als auch"] },
+            { id: "gc_4", cue: "(-/-) Sie hat nicht angerufen. Sie hat nicht geschrieben.", sample: "Sie hat weder angerufen noch geschrieben.", kw: ["weder", "noch"] },
+            { id: "gc_5", cue: "(+/+) Anna kommt zur Party. Lukas kommt zur Party.", sample: "Sowohl Anna als auch Lukas kommen zur Party.", kw: ["sowohl", "als auch"] },
+            { id: "gc_6", cue: "(-/-) Im Dorf gibt es keinen Supermarkt. Es gibt keine Apotheke.", sample: "Im Dorf gibt es weder einen Supermarkt noch eine Apotheke.", kw: ["weder", "noch"] }
+        ];
+
+        // ============================================================================
+        // 5. MODULE 5 DATA — READING (3 TEXTS x 5 Q) & WRITING (3 TASKS)
+        // ============================================================================
+        const READING_TEXTS = [
+            {
+                id: "rd1",
+                title: "Bài đọc 1: Reiseerfahrungen in Europa",
+                text: "Letztes Jahr habe ich eine lange Reise durch Europa gemacht. Ich bin sowohl nach Österreich als auch in die Schweiz gefahren. Beide Länder haben mir sehr gut gefallen, denn die Natur war sowohl beeindruckend als auch sehr ruhig. Leider hatte ich nicht genug Zeit für Osteuropa: Ich bin bisher weder nach Polen noch nach Ungarn gereist. Auch mein Hotel in Wien war eine kleine Überraschung: Es war weder teuer noch laut, sondern sehr gemütlich. Nächstes Jahr möchte ich sowohl meine Freunde in Prag besuchen als auch neue Städte kennenlernen.",
+                questions: [
+                    { q: "1. Năm ngoái tác giả đã đi du lịch cả Áo lẫn Thụy Sĩ.", ans: 0, ev: "Ich bin sowohl nach Österreich als auch in die Schweiz gefahren." },
+                    { q: "2. Tác giả đã từng đi du lịch Ba Lan và Hungary.", ans: 1, ev: "Ich bin bisher weder nach Polen noch nach Ungarn gereist." },
+                    { q: "3. Khách sạn ở Wien vừa đắt vừa ồn ào.", ans: 1, ev: "Es war weder teuer noch laut, sondern sehr gemütlich." },
+                    { q: "4. Thiên nhiên ở Áo và Thụy Sĩ vừa ấn tượng vừa yên bình.", ans: 0, ev: "die Natur war sowohl beeindruckend als auch sehr ruhig." },
+                    { q: "5. Năm tới tác giả muốn thăm bạn ở Praha và khám phá các thành phố mới.", ans: 0, ev: "Nächstes Jahr möchte ich sowohl meine Freunde in Prag besuchen als auch neue Städte kennenlernen." }
+                ]
+            },
+            {
+                id: "rd2",
+                title: "Bài đọc 2: Arbeit, Studium und Freizeit",
+                text: "Seit diesem Semester arbeite ich als Werkstudentin in einer IT-Firma. Das ist eine tolle Erfahrung, denn ich arbeite sowohl im Büro als auch im Homeoffice. Sowohl mein Chef als auch meine Kollegen sind sehr hilfsbereit. Allerdings ist mein Alltag ziemlich stressig. Unter der Woche habe ich weder Zeit zum Kochen noch Lust auf Sport. Manchmal bin ich abends so müde, dass ich weder fernsehe noch ein Buch lese. Zum Glück habe ich am Wochenende frei und kann sowohl lange schlafen als auch meine Freunde treffen.",
+                questions: [
+                    { q: "1. Tác giả chỉ làm việc tại văn phòng, không làm việc ở nhà.", ans: 1, ev: "ich arbeite sowohl im Büro als auch im Homeoffice." },
+                    { q: "2. Cả sếp lẫn đồng nghiệp của tác giả đều rất sẵn lòng giúp đỡ.", ans: 0, ev: "Sowohl mein Chef als auch meine Kollegen sind sehr hilfsbereit." },
+                    { q: "3. Trong tuần tác giả có rất nhiều thời gian để nấu ăn và tập thể thao.", ans: 1, ev: "Unter der Woche habe ich weder Zeit zum Kochen noch Lust auf Sport." },
+                    { q: "4. Đôi khi buổi tối tác giả mệt đến mức chẳng xem tivi cũng chẳng đọc sách.", ans: 0, ev: "dass ich weder fernsehe noch ein Buch lese." },
+                    { q: "5. Cuối tuần tác giả vừa có thể ngủ nướng vừa có thể gặp bạn bè.", ans: 0, ev: "kann sowohl lange schlafen als auch meine Freunde treffen." }
+                ]
+            },
+            {
+                id: "rd3",
+                title: "Bài đọc 3: Ernährung und gesunder Lebensstil",
+                text: "Früher habe ich sehr ungesund gelebt: Ich habe weder Sport gemacht noch genug Wasser getrunken. Heute achte ich viel mehr auf meine Gesundheit. Ich esse täglich sowohl frisches Gemüse als auch Obst. Ich trinke weder Cola noch Energydrinks, sondern meistens Wasser oder grünen Tee. Außerdem fahre ich sowohl im Sommer als auch im Winter mit dem Fahrrad zur Arbeit. Seitdem fühle ich mich viel fitter und bin weder oft müde noch häufig krank.",
+                questions: [
+                    { q: "1. Trước đây tác giả không tập thể thao mà cũng không uống đủ nước.", ans: 0, ev: "Ich habe weder Sport gemacht noch genug Wasser getrunken." },
+                    { q: "2. Hiện tại tác giả ăn cả rau tươi lẫn trái cây mỗi ngày.", ans: 0, ev: "Ich esse täglich sowohl frisches Gemüse als auch Obst." },
+                    { q: "3. Tác giả vẫn thường xuyên uống Cola và nước tăng lực.", ans: 1, ev: "Ich trinke weder Cola noch Energydrinks" },
+                    { q: "4. Tác giả chỉ đạp xe đi làm vào mùa hè.", ans: 1, ev: "fahre ich sowohl im Sommer als auch im Winter mit dem Fahrrad zur Arbeit." },
+                    { q: "5. Từ khi thay đổi lối sống, tác giả không hay mệt mỏi cũng không hay ốm nữa.", ans: 0, ev: "bin weder oft müde noch häufig krank." }
+                ]
+            }
+        ];
+
+        const WRITING_TASKS = [
+            {
+                id: "wr1",
+                title: "Đề 1: E-Mail an einen Freund über den Urlaub",
+                prompt: "Viết một email (50–70 từ) kể cho bạn về kỳ nghỉ vừa rồi. Hãy dùng ít nhất 1 cặp 'sowohl ... als auch' và 1 cặp 'weder ... noch'.",
+                sample: "Liebe Anna, ich bin wieder zurück aus dem Urlaub in Da Nang! Die Reise war fantastisch. Ich habe sowohl das Meer als auch die Berge genossen. Unser Hotel war toll: Es war sowohl modern als auch günstig. Zum Glück war das Wetter perfekt — es war weder zu heiß noch regnerisch. Wann treffen wir uns? Liebe Grüße, Minh",
+                sampleVi: "Anna thân mến, mình đã trở về sau kỳ nghỉ ở Đà Nẵng! Chuyến đi thật tuyệt vời. Mình đã tận hưởng cả biển lẫn núi. Khách sạn của bọn mình rất tuyệt: vừa hiện đại vừa rẻ. May mắn là thời tiết hoàn hảo — không quá nóng mà cũng không mưa. Khi nào chúng ta gặp nhau? Thân mến, Minh"
+            },
+            {
+                id: "wr2",
+                title: "Đề 2: Forum-Beitrag über Homeoffice",
+                prompt: "Viết một bài đăng diễn đàn (50–70 từ) nêu quan điểm của bạn về làm việc tại nhà (Homeoffice). Dùng cả 'sowohl ... als auch' và 'weder ... noch'.",
+                sample: "Hallo zusammen! Ich finde Homeoffice sehr praktisch, weil man sowohl Zeit als auch Geld spart. Man steht weder im Stau noch muss man früh aufstehen. Allerdings gibt es auch Nachteile: Zu Hause hat man weder direkten Kontakt zu den Kollegen noch klare Pausen. Deshalb arbeite ich am liebsten sowohl im Büro als auch im Homeoffice.",
+                sampleVi: "Chào mọi người! Tôi thấy làm việc tại nhà rất tiện lợi vì tiết kiệm được cả thời gian lẫn tiền bạc. Người ta không bị kẹt xe cũng không phải dậy quá sớm. Tuy nhiên cũng có nhược điểm: ở nhà không có tương tác trực tiếp với đồng nghiệp cũng không có giờ nghỉ rõ ràng. Vì vậy tôi thích làm việc cả ở văn phòng lẫn ở nhà."
+            },
+            {
+                id: "wr3",
+                title: "Đề 3: Kurztext über meine Freizeit & Gewohnheiten",
+                prompt: "Viết một đoạn ngắn (50–70 từ) về thói quen và thời gian rảnh của bạn. Sử dụng cả 'sowohl ... als auch' và 'weder ... noch'.",
+                sample: "In meiner Freizeit bin ich gern aktiv. Ich mache sowohl Sport als auch Musik. Am Wochenende treffe ich sowohl meine Familie als auch meine Freunde. Ich lebe ziemlich gesund: Ich rauche weder Zigaretten noch trinke ich Alkohol. Abends habe ich aber oft weder Zeit noch Lust zum Fernsehen, deshalb lese ich lieber ein Buch.",
+                sampleVi: "Trong thời gian rảnh tôi thích năng động. Tôi vừa chơi thể thao vừa chơi nhạc. Cuối tuần tôi gặp cả gia đình lẫn bạn bè. Tôi sống khá lành mạnh: tôi không hút thuốc lá cũng không uống rượu bia. Buổi tối tôi thường không có thời gian cũng chẳng có hứng xem tivi, vì vậy tôi thích đọc sách hơn."
+            }
+        ];
+
+        // ============================================================================
+        // 6. STATE & LOCALSTORAGE
+        // ============================================================================
+        const STORAGE_KEY = "konjunktionen_pro_b1_v1";
+
+        let state = {
+            completed: {},      // { id: true }
+            xp: 0,
+            fcKnown: {},        // { fcId: true }
+            fehlerbuch: [],     // [{ id, cat, type, q, opts?, ans, correctText, exp }]
+            writingDrafts: {},  // { wrId: text }
+            examHistory: []     // [{ date, score, correct, total }]
+        };
+
+        let currentView = "theory";
+        let subTabs = { sowohl: "mcq", weder: "mcq", mixed: "mcq", readwrite: "lesen" };
+        let lastFocusedInput = null;
+        let pendingModalAction = null;
+
+        document.addEventListener("focusin", (e) => {
+            if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) {
+                lastFocusedInput = e.target;
+            }
+        });
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) state = { ...state, ...JSON.parse(raw) };
+            } catch (e) { }
+        }
+
+        function saveState() {
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) { }
+            updateSidebarStats();
+        }
+
+        function markCompleted(id, xpGain = 10) {
+            if (!state.completed[id]) {
+                state.completed[id] = true;
+                state.xp += xpGain;
+                saveState();
+            }
+        }
+
+        function addFehler(item) {
+            if (!state.fehlerbuch.some(f => f.id === item.id)) {
+                state.fehlerbuch.unshift(item);
+                saveState();
+            }
+        }
+
+        function removeFehler(id) {
+            state.fehlerbuch = state.fehlerbuch.filter(f => f.id !== id);
+            saveState();
+        }
+
+        function getTotalTrackable() {
+            // sowohl: 12+10+5=27, weder: 12+10+5=27, mixed: 15+10=25, reading: 15 -> 94
+            return SOWOHL_MCQ.length + SOWOHL_FILL.length + SOWOHL_SATZBAU.length +
+                WEDER_MCQ.length + WEDER_FILL.length + WEDER_SATZBAU.length +
+                MIXED_MCQ.length + FEHLERSUCHE.length + 15;
+        }
+
+        function updateSidebarStats() {
+            const total = getTotalTrackable();
+            const done = Object.keys(state.completed).length;
+            const pct = Math.min(100, Math.round((done / total) * 100));
+            document.getElementById("sb-pct").textContent = pct + "%";
+            document.getElementById("sb-bar").style.width = pct + "%";
+            document.getElementById("sb-xp").textContent = state.xp + " XP";
+            document.getElementById("sb-done").textContent = `${done}/${total}`;
+
+            const badge = document.getElementById("fehler-badge");
+            if (state.fehlerbuch.length > 0) {
+                badge.textContent = state.fehlerbuch.length;
+                badge.classList.remove("hidden");
+            } else {
+                badge.classList.add("hidden");
+            }
+        }
+
+        // ============================================================================
+        // 7. UI UTILITIES
+        // ============================================================================
+        function toggleSidebar(open) {
+            document.getElementById("sidebar").classList.toggle("open", open);
+            document.getElementById("sb-backdrop").classList.toggle("open", open);
+        }
+
+        let toastTimer = null;
+        function showToast(msg) {
+            const t = document.getElementById("toast");
+            t.textContent = msg;
+            t.classList.add("show");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => t.classList.remove("show"), 2300);
+        }
+
+        function insertGermanChar(ch) {
+            if (lastFocusedInput && document.body.contains(lastFocusedInput)) {
+                const s = lastFocusedInput.selectionStart ?? lastFocusedInput.value.length;
+                const e = lastFocusedInput.selectionEnd ?? lastFocusedInput.value.length;
+                const v = lastFocusedInput.value;
+                lastFocusedInput.value = v.slice(0, s) + ch + v.slice(e);
+                lastFocusedInput.focus();
+                lastFocusedInput.selectionStart = lastFocusedInput.selectionEnd = s + ch.length;
+                lastFocusedInput.dispatchEvent(new Event("input", { bubbles: true }));
+            } else {
+                const ta = document.createElement("textarea");
+                ta.value = ch;
+                document.body.appendChild(ta);
+                ta.select();
+                try { document.execCommand("copy"); showToast(`Đã sao chép "${ch}"`); } catch (err) { }
+                document.body.removeChild(ta);
+            }
+        }
+
+        function openModal(action) {
+            pendingModalAction = action;
+            const title = document.getElementById("modal-title");
+            const body = document.getElementById("modal-body");
+            if (action === "resetAll") {
+                title.textContent = "Đặt lại toàn bộ tiến độ?";
+                body.textContent = "Mọi điểm XP, bài tập đã làm, thẻ đã thuộc, sổ lỗi sai và lịch sử đề thi sẽ bị xóa khỏi trình duyệt này.";
+            } else if (action === "clearFehler") {
+                title.textContent = "Xóa toàn bộ Sổ lỗi sai?";
+                body.textContent = "Tất cả các câu sai đã lưu trong Fehlerbuch sẽ bị xóa sạch.";
+            }
+            document.getElementById("modal").classList.add("open");
+        }
+
+        function closeModal() {
+            document.getElementById("modal").classList.remove("open");
+            pendingModalAction = null;
+        }
+
+        function executeModalAction() {
+            if (pendingModalAction === "resetAll") {
+                state = { completed: {}, xp: 0, fcKnown: {}, fehlerbuch: [], writingDrafts: {}, examHistory: [] };
+                saveState();
+                showToast("Đã đặt lại toàn bộ tiến độ!");
+                navigate("theory");
+            } else if (pendingModalAction === "clearFehler") {
+                state.fehlerbuch = [];
+                saveState();
+                showToast("Đã xóa toàn bộ Sổ lỗi sai!");
+                renderFehlerbuch();
+            }
+            closeModal();
+        }
+
+        function norm(s) { return s.trim().replace(/\s+/g, " ").toLowerCase(); }
+
+        // ============================================================================
+        // 8. NAVIGATION
+        // ============================================================================
+        const VIEW_META = {
+            theory: { t: "1. Lý thuyết & Bẫy hay sai", s: "So sánh chi tiết & 20 Flashcards thực chiến B1" },
+            sowohl: { t: "2. Luyện sowohl... als auch", s: "30 bài tập chuyên sâu (Trắc nghiệm, Điền từ, Sắp xếp, Dịch)" },
+            weder: { t: "3. Luyện weder... noch", s: "30 bài tập chuyên sâu (Phủ định kép, Đảo ngữ, Sắp xếp, Dịch)" },
+            mixed: { t: "4. Tổng hợp & Sửa lỗi sai", s: "31 bài tập phân biệt, tìm lỗi sai & nối câu hướng dẫn" },
+            readwrite: { t: "5. Đọc hiểu & Viết B1", s: "3 bài Đọc hiểu (tô vàng dẫn chứng) & 3 đề Viết tự động nhận diện từ nối" },
+            exam: { t: "6. Đề thi tổng hợp (40 câu)", s: "30 phút • 30 Trắc nghiệm + 10 Điền từ • Thang điểm 100" },
+            fehlerbuch: { t: "7. Sổ lỗi sai (Fehlerbuch)", s: "Ôn tập & làm lại trực tiếp các câu sai" }
+        };
+
+        function navigate(view) {
+            currentView = view;
+            toggleSidebar(false);
+            document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.nav === view));
+            document.getElementById("topbar-title").textContent = VIEW_META[view].t;
+            document.getElementById("topbar-sub").textContent = VIEW_META[view].s;
+
+            if (view === "theory") renderTheory();
+            else if (view === "sowohl") renderDedicated("sowohl");
+            else if (view === "weder") renderDedicated("weder");
+            else if (view === "mixed") renderMixed();
+            else if (view === "readwrite") renderReadWrite();
+            else if (view === "exam") renderExamIntro();
+            else if (view === "fehlerbuch") renderFehlerbuch();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        // ============================================================================
+        // 9. MODULE 1 — THEORY & 20 3D FLASHCARDS
+        // ============================================================================
+        let fcFilter = "all";
+        let fcIdx = 0;
+
+        function renderTheory() {
+            const main = document.getElementById("app-main");
+            main.innerHTML = `
+    <div class="fade-in">
+      <!-- Intro Cards -->
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px;margin-bottom:18px">
+        <div class="card" style="margin-bottom:0;border-top:4px solid var(--primary)">
+          <div class="card-title"><span class="badge badge-blue">Khẳng định (+/+)</span> sowohl ... als auch</div>
+          <p style="font-size:14px;margin-bottom:10px"><strong>Nghĩa:</strong> vừa ... vừa / (cái này) cũng như (cái kia). Dùng để liệt kê hai thành phần có chức năng tương đương (có thể đổi chỗ cho nhau).</p>
+          <div style="background:#f8fafc;padding:12px;border-radius:10px;border:1px solid var(--border);font-size:14px">
+            <strong>z.B.:</strong> Sie ist <span class="conj">sowohl</span> eine kompetente Sängerin <span class="conj">als auch</span> eine berühmte Autorin.<br/>
+            <span style="color:var(--muted);font-size:13px"><em>(Cô ấy vừa là một ca sĩ tài năng vừa là một nhà văn nổi tiếng.)</em></span>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:0;border-top:4px solid var(--accent)">
+          <div class="card-title"><span class="badge badge-red">Phủ định (-/-)</span> weder ... noch</div>
+          <p style="font-size:14px;margin-bottom:10px"><strong>Nghĩa:</strong> không (cái này) cũng không (cái kia) — <em>Negative Aufzählung</em>. Dùng để phủ định đồng thời cả hai thành phần. <strong>Tuyệt đối không dùng thêm nicht/kein!</strong></p>
+          <div style="background:#f8fafc;padding:12px;border-radius:10px;border:1px solid var(--border);font-size:14px">
+            <strong>z.B.:</strong> Ich bin <span class="conj">weder</span> nach Frankreich <span class="conj">noch</span> nach Polen gereist.<br/>
+            <span style="color:var(--muted);font-size:13px"><em>(Tôi chưa từng đi du lịch Pháp, cũng chưa đi Ba Lan.)</em></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Comparison Table -->
+      <div class="card">
+        <div class="card-title">📊 Bảng so sánh chi tiết</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Tiêu chí</th><th>sowohl ... als auch</th><th>weder ... noch</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Nghĩa tiếng Việt</strong></td><td>vừa ... vừa / cả ... lẫn ...</td><td>không ... cũng không ...</td></tr>
+              <tr><td><strong>Loại câu</strong></td><td>Liệt kê khẳng định (+ / +)</td><td>Liệt kê phủ định (- / -)</td></tr>
+              <tr><td><strong>Vị trí trong câu</strong></td><td>Đứng ngay trước 2 thành phần tương đương nhau</td><td>Đứng ngay trước 2 thành phần tương đương hoặc đầu 2 mệnh đề</td></tr>
+              <tr><td><strong>Chia động từ (2 chủ ngữ)</strong></td><td>Thường chia <strong>Số nhiều (Plural)</strong></td><td>Số ít (Singular) hoặc Số nhiều (Plural) đều được</td></tr>
+              <tr><td><strong>Dấu phẩy (Komma)</strong></td><td><strong>KHÔNG</strong> có dấu phẩy trước <em>als auch</em></td><td>Không có khi nối từ; <strong>CÓ</strong> dấu phẩy trước <em>noch</em> khi nối 2 mệnh đề</td></tr>
+              <tr><td><strong>Lưu ý phủ định</strong></td><td>Không dùng để phủ định kép</td><td><strong>CẤM</strong> dùng thêm <em>nicht / kein-</em></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 5 Structures -->
+      <div class="card">
+        <div class="card-title">🧩 5 Cách nối thành phần câu chuẩn B1</div>
+        <ul style="padding-left:20px;font-size:14px;display:flex;flex-direction:column;gap:8px">
+          <li><strong>Nối 2 chủ ngữ:</strong> <span class="conj">Sowohl</span> mein Bruder <span class="conj">als auch</span> meine Schwester <strong>studieren</strong> in Berlin.</li>
+          <li><strong>Nối 2 tân ngữ:</strong> Ich habe <span class="conj">weder</span> Zeit <span class="conj">noch</span> Geld.</li>
+          <li><strong>Nối 2 tính từ:</strong> Das Hotel war <span class="conj">sowohl</span> sauber <span class="conj">als auch</span> günstig.</li>
+          <li><strong>Nối 2 cụm giới từ:</strong> Er interessiert sich <span class="conj">sowohl</span> <u>für</u> Kunst <span class="conj">als auch</span> <u>für</u> Musik.</li>
+          <li><strong>Nối 2 mệnh đề chính (Đảo ngữ):</strong> <span class="conj">Weder</span> <strong>hat</strong> er Zeit, <span class="conj">noch</span> <strong>hat</strong> er Lust.</li>
+        </ul>
+      </div>
+
+      <!-- 4 Grammar Traps -->
+      <div class="trap-box">
+        <div class="card-title" style="color:#92400e">⚠️ 4 Bẫy ngữ pháp B1 cực hay sai</div>
+        <div class="trap-item">
+          <strong>Bẫy 1 — Phủ định kép với <em>weder... noch</em>:</strong><br/>
+          ❌ <span style="color:var(--accent);text-decoration:line-through">Ich habe weder kein Geld noch keine Zeit.</span><br/>
+          ✅ <span style="color:var(--emerald);font-weight:700">Ich habe weder Geld noch Zeit.</span>
+        </div>
+        <div class="trap-item">
+          <strong>Bẫy 2 — Chia động từ khi nối 2 chủ ngữ:</strong><br/>
+          Với <em>sowohl ... als auch</em> → thường chia số nhiều: <em>Sowohl Tom als auch Lisa <strong>kommen</strong> mit.</em><br/>
+          Với <em>weder ... noch</em> → 2 chủ ngữ số ít có thể chia số ít hoặc số nhiều: <em>Weder Peter noch Anna <strong>war/waren</strong> da.</em>
+        </div>
+        <div class="trap-item">
+          <strong>Bẫy 3 — Quên lặp lại giới từ hoặc mạo từ song song:</strong><br/>
+          ✅ <em>Ich bin weder <strong>nach</strong> Frankreich noch <strong>nach</strong> Polen gereist.</em> (dùng <em>nach</em> với động từ <em>reisen</em> + tên nước).
+        </div>
+        <div class="trap-item">
+          <strong>Bẫy 4 — Đảo ngữ (Inversion) khi <em>Weder / noch</em> đứng đầu mệnh đề chính:</strong><br/>
+          ✅ <em><span class="conj">Weder</span> <strong>hat</strong> er angerufen, <span class="conj">noch</span> <strong>hat</strong> er eine Nachricht geschrieben.</em>
+        </div>
+      </div>
+
+      <!-- 20 3D Flip Flashcards -->
+      <div class="card">
+        <div class="fc-controls">
+          <div class="card-title" style="margin-bottom:0">🃏 20 Mẫu câu thực chiến B1 (Flashcards 3D)</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <button class="btn btn-sm ${fcFilter === 'all' ? 'btn-primary' : 'btn-ghost'}" onclick="setFcFilter('all')">Tất cả (20)</button>
+            <button class="btn btn-sm ${fcFilter === 'sowohl' ? 'btn-primary' : 'btn-ghost'}" onclick="setFcFilter('sowohl')">sowohl...als auch</button>
+            <button class="btn btn-sm ${fcFilter === 'weder' ? 'btn-primary' : 'btn-ghost'}" onclick="setFcFilter('weder')">weder...noch</button>
+          </div>
+        </div>
+        <div id="fc-stage"></div>
+      </div>
+    </div>
+  `;
+            renderFlashcard();
+        }
+
+        function setFcFilter(f) { fcFilter = f; fcIdx = 0; renderTheory(); }
+
+        function renderFlashcard() {
+            const list = fcFilter === "all" ? FLASHCARDS : FLASHCARDS.filter(x => x.type === fcFilter);
+            if (fcIdx >= list.length) fcIdx = 0;
+            const item = list[fcIdx];
+            const known = !!state.fcKnown[item.id];
+            const knownCount = Object.keys(state.fcKnown).length;
+
+            document.getElementById("fc-stage").innerHTML = `
+    <div style="text-align:center;font-size:12.5px;color:var(--muted);margin-bottom:10px;font-weight:600">
+      Thẻ ${fcIdx + 1} / ${list.length} • Đã thuộc: <strong style="color:var(--emerald)">${knownCount}/20</strong> — Bấm vào thẻ để lật
+    </div>
+    <div class="perspective" onclick="document.getElementById('fc-inner').classList.toggle('flipped')">
+      <div id="fc-inner" class="flip-inner">
+        <div class="flip-face">
+          <span class="badge ${item.type === 'sowohl' ? 'badge-blue' : 'badge-red'}" style="margin-bottom:14px">${item.type === 'sowohl' ? 'sowohl ... als auch' : 'weder ... noch'}</span>
+          <div class="fc-de">${item.de}</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:16px">👆 Chạm để xem nghĩa tiếng Việt & ghi chú</div>
+        </div>
+        <div class="flip-face flip-back">
+          <div class="fc-vi">${item.vi}</div>
+          <div class="fc-note">💡 ${item.note}</div>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap">
+      <button class="btn btn-ghost" onclick="navFc(-1)">← Trước</button>
+      <button class="btn ${known ? 'btn-amber' : 'btn-emerald'}" onclick="toggleFcKnown('${item.id}')">${known ? '↺ Ôn lại sau' : '✓ Đánh dấu đã thuộc'}</button>
+      <button class="btn btn-primary" onclick="navFc(1)">Tiếp theo →</button>
+    </div>
+  `;
+        }
+
+        function navFc(dir) {
+            const list = fcFilter === "all" ? FLASHCARDS : FLASHCARDS.filter(x => x.type === fcFilter);
+            fcIdx = (fcIdx + dir + list.length) % list.length;
+            renderFlashcard();
+        }
+
+        function toggleFcKnown(id) {
+            if (state.fcKnown[id]) delete state.fcKnown[id];
+            else state.fcKnown[id] = true;
+            saveState();
+            navFc(1);
+        }
+
+        // ============================================================================
+        // 10. MODULES 2 & 3 — DEDICATED PRACTICE (SOWOHL / WEDER)
+        // ============================================================================
+        function renderDedicated(mod) {
+            const isS = mod === "sowohl";
+            const tab = subTabs[mod];
+            const mcq = isS ? SOWOHL_MCQ : WEDER_MCQ;
+            const fill = isS ? SOWOHL_FILL : WEDER_FILL;
+            const sb = isS ? SOWOHL_SATZBAU : WEDER_SATZBAU;
+            const tr = isS ? SOWOHL_TRANSLATE : WEDER_TRANSLATE;
+
+            const main = document.getElementById("app-main");
+            main.innerHTML = `
+    <div class="fade-in">
+      <div class="tabs">
+        <button class="tab-btn ${tab === 'mcq' ? 'active' : ''}" onclick="setSubTab('${mod}','mcq')">A. Trắc nghiệm (${mcq.length})</button>
+        <button class="tab-btn ${tab === 'fill' ? 'active' : ''}" onclick="setSubTab('${mod}','fill')">B. Điền từ & Nối câu (${fill.length})</button>
+        <button class="tab-btn ${tab === 'sb' ? 'active' : ''}" onclick="setSubTab('${mod}','sb')">C. Sắp xếp câu (${sb.length})</button>
+        <button class="tab-btn ${tab === 'tr' ? 'active' : ''}" onclick="setSubTab('${mod}','tr')">D. Dịch Việt–Đức (${tr.length})</button>
+      </div>
+      <div id="ded-stage"></div>
+    </div>
+  `;
+
+            const stage = document.getElementById("ded-stage");
+            if (tab === "mcq") renderMCQList(mcq, isS ? "sowohl... als auch" : "weder... noch", stage);
+            else if (tab === "fill") renderFillList(fill, isS ? "sowohl... als auch" : "weder... noch", stage);
+            else if (tab === "sb") renderSatzbauList(sb, stage);
+            else renderTranslateList(tr, stage);
+        }
+
+        function setSubTab(mod, t) {
+            subTabs[mod] = t;
+            if (mod === "sowohl" || mod === "weder") renderDedicated(mod);
+            else if (mod === "mixed") renderMixed();
+            else if (mod === "readwrite") renderReadWrite();
+        }
+
+        // Generic MCQ Renderer
+        function renderMCQList(list, catLabel, container) {
+            container.innerHTML = list.map((q, idx) => {
+                const done = !!state.completed[q.id];
+                return `
+      <div class="card" style="${done ? 'border-color:#6ee7b7' : ''}">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px">
+          <div style="font-weight:700;font-size:15px"><span style="color:var(--primary)">Câu ${idx + 1}:</span> ${q.q}</div>
+          ${done ? '<span class="badge badge-green">Đã đạt</span>' : ''}
+        </div>
+        <div class="mcq-grid">
+          ${q.opts.map((opt, oi) => `
+            <button class="mcq-opt opt-${q.id}" onclick="handleMCQ('${q.id}', ${oi}, '${catLabel}')">
+              <strong style="color:var(--muted);margin-right:6px">${String.fromCharCode(65 + oi)}.</strong> ${opt}
+            </button>
+          `).join("")}
+        </div>
+        <div id="fb-${q.id}" class="feedback"></div>
+      </div>
+    `;
+            }).join("");
+        }
+
+        function findMCQById(id) {
+            return [...SOWOHL_MCQ, ...WEDER_MCQ, ...MIXED_MCQ, ...FEHLERSUCHE].find(x => x.id === id);
+        }
+
+        function handleMCQ(qId, chosenIdx, catLabel) {
+            const q = findMCQById(qId);
+            const fb = document.getElementById(`fb-${qId}`);
+            document.querySelectorAll(`.opt-${qId}`).forEach((b, i) => {
+                b.classList.remove("correct", "wrong");
+                if (i === chosenIdx) b.classList.add(i === q.ans ? "correct" : "wrong");
+            });
+
+            fb.className = "feedback show " + (chosenIdx === q.ans ? "ok" : "err");
+            if (chosenIdx === q.ans) {
+                fb.innerHTML = `<strong>✅ Chính xác!</strong> ${q.exp}`;
+                markCompleted(q.id, 10);
+            } else {
+                fb.innerHTML = `<strong>❌ Chưa đúng!</strong> Đáp án đúng: <b>${q.opts[q.ans]}</b>. ${q.exp} <div style="font-size:12px;margin-top:4px">(Đã lưu vào Sổ lỗi sai)</div>`;
+                addFehler({ id: q.id, cat: catLabel, type: "mcq", q: q.q || q.buggy, opts: q.opts, ans: q.ans, correctText: q.opts[q.ans], exp: q.exp });
+            }
+        }
+
+        // Generic Fill Renderer
+        function renderFillList(list, catLabel, container) {
+            container.innerHTML = list.map((f, idx) => {
+                const done = !!state.completed[f.id];
+                return `
+      <div class="card" style="${done ? 'border-color:#6ee7b7' : ''}">
+        <div style="display:flex;justify-content:space-between;margin-bottom:8px">
+          <span class="badge badge-blue">Câu ${idx + 1}</span>
+          ${done ? '<span class="badge badge-green">Đã đạt</span>' : ''}
+        </div>
+        <p style="font-weight:600;font-size:15px;margin-bottom:12px">${f.prompt}</p>
+        ${f.dual ? `
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px">
+            <input id="inp1-${f.id}" class="input" style="max-width:190px" placeholder="Phần 1..." onkeydown="if(event.key==='Enter') handleFill('${f.id}','${catLabel}')" />
+            <input id="inp2-${f.id}" class="input" style="max-width:190px" placeholder="Phần 2..." onkeydown="if(event.key==='Enter') handleFill('${f.id}','${catLabel}')" />
+          </div>
+        ` : `
+          <div style="margin-bottom:10px">
+            <input id="inp1-${f.id}" class="input" style="max-width:300px" placeholder="Nhập đáp án..." onkeydown="if(event.key==='Enter') handleFill('${f.id}','${catLabel}')" />
+          </div>
+        `}
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          <button class="btn btn-primary btn-sm" onclick="handleFill('${f.id}','${catLabel}')">Kiểm tra</button>
+          <button class="btn btn-ghost btn-sm" onclick="showFillHint('${f.id}')">💡 Gợi ý</button>
+          <button class="btn btn-amber btn-sm" onclick="revealFill('${f.id}')">👀 Xem đáp án</button>
+        </div>
+        <div id="fb-${f.id}" class="feedback"></div>
+      </div>
+    `;
+            }).join("");
+        }
+
+        function findFillById(id) { return [...SOWOHL_FILL, ...WEDER_FILL].find(x => x.id === id); }
+
+        function handleFill(fId, catLabel) {
+            const f = findFillById(fId);
+            const fb = document.getElementById(`fb-${fId}`);
+            let ok = false;
+            let rightText = "";
+
+            if (f.dual) {
+                const i1 = document.getElementById(`inp1-${fId}`);
+                const i2 = document.getElementById(`inp2-${fId}`);
+                rightText = `${f.a1} ... ${f.a2}`;
+                ok = norm(i1.value) === norm(f.a1) && norm(i2.value) === norm(f.a2);
+                i1.classList.toggle("ok", norm(i1.value) === norm(f.a1));
+                i1.classList.toggle("err", norm(i1.value) !== norm(f.a1));
+                i2.classList.toggle("ok", norm(i2.value) === norm(f.a2));
+                i2.classList.toggle("err", norm(i2.value) !== norm(f.a2));
+            } else {
+                const i1 = document.getElementById(`inp1-${fId}`);
+                rightText = f.ans[0];
+                ok = f.ans.some(a => norm(a) === norm(i1.value));
+                i1.classList.toggle("ok", ok);
+                i1.classList.toggle("err", !ok);
+            }
+
+            fb.className = "feedback show " + (ok ? "ok" : "err");
+            if (ok) {
+                fb.innerHTML = `<strong>✅ Chính xác!</strong> Đáp án: <b>${rightText}</b>`;
+                markCompleted(f.id, 15);
+            } else {
+                fb.innerHTML = `<strong>❌ Chưa đúng.</strong> Gợi ý: ${f.hint}. <span style="font-size:12px">(Đã lưu vào Sổ lỗi sai)</span>`;
+                addFehler({ id: f.id, cat: catLabel, type: "fill", q: f.prompt, dual: !!f.dual, a1: f.a1, a2: f.a2, ans: f.ans, correctText: rightText, exp: f.hint });
+            }
+        }
+
+        function showFillHint(fId) {
+            const f = findFillById(fId);
+            const fb = document.getElementById(`fb-${fId}`);
+            fb.className = "feedback show info";
+            fb.innerHTML = `💡 <strong>Gợi ý:</strong> ${f.hint}`;
+        }
+
+        function revealFill(fId) {
+            const f = findFillById(fId);
+            if (f.dual) {
+                document.getElementById(`inp1-${fId}`).value = f.a1;
+                document.getElementById(`inp2-${fId}`).value = f.a2;
+            } else {
+                document.getElementById(`inp1-${fId}`).value = f.ans[0];
+            }
+            const fb = document.getElementById(`fb-${fId}`);
+            fb.className = "feedback show info";
+            fb.innerHTML = `👀 Đáp án chuẩn: <b>${f.dual ? f.a1 + ' ... ' + f.a2 : f.ans[0]}</b>`;
+        }
+
+        // Generic Satzbau Renderer
+        const sbState = {};
+        function renderSatzbauList(list, container) {
+            list.forEach(s => { if (!sbState[s.id]) sbState[s.id] = []; });
+            container.innerHTML = list.map((s, idx) => {
+                const done = !!state.completed[s.id];
+                return `
+      <div class="card" style="${done ? 'border-color:#6ee7b7' : ''}">
+        <div style="display:flex;justify-content:space-between;margin-bottom:10px">
+          <span class="badge badge-blue">Sắp xếp câu ${idx + 1}</span>
+          ${done ? '<span class="badge badge-green">Đã đạt</span>' : ''}
+        </div>
+        <div id="sb-drop-${s.id}" class="sb-drop"></div>
+        <div id="sb-pool-${s.id}" class="sb-pool"></div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          <button class="btn btn-primary btn-sm" onclick="checkSB('${s.id}')">Kiểm tra</button>
+          <button class="btn btn-ghost btn-sm" onclick="resetSB('${s.id}')">Làm lại</button>
+          <button class="btn btn-amber btn-sm" onclick="revealSB('${s.id}')">Xem đáp án</button>
+        </div>
+        <div id="fb-${s.id}" class="feedback"></div>
+      </div>
+    `;
+            }).join("");
+            list.forEach(s => updateSBUI(s.id));
+        }
+
+        function findSB(id) { return [...SOWOHL_SATZBAU, ...WEDER_SATZBAU].find(x => x.id === id); }
+
+        function updateSBUI(id) {
+            const s = findSB(id);
+            const picked = sbState[id] || [];
+            const drop = document.getElementById(`sb-drop-${id}`);
+            const pool = document.getElementById(`sb-pool-${id}`);
+            if (!drop || !pool) return;
+
+            drop.innerHTML = picked.length === 0
+                ? `<span style="font-size:13px;color:var(--muted)">Bấm vào các thẻ từ bên dưới để ghép câu...</span>`
+                : picked.map((wi, pos) => `<button class="chip picked" onclick="unpickSB('${id}', ${pos})">${s.words[wi]}</button>`).join("");
+
+            pool.innerHTML = s.words.map((w, wi) => `
+    <button class="chip" ${picked.includes(wi) ? 'disabled' : ''} onclick="pickSB('${id}', ${wi})">${w}</button>
+  `).join("");
+        }
+
+        function pickSB(id, wi) { sbState[id].push(wi); updateSBUI(id); }
+        function unpickSB(id, pos) { sbState[id].splice(pos, 1); updateSBUI(id); }
+        function resetSB(id) { sbState[id] = []; updateSBUI(id); document.getElementById(`fb-${id}`).className = "feedback"; }
+        function checkSB(id) {
+            const s = findSB(id);
+            const built = sbState[id].map(i => s.words[i]).join(" ");
+            const fb = document.getElementById(`fb-${id}`);
+            if (built === s.ans) {
+                fb.className = "feedback show ok";
+                fb.innerHTML = `✅ <strong>Chính xác!</strong> ${s.ans}`;
+                markCompleted(s.id, 15);
+            } else {
+                fb.className = "feedback show err";
+                fb.innerHTML = `❌ <strong>Chưa đúng.</strong> Hãy kiểm tra lại vị trí động từ hoặc cặp từ nối.`;
+            }
+        }
+        function revealSB(id) {
+            const s = findSB(id);
+            const fb = document.getElementById(`fb-${id}`);
+            fb.className = "feedback show info";
+            fb.innerHTML = `👀 Đáp án chuẩn: <b>${s.ans}</b>`;
+        }
+
+        // Generic Translation Renderer
+        function renderTranslateList(list, container) {
+            container.innerHTML = list.map((t, idx) => `
+    <div class="card">
+      <div style="font-weight:700;font-size:15px;margin-bottom:10px">
+        <span style="color:var(--primary)">Dịch ${idx + 1}:</span> ${t.vi}
+      </div>
+      <textarea id="tr-${t.id}" class="textarea" rows="2" placeholder="Nhập câu tiếng Đức của bạn..."></textarea>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">
+        <button class="btn btn-primary btn-sm" onclick="checkTrans('${t.id}')">Kiểm tra từ khóa</button>
+        <button class="btn btn-amber btn-sm" onclick="document.getElementById('tr-ans-${t.id}').classList.toggle('show')">👀 Xem / Ẩn câu mẫu</button>
+      </div>
+      <div id="tr-fb-${t.id}" class="feedback"></div>
+      <div id="tr-ans-${t.id}" class="feedback info"><strong>Câu mẫu chuẩn:</strong> ${t.sample}</div>
+    </div>
+  `).join("");
+        }
+
+        function checkTrans(id) {
+            const t = [...SOWOHL_TRANSLATE, ...WEDER_TRANSLATE].find(x => x.id === id);
+            const val = norm(document.getElementById(`tr-${id}`).value);
+            const fb = document.getElementById(`tr-fb-${id}`);
+            if (!val) { fb.className = "feedback show err"; fb.textContent = "Hãy nhập bản dịch của bạn trước."; return; }
+            const missing = t.keywords.filter(k => !val.includes(k));
+            if (missing.length === 0) {
+                fb.className = "feedback show ok";
+                fb.innerHTML = `✅ <strong>Rất tốt!</strong> Bạn đã dùng đủ các từ khóa quan trọng. Hãy đối chiếu thêm với câu mẫu nhé.`;
+            } else {
+                fb.className = "feedback show err";
+                fb.innerHTML = `💡 Còn thiếu từ khóa gợi ý: <b>${missing.join(", ")}</b>. Bấm "Xem câu mẫu" để tham khảo.`;
+            }
+        }
+
+        // ============================================================================
+        // 11. MODULE 4 — MIXED MASTERY & ERROR CORRECTION
+        // ============================================================================
+        function renderMixed() {
+            const tab = subTabs.mixed;
+            const main = document.getElementById("app-main");
+            main.innerHTML = `
+    <div class="fade-in">
+      <div class="tabs">
+        <button class="tab-btn ${tab === 'mcq' ? 'active' : ''}" onclick="setSubTab('mixed','mcq')">A. Chọn từ nối theo ngữ cảnh (${MIXED_MCQ.length})</button>
+        <button class="tab-btn ${tab === 'fs' ? 'active' : ''}" onclick="setSubTab('mixed','fs')">B. Tìm & Sửa lỗi sai (${FEHLERSUCHE.length})</button>
+        <button class="tab-btn ${tab === 'gc' ? 'active' : ''}" onclick="setSubTab('mixed','gc')">C. Nối câu hướng dẫn (${GUIDED_COMBINE.length})</button>
+      </div>
+      <div id="mixed-stage"></div>
+    </div>
+  `;
+
+            const stage = document.getElementById("mixed-stage");
+            if (tab === "mcq") {
+                renderMCQList(MIXED_MCQ, "Phân biệt ngữ cảnh", stage);
+            } else if (tab === "fs") {
+                stage.innerHTML = FEHLERSUCHE.map((f, idx) => {
+                    const done = !!state.completed[f.id];
+                    return `
+        <div class="card" style="${done ? 'border-color:#6ee7b7' : ''}">
+          <div style="display:flex;justify-content:space-between;margin-bottom:8px">
+            <span class="badge badge-red">Câu sai ${idx + 1}</span>
+            ${done ? '<span class="badge badge-green">Đã sửa đúng</span>' : ''}
+          </div>
+          <div style="background:#fff1f2;border:1px solid #fecdd3;padding:10px 14px;border-radius:10px;font-weight:700;color:#9f1239;margin-bottom:12px">
+            ❌ ${f.buggy}
+          </div>
+          <div style="font-size:13px;color:var(--muted);margin-bottom:6px;font-weight:600">Chọn câu đã sửa đúng hoàn toàn:</div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            ${f.opts.map((opt, oi) => `
+              <button class="mcq-opt opt-${f.id}" onclick="handleMCQ('${f.id}', ${oi}, 'Sửa lỗi sai')">
+                <strong>${String.fromCharCode(65 + oi)}.</strong> ${opt}
+              </button>
+            `).join("")}
+          </div>
+          <div id="fb-${f.id}" class="feedback"></div>
+        </div>
+      `;
+                }).join("");
+            } else {
+                stage.innerHTML = GUIDED_COMBINE.map((g, idx) => `
+      <div class="card">
+        <div style="font-weight:700;font-size:15px;margin-bottom:10px">
+          <span class="badge ${g.cue.startsWith('(+/+)') ? 'badge-blue' : 'badge-red'}" style="margin-right:6px">${g.cue.slice(0, 5)}</span>
+          ${g.cue.slice(6)}
+        </div>
+        <input id="gc-inp-${g.id}" class="input" placeholder="Viết lại thành 1 câu hoàn chỉnh..." />
+        <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+          <button class="btn btn-primary btn-sm" onclick="checkGuided('${g.id}')">Kiểm tra</button>
+          <button class="btn btn-amber btn-sm" onclick="document.getElementById('gc-ans-${g.id}').classList.toggle('show')">👀 Xem đáp án mẫu</button>
+        </div>
+        <div id="gc-fb-${g.id}" class="feedback"></div>
+        <div id="gc-ans-${g.id}" class="feedback info"><strong>Đáp án chuẩn:</strong> ${g.sample}</div>
+      </div>
+    `).join("");
+            }
+        }
+
+        function checkGuided(id) {
+            const g = GUIDED_COMBINE.find(x => x.id === id);
+            const val = norm(document.getElementById(`gc-inp-${id}`).value);
+            const fb = document.getElementById(`gc-fb-${id}`);
+            if (!val) { fb.className = "feedback show err"; fb.textContent = "Hãy nhập câu của bạn."; return; }
+            const hasKw = g.kw.every(k => val.includes(k));
+            const doubleNeg = g.kw.includes("weder") && (val.includes("nicht") || val.includes("kein"));
+            if (doubleNeg) {
+                fb.className = "feedback show err";
+                fb.innerHTML = "❌ <strong>Chú ý Bẫy 1:</strong> Không dùng thêm <em>nicht / kein</em> khi đã dùng <em>weder ... noch</em>!";
+            } else if (hasKw) {
+                fb.className = "feedback show ok";
+                fb.innerHTML = `✅ <strong>Tốt lắm!</strong> Đối chiếu thêm với đáp án mẫu: <b>${g.sample}</b>`;
+            } else {
+                fb.className = "feedback show err";
+                fb.innerHTML = `❌ Hãy dùng đúng cặp từ nối <b>${g.kw.join(" ... ")}</b>.`;
+            }
+        }
+
+        // ============================================================================
+        // 12. MODULE 5 — READING & WRITING B1
+        // ============================================================================
+        function renderReadWrite() {
+            const tab = subTabs.readwrite;
+            const main = document.getElementById("app-main");
+            main.innerHTML = `
+    <div class="fade-in">
+      <div class="tabs">
+        <button class="tab-btn ${tab === 'lesen' ? 'active' : ''}" onclick="setSubTab('readwrite','lesen')">📖 Đọc hiểu (Lesen — 3 bài / 15 câu)</button>
+        <button class="tab-btn ${tab === 'schreiben' ? 'active' : ''}" onclick="setSubTab('readwrite','schreiben')">✍️ Viết ứng dụng (Schreiben — 3 đề B1)</button>
+      </div>
+      <div id="rw-stage"></div>
+    </div>
+  `;
+
+            const stage = document.getElementById("rw-stage");
+            if (tab === "lesen") {
+                stage.innerHTML = READING_TEXTS.map(rt => `
+      <div class="card">
+        <div class="card-title">${rt.title}</div>
+        <div id="rt-text-${rt.id}" class="reading-passage">${rt.text}</div>
+        <div style="display:flex;flex-direction:column;gap:12px">
+          ${rt.questions.map((q, qi) => {
+                    const qId = `${rt.id}_q${qi}`;
+                    const done = !!state.completed[qId];
+                    return `
+              <div style="padding:12px 14px;border:1px solid ${done ? '#6ee7b7' : 'var(--border)'};border-radius:12px;background:#fff">
+                <div style="font-weight:600;font-size:14px;margin-bottom:8px">${q.q}</div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap">
+                  <button class="btn btn-sm btn-ghost rd-btn-${qId}" onclick="checkRead('${rt.id}', ${qi}, 0)">Richtig</button>
+                  <button class="btn btn-sm btn-ghost rd-btn-${qId}" onclick="checkRead('${rt.id}', ${qi}, 1)">Falsch</button>
+                </div>
+                <div id="fb-${qId}" class="feedback" style="margin-top:8px"></div>
+              </div>
+            `;
+                }).join("")}
+        </div>
+      </div>
+    `).join("");
+            } else {
+                stage.innerHTML = WRITING_TASKS.map(wt => {
+                    const draft = state.writingDrafts[wt.id] || "";
+                    return `
+        <div class="card">
+          <div class="card-title">${wt.title}</div>
+          <p style="font-size:14px;color:var(--muted);margin-bottom:10px">${wt.prompt}</p>
+          <div class="detector-row" id="det-${wt.id}"></div>
+          <textarea id="wr-${wt.id}" class="textarea" rows="5" oninput="onWrite('${wt.id}')" placeholder="Viết đoạn văn tiếng Đức của bạn tại đây...">${draft}</textarea>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;flex-wrap:wrap;gap:8px">
+            <span id="wc-${wt.id}" style="font-size:12.5px;font-weight:700;color:var(--muted)">Số từ: 0</span>
+            <button class="btn btn-amber btn-sm" onclick="document.getElementById('wr-sample-${wt.id}').classList.toggle('show')">👀 Xem / Ẩn Bài mẫu B1 + Dịch</button>
+          </div>
+          <div id="wr-sample-${wt.id}" class="feedback info" style="margin-top:12px">
+            <div><strong>Bài mẫu (Deutsch):</strong><br/>${wt.sample}</div>
+            <div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--border);color:var(--muted)"><strong>Dịch tiếng Việt:</strong> ${wt.sampleVi}</div>
+          </div>
+        </div>
+      `;
+                }).join("");
+                WRITING_TASKS.forEach(wt => updateWriterUI(wt.id));
+            }
+        }
+
+        function checkRead(rtId, qi, chosen) {
+            const rt = READING_TEXTS.find(x => x.id === rtId);
+            const q = rt.questions[qi];
+            const qId = `${rtId}_q${qi}`;
+            const fb = document.getElementById(`fb-${qId}`);
+
+            // Highlight evidence in passage
+            const pEl = document.getElementById(`rt-text-${rtId}`);
+            if (pEl && q.ev) {
+                pEl.innerHTML = rt.text.replace(q.ev, `<mark class="ev-hl">${q.ev}</mark>`);
+            }
+
+            document.querySelectorAll(`.rd-btn-${qId}`).forEach((b, i) => {
+                b.style.background = ""; b.style.color = ""; b.style.borderColor = "";
+                if (i === chosen) {
+                    b.style.background = i === q.ans ? "var(--emerald)" : "var(--accent)";
+                    b.style.color = "#fff";
+                }
+            });
+
+            if (chosen === q.ans) {
+                fb.className = "feedback show ok";
+                fb.innerHTML = "✅ <strong>Chính xác!</strong> Đã tô vàng câu dẫn chứng trong bài đọc.";
+                markCompleted(qId, 10);
+            } else {
+                fb.className = "feedback show err";
+                fb.innerHTML = `❌ <strong>Chưa đúng.</strong> Đáp án: <b>${q.ans === 0 ? 'Richtig' : 'Falsch'}</b> (Xem dẫn chứng tô vàng).`;
+            }
+        }
+
+        function onWrite(id) {
+            state.writingDrafts[id] = document.getElementById(`wr-${id}`).value;
+            saveState();
+            updateWriterUI(id);
+        }
+
+        function updateWriterUI(id) {
+            const text = (state.writingDrafts[id] || "");
+            const lower = text.toLowerCase();
+            const wc = text.trim() ? text.trim().split(/\s+/).length : 0;
+            const wcEl = document.getElementById(`wc-${id}`);
+            if (wcEl) wcEl.textContent = `Số từ: ${wc}`;
+
+            const detEl = document.getElementById(`det-${id}`);
+            if (detEl) {
+                const checks = [
+                    { lbl: "sowohl", hit: /\bsowohl\b/.test(lower) },
+                    { lbl: "als auch", hit: /\bals\s+auch\b/.test(lower) },
+                    { lbl: "weder", hit: /\bweder\b/.test(lower) },
+                    { lbl: "noch", hit: /\bnoch\b/.test(lower) }
+                ];
+                detEl.innerHTML = checks.map(c => `<span class="det-pill ${c.hit ? 'hit' : ''}">${c.hit ? '✓' : '○'} ${c.lbl}</span>`).join("");
+            }
+        }
+
+        // ============================================================================
+        // 13. MODULE 6 — 40-QUESTION TIMED MOCK TEST (100-POINT SCALE)
+        // ============================================================================
+        let examQs = [];
+        let examAns = {};
+        let examTimer = null;
+        let examSec = 1800;
+
+        function shuffle(arr) {
+            const a = [...arr];
+            for (let i = a.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [a[i], a[j]] = [a[j], a[i]];
+            }
+            return a;
+        }
+
+        function renderExamIntro() {
+            clearInterval(examTimer);
+            const main = document.getElementById("app-main");
+            main.innerHTML = `
+    <div class="fade-in" style="max-width:680px;margin:0 auto">
+      <div class="card" style="text-align:center;padding:34px 24px">
+        <div style="font-size:44px;margin-bottom:10px">⏱️</div>
+        <h2 style="font-size:22px;font-weight:800;color:var(--primary-dark);margin-bottom:10px">Đề thi tổng hợp B1 (40 câu)</h2>
+        <p style="font-size:14.5px;color:var(--muted);margin-bottom:22px">
+          Gồm <strong>30 câu Trắc nghiệm</strong> + <strong>10 câu Điền từ</strong> rút ngẫu nhiên từ toàn bộ kho bài tập.<br/>
+          Thời gian làm bài: <strong>30 phút</strong> • Thang điểm <strong>100</strong> (2.5 điểm/câu).
+        </p>
+        <button class="btn btn-primary" style="padding:12px 28px;font-size:15px" onclick="startExam()">Bắt đầu làm đề ngay</button>
+      </div>
+
+      ${state.examHistory.length > 0 ? `
+        <div class="card">
+          <div class="card-title">📈 Lịch sử làm đề gần đây</div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            ${state.examHistory.slice(0, 6).map(h => `
+              <div style="display:flex;justify-content:space-between;padding:10px 12px;background:#f8fafc;border-radius:10px;font-size:13.5px">
+                <span style="color:var(--muted)">${h.date}</span>
+                <strong style="color:${h.score >= 60 ? 'var(--emerald)' : 'var(--accent)'}">${h.score}/100 điểm (${h.correct}/${h.total} đúng)</strong>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      ` : ''}
+    </div>
+  `;
+        }
+
+        function startExam() {
+            const mcqPool = [
+                ...SOWOHL_MCQ.map(x => ({ ...x, cat: "sowohl... als auch", type: "mcq" })),
+                ...WEDER_MCQ.map(x => ({ ...x, cat: "weder... noch", type: "mcq" })),
+                ...MIXED_MCQ.map(x => ({ ...x, cat: "Phân biệt & Bẫy", type: "mcq" })),
+                ...FEHLERSUCHE.map(x => ({ ...x, q: "Chọn câu sửa đúng: " + x.buggy, cat: "Phân biệt & Bẫy", type: "mcq" }))
+            ];
+            const fillPool = [
+                ...SOWOHL_FILL.filter(x => !x.dual).map(x => ({ ...x, cat: "sowohl... als auch", type: "fill" })),
+                ...WEDER_FILL.filter(x => !x.dual).map(x => ({ ...x, cat: "weder... noch", type: "fill" }))
+            ];
+
+            examQs = shuffle([
+                ...shuffle(mcqPool).slice(0, 30),
+                ...shuffle(fillPool).slice(0, 10)
+            ]);
+            examAns = {};
+            examSec = 30 * 60;
+
+            renderExamActive();
+            clearInterval(examTimer);
+            examTimer = setInterval(() => {
+                examSec--;
+                const el = document.getElementById("ex-timer");
+                if (el) {
+                    const m = String(Math.floor(examSec / 60)).padStart(2, "0");
+                    const s = String(examSec % 60).padStart(2, "0");
+                    el.textContent = `${m}:${s}`;
+                }
+                if (examSec <= 0) submitExam();
+            }, 1000);
+        }
+
+        function renderExamActive() {
+            const main = document.getElementById("app-main");
+            main.innerHTML = `
+    <div class="fade-in">
+      <div class="exam-bar">
+        <div style="display:flex;align-items:center;gap:10px">
+          <span style="font-size:13px;opacity:0.85">Thời gian còn lại:</span>
+          <span id="ex-timer" class="exam-timer">30:00</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px">
+          <span id="ex-cnt" style="font-size:13px;font-weight:700">Đã làm: 0/40</span>
+          <button class="btn btn-emerald btn-sm" onclick="submitExam()">Nộp bài</button>
+        </div>
+      </div>
+
+      ${examQs.map((q, idx) => `
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;margin-bottom:8px">
+            <span class="badge badge-blue">Câu ${idx + 1} / 40 ${q.type === 'fill' ? '(Điền từ)' : '(Trắc nghiệm)'}</span>
+            <span style="font-size:11.5px;color:var(--muted);font-weight:600">${q.cat}</span>
+          </div>
+          <p style="font-weight:700;font-size:15px;margin-bottom:10px">${q.type === 'mcq' ? q.q : q.prompt}</p>
+          ${q.type === 'mcq' ? `
+            <div class="mcq-grid">
+              ${q.opts.map((opt, oi) => `
+                <button class="mcq-opt ex-g-${idx}" onclick="pickExOpt(${idx}, ${oi})">
+                  <strong>${String.fromCharCode(65 + oi)}.</strong> ${opt}
+                </button>
+              `).join("")}
+            </div>
+          ` : `
+            <input class="input" style="max-width:320px" placeholder="Nhập đáp án..." oninput="typeExFill(${idx}, this.value)" />
+          `}
+        </div>
+      `).join("")}
+
+      <div style="text-align:center;margin-top:20px">
+        <button class="btn btn-emerald" style="padding:12px 32px;font-size:15px" onclick="submitExam()">Nộp bài & Xem kết quả</button>
+      </div>
+    </div>
+  `;
+        }
+
+        function updateExCnt() {
+            const c = Object.keys(examAns).filter(k => examAns[k] !== "" && examAns[k] !== undefined).length;
+            const el = document.getElementById("ex-cnt");
+            if (el) el.textContent = `Đã làm: ${c}/40`;
+        }
+        function pickExOpt(idx, oi) {
+            examAns[idx] = oi;
+            document.querySelectorAll(`.ex-g-${idx}`).forEach((b, i) => b.classList.toggle("selected", i === oi));
+            updateExCnt();
+        }
+        function typeExFill(idx, val) { examAns[idx] = val.trim(); updateExCnt(); }
+
+        function submitExam() {
+            clearInterval(examTimer);
+            let correct = 0;
+            const cats = {
+                "sowohl... als auch": { c: 0, t: 0 },
+                "weder... noch": { c: 0, t: 0 },
+                "Phân biệt & Bẫy": { c: 0, t: 0 }
+            };
+            const wrongs = [];
+
+            examQs.forEach((q, idx) => {
+                cats[q.cat].t++;
+                let ok = false;
+                let userTxt = "(Bỏ trống)";
+                let rightTxt = "";
+
+                if (q.type === "mcq") {
+                    rightTxt = q.opts[q.ans];
+                    if (examAns[idx] !== undefined) userTxt = q.opts[examAns[idx]];
+                    ok = examAns[idx] === q.ans;
+                } else {
+                    rightTxt = q.ans[0];
+                    if (examAns[idx]) userTxt = examAns[idx];
+                    ok = examAns[idx] && q.ans.some(a => norm(a) === norm(examAns[idx]));
+                }
+
+                if (ok) {
+                    correct++;
+                    cats[q.cat].c++;
+                } else {
+                    wrongs.push({ idx: idx + 1, q, userTxt, rightTxt });
+                    addFehler({
+                        id: q.id, cat: q.cat, type: q.type,
+                        q: q.type === "mcq" ? q.q : q.prompt,
+                        opts: q.opts, ans: q.ans, correctText: rightTxt,
+                        exp: q.type === "mcq" ? q.exp : q.hint
+                    });
+                }
+            });
+
+            const score = Math.round((correct / examQs.length) * 100);
+            const grade = score >= 90 ? "Sehr gut (Xuất sắc!)" : score >= 75 ? "Gut (Khá giỏi!)" : score >= 60 ? "Befriedigend (Đạt chuẩn B1)" : "Nicht bestanden (Cần ôn thêm)";
+
+            state.examHistory.unshift({ date: new Date().toLocaleString("vi-VN"), score, correct, total: examQs.length });
+            state.xp += correct * 5;
+            saveState();
+
+            const main = document.getElementById("app-main");
+            main.innerHTML = `
+    <div class="fade-in">
+      <div class="card" style="text-align:center;padding:30px">
+        <div style="font-size:14px;font-weight:800;color:${score >= 60 ? 'var(--emerald)' : 'var(--accent)'};text-transform:uppercase">${grade}</div>
+        <div style="font-size:48px;font-weight:800;color:var(--primary-dark);margin:6px 0">${score}<span style="font-size:22px;color:var(--muted)">/100</span></div>
+        <p style="font-size:14px;color:var(--muted);margin-bottom:18px">Trả lời đúng <strong>${correct}/${examQs.length}</strong> câu hỏi.</p>
+        <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap">
+          <button class="btn btn-primary" onclick="startExam()">Làm đề mới</button>
+          <button class="btn btn-ghost" onclick="navigate('fehlerbuch')">Xem Sổ lỗi sai</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">📊 Phân tích theo chuyên đề</div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px">
+          ${Object.entries(cats).map(([name, d]) => {
+                const p = d.t ? Math.round((d.c / d.t) * 100) : 0;
+                return `
+              <div style="padding:14px;background:#f8fafc;border:1px solid var(--border);border-radius:12px">
+                <div style="font-size:13px;font-weight:700;color:var(--primary-dark)">${name}</div>
+                <div style="font-size:20px;font-weight:800;margin:4px 0;color:${p >= 60 ? 'var(--emerald)' : 'var(--accent)'}">${d.c}/${d.t} (${p}%)</div>
+              </div>
+            `;
+            }).join("")}
+        </div>
+      </div>
+
+      ${wrongs.length > 0 ? `
+        <h3 style="font-size:16px;font-weight:800;color:var(--accent);margin:16px 0 10px">Xem lại ${wrongs.length} câu làm sai (đã lưu vào Sổ lỗi sai):</h3>
+        ${wrongs.map(w => `
+          <div class="card" style="border-color:#fecdd3">
+            <div style="font-size:12px;color:var(--muted);font-weight:700;margin-bottom:4px">Câu ${w.idx} — ${w.q.cat}</div>
+            <p style="font-weight:700;font-size:14.5px;margin-bottom:8px">${w.q.type === 'mcq' ? w.q.q : w.q.prompt}</p>
+            <div style="font-size:13px;color:var(--accent)">Bạn chọn: <b>${w.userTxt}</b></div>
+            <div style="font-size:13px;color:var(--emerald)">Đáp án đúng: <b>${w.rightTxt}</b></div>
+            <div style="font-size:13px;color:var(--muted);margin-top:4px">Giải thích: ${w.q.type === 'mcq' ? w.q.exp : w.q.hint}</div>
+          </div>
+        `).join("")}
+      ` : ''}
+    </div>
+  `;
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        // ============================================================================
+        // 14. MODULE 7 — INTERACTIVE FEHLERBUCH
+        // ============================================================================
+        function renderFehlerbuch() {
+            const main = document.getElementById("app-main");
+            if (state.fehlerbuch.length === 0) {
+                main.innerHTML = `
+      <div class="fade-in card" style="text-align:center;padding:48px 24px;max-width:520px;margin:0 auto">
+        <div style="font-size:48px;margin-bottom:10px">🎉</div>
+        <h3 style="font-size:19px;font-weight:800;color:var(--primary-dark);margin-bottom:6px">Sổ lỗi sai đang trống!</h3>
+        <p style="font-size:14px;color:var(--muted)">Tuyệt vời! Mọi câu bạn làm sai trong quá trình luyện tập hoặc làm đề thi sẽ tự động lưu tại đây để bạn ôn lại.</p>
+      </div>
+    `;
+                return;
+            }
+
+            main.innerHTML = `
+    <div class="fade-in">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px">
+        <span style="font-size:14px;font-weight:700;color:var(--muted)">Có <strong style="color:var(--accent)">${state.fehlerbuch.length}</strong> câu cần ôn lại:</span>
+        <button class="btn btn-ghost btn-sm" onclick="openModal('clearFehler')">🗑️ Xóa toàn bộ sổ lỗi</button>
+      </div>
+
+      ${state.fehlerbuch.map(f => `
+        <div class="card" style="border-color:#fecdd3">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+            <span class="badge badge-red">${f.cat}</span>
+            <button class="btn btn-ghost btn-sm" onclick="removeFehler('${f.id}'); renderFehlerbuch();">Bỏ qua</button>
+          </div>
+          <p style="font-weight:700;font-size:15px;margin-bottom:12px">${f.q}</p>
+          ${f.type === 'mcq' && f.opts ? `
+            <div class="mcq-grid">
+              ${f.opts.map((opt, oi) => `
+                <button class="mcq-opt" onclick="retryFBMCQ('${f.id}', ${oi})">
+                  <strong>${String.fromCharCode(65 + oi)}.</strong> ${opt}
+                </button>
+              `).join("")}
+            </div>
+          ` : `
+            <div style="display:flex;flex-wrap:wrap;gap:8px">
+              ${f.dual ? `
+                <input id="fb1-${f.id}" class="input" style="max-width:170px" placeholder="Phần 1..." />
+                <input id="fb2-${f.id}" class="input" style="max-width:170px" placeholder="Phần 2..." />
+              ` : `
+                <input id="fb1-${f.id}" class="input" style="max-width:260px" placeholder="Nhập lại đáp án đúng..." onkeydown="if(event.key==='Enter') retryFBFill('${f.id}')" />
+              `}
+              <button class="btn btn-primary btn-sm" onclick="retryFBFill('${f.id}')">Kiểm tra</button>
+            </div>
+          `}
+          <div id="fbmsg-${f.id}" class="feedback"></div>
+        </div>
+      `).join("")}
+    </div>
+  `;
+        }
+
+        function retryFBMCQ(id, chosenIdx) {
+            const f = state.fehlerbuch.find(x => x.id === id);
+            const msg = document.getElementById(`fbmsg-${id}`);
+            if (chosenIdx === f.ans) {
+                showToast("🎉 Chính xác! Đã xóa khỏi Sổ lỗi sai.");
+                removeFehler(id);
+                renderFehlerbuch();
+            } else {
+                msg.className = "feedback show err";
+                msg.innerHTML = `❌ Vẫn chưa đúng. Gợi ý: ${f.exp}`;
+            }
+        }
+
+        function retryFBFill(id) {
+            const f = state.fehlerbuch.find(x => x.id === id);
+            const msg = document.getElementById(`fbmsg-${id}`);
+            let ok = false;
+            if (f.dual) {
+                const v1 = norm(document.getElementById(`fb1-${id}`).value);
+                const v2 = norm(document.getElementById(`fb2-${id}`).value);
+                ok = v1 === norm(f.a1) && v2 === norm(f.a2);
+            } else {
+                const v1 = norm(document.getElementById(`fb1-${id}`).value);
+                ok = Array.isArray(f.ans) ? f.ans.some(a => norm(a) === v1) : norm(f.correctText) === v1;
+            }
+            if (ok) {
+                showToast("🎉 Chính xác! Đã xóa khỏi Sổ lỗi sai.");
+                removeFehler(id);
+                renderFehlerbuch();
+            } else {
+                msg.className = "feedback show err";
+                msg.innerHTML = `❌ Chưa đúng. Gợi ý: ${f.exp} (Đáp án: <b>${f.correctText}</b>)`;
+            }
+        }
+
+        // ============================================================================
+        // 15. INIT
+        // ============================================================================
+        loadState();
+        updateSidebarStats();
+        navigate("theory");
+    </script>
+</body>
+
+</html>

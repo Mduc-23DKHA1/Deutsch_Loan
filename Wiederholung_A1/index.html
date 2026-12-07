@@ -1,0 +1,1344 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Motive A1 – Wiederholung & Üben (Lektion 1–8)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <style>
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.22s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(6px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .flag-stripe {
+            background: linear-gradient(90deg, #0f172a 33.3%, #dc2626 33.3%, #dc2626 66.6%, #eab308 66.6%);
+        }
+
+        .g-der {
+            color: #2563eb;
+            font-weight: 800;
+        }
+
+        .g-das {
+            color: #16a34a;
+            font-weight: 800;
+        }
+
+        .g-die {
+            color: #dc2626;
+            font-weight: 800;
+        }
+
+        .g-pl {
+            color: #7c3aed;
+            font-weight: 800;
+        }
+
+        .kw {
+            color: #dc2626;
+            font-weight: 800;
+        }
+
+        /* Flashcard 3D */
+        .perspective {
+            perspective: 1000px;
+        }
+
+        .flip-inner {
+            transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+            position: relative;
+        }
+
+        .flip-inner.flipped {
+            transform: rotateY(180deg);
+        }
+
+        .flip-face {
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+
+        .flip-back {
+            transform: rotateY(180deg);
+        }
+
+        /* Chế độ chỉnh sửa chữ trực tiếp */
+        body.edit-mode [data-ekey] {
+            outline: 1.5px dashed #f59e0b;
+            outline-offset: 2px;
+            border-radius: 6px;
+            cursor: text;
+            transition: background-color 0.15s, outline-color 0.15s;
+        }
+
+        body.edit-mode [data-ekey]:hover {
+            background-color: rgba(254, 243, 199, 0.55);
+        }
+
+        body.edit-mode [data-ekey]:focus {
+            outline: 2px solid #2563eb;
+            background-color: #ffffff;
+            color: #0f172a;
+        }
+    </style>
+</head>
+
+<body class="bg-slate-100 text-slate-900 min-h-screen antialiased pb-24">
+
+    <!-- Sticky Header -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-xs">
+        <div class="h-1 w-full flag-stripe"></div>
+        <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div
+                    class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-900 to-indigo-600 text-white font-extrabold text-xs flex items-center justify-center shrink-0">
+                    A1
+                </div>
+                <div>
+                    <h1 class="font-extrabold text-slate-900 text-sm sm:text-base leading-tight">Motive A1 –
+                        Wiederholung & Üben</h1>
+                    <p class="text-xs text-slate-500 font-medium">Ôn tập & Luyện tập toàn bộ Lektion 1–8 • Offline</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2 flex-wrap">
+                <!-- Chỉnh cỡ chữ -->
+                <div class="flex items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200"
+                    title="Điều chỉnh cỡ chữ">
+                    <button onclick="changeFontSize(-1)"
+                        class="px-2 py-1 rounded-lg bg-white hover:bg-indigo-600 hover:text-white text-slate-700 font-extrabold text-xs transition">A-</button>
+                    <span id="fs-label" class="text-[11px] font-bold text-slate-600 px-1">16px</span>
+                    <button onclick="changeFontSize(1)"
+                        class="px-2 py-1 rounded-lg bg-white hover:bg-indigo-600 hover:text-white text-slate-700 font-extrabold text-xs transition">A+</button>
+                </div>
+                <!-- Sửa chữ trực tiếp -->
+                <button id="edit-mode-btn" onclick="toggleEditMode()"
+                    class="px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 font-bold text-xs sm:text-sm transition">
+                    ✏️ Sửa chữ
+                </button>
+                <div id="stat-pill"
+                    class="px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200 font-bold text-xs sm:text-sm">
+                    Đã đạt: 0/96
+                </div>
+                <button onclick="openResetModal()"
+                    class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-rose-50 hover:text-rose-700 text-slate-600 font-bold text-xs transition">
+                    ↺ Reset
+                </button>
+            </div>
+        </div>
+
+        <!-- Banner Chế độ Sửa chữ -->
+        <div id="edit-banner" class="hidden bg-amber-50 border-t border-amber-200">
+            <div
+                class="max-w-6xl mx-auto px-4 py-2 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-amber-950">
+                <span>✏️ <strong>Đang bật Chế độ Sửa chữ:</strong> Bấm vào bất kỳ đoạn chữ nào (ngữ pháp, ví dụ, từ
+                    vựng, câu hỏi) để sửa trực tiếp — tự động lưu!</span>
+                <div class="flex items-center gap-2">
+                    <button onclick="resetCustomTexts()"
+                        class="px-3 py-1 rounded-lg bg-white hover:bg-rose-50 text-rose-700 border border-rose-200 font-bold text-xs transition">↺
+                        Khôi phục chữ gốc</button>
+                    <button onclick="toggleEditMode()"
+                        class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs transition">✓
+                        Xong</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Navigation Tabs -->
+        <div class="max-w-6xl mx-auto px-4 pb-2.5 flex flex-wrap gap-1.5">
+            <button onclick="switchTab('wied')" data-tab="wied"
+                class="nav-tab px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition">
+                📘 1. Wiederholung (L1–L8)
+            </button>
+            <button onclick="switchTab('vocab')" data-tab="vocab"
+                class="nav-tab px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition">
+                🗂️ 2. Từ vựng & Redemittel
+            </button>
+            <button onclick="switchTab('mcq')" data-tab="mcq"
+                class="nav-tab px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition">
+                🎯 3. Üben: Trắc nghiệm (40)
+            </button>
+            <button onclick="switchTab('fill')" data-tab="fill"
+                class="nav-tab px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition">
+                ✍️ 4. Üben: Điền từ (32)
+            </button>
+            <button onclick="switchTab('mixed')" data-tab="mixed"
+                class="nav-tab px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition">
+                🧩 5. Satzbau & Sửa lỗi (24)
+            </button>
+            <button onclick="switchTab('fehler')" data-tab="fehler"
+                class="nav-tab px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-1.5">
+                <span>📕 6. Sổ lỗi sai</span>
+                <span id="fb-badge"
+                    class="hidden px-1.5 py-0.5 text-[11px] rounded-full bg-rose-600 text-white">0</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="app-main" class="max-w-6xl mx-auto px-4 pt-5"></main>
+
+    <!-- Sticky Bottom-Right German Character Bar -->
+    <div
+        class="fixed bottom-4 right-4 z-50 flex items-center gap-1 bg-slate-900/95 backdrop-blur-md px-2.5 py-1.5 rounded-2xl shadow-xl border border-white/15">
+        <span class="text-[11px] font-bold text-slate-300 px-1 hidden sm:inline">Ký tự Đức:</span>
+        <button onmousedown="event.preventDefault()" onclick="insertChar('ä')"
+            class="w-8 h-8 rounded-lg bg-white hover:bg-indigo-600 hover:text-white text-slate-900 font-extrabold text-sm transition">ä</button>
+        <button onmousedown="event.preventDefault()" onclick="insertChar('ö')"
+            class="w-8 h-8 rounded-lg bg-white hover:bg-indigo-600 hover:text-white text-slate-900 font-extrabold text-sm transition">ö</button>
+        <button onmousedown="event.preventDefault()" onclick="insertChar('ü')"
+            class="w-8 h-8 rounded-lg bg-white hover:bg-indigo-600 hover:text-white text-slate-900 font-extrabold text-sm transition">ü</button>
+        <button onmousedown="event.preventDefault()" onclick="insertChar('ß')"
+            class="w-8 h-8 rounded-lg bg-white hover:bg-indigo-600 hover:text-white text-slate-900 font-extrabold text-sm transition">ß</button>
+        <button onmousedown="event.preventDefault()" onclick="insertChar('Ä')"
+            class="w-8 h-8 rounded-lg bg-white hover:bg-indigo-600 hover:text-white text-slate-900 font-extrabold text-sm transition hidden sm:inline-flex items-center justify-center">Ä</button>
+        <button onmousedown="event.preventDefault()" onclick="insertChar('Ö')"
+            class="w-8 h-8 rounded-lg bg-white hover:bg-indigo-600 hover:text-white text-slate-900 font-extrabold text-sm transition hidden sm:inline-flex items-center justify-center">Ö</button>
+        <button onmousedown="event.preventDefault()" onclick="insertChar('Ü')"
+            class="w-8 h-8 rounded-lg bg-white hover:bg-indigo-600 hover:text-white text-slate-900 font-extrabold text-sm transition hidden sm:inline-flex items-center justify-center">Ü</button>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast"
+        class="fixed bottom-16 right-4 z-50 bg-slate-900 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl shadow-lg transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    </div>
+
+    <!-- Reset Confirmation Modal -->
+    <div id="reset-modal"
+        class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/55 backdrop-blur-xs p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 fade-in">
+            <h3 class="text-lg font-extrabold text-slate-900 mb-2">Đặt lại toàn bộ tiến độ?</h3>
+            <p class="text-sm text-slate-600 mb-5">Mọi câu đã làm, từ vựng đã thuộc, chỉnh sửa chữ và Sổ lỗi sai sẽ được
+                đưa về mặc định.</p>
+            <div class="flex justify-end gap-2">
+                <button onclick="closeResetModal()"
+                    class="px-4 py-2 rounded-xl text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">Hủy</button>
+                <button onclick="confirmReset()"
+                    class="px-4 py-2 rounded-xl text-sm font-bold bg-rose-600 text-white hover:bg-rose-700">Xác nhận
+                    xóa</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ============================================================================
+        // 1. WIEDERHOLUNG GRAMMATIK — MOTIVE A1 (LEKTION 1 – 8)
+        // ============================================================================
+        const WIED_LEKTIONEN = [
+            {
+                id: 1, title: "Lektion 1: Wie? Woher? Wann?",
+                sub: "Präsens (sein/haben/heißen/kommen) · Nominativ · nicht/kein-/doch · am / in der Nacht",
+                formula: "Câu kể & W-Frage: Động từ ở Vị trí 2 | Ja/Nein-Frage: Động từ ở Vị trí 1 • Phủ định: nicht (V/Adj/Adv), kein- (Nomen) • Phản bác phủ định: Doch!",
+                points: [
+                    "<b>sein / haben:</b> ich bin/habe, du bist/hast, er/es/sie ist/hat, wir sind/haben, ihr seid/habt, sie/Sie sind/haben.",
+                    "<b>Nominativ:</b> <span class='g-der'>der/ein/kein Stuhl</span> | <span class='g-das'>das/ein/kein Heft</span> | <span class='g-die'>die/eine/keine Lampe</span> | <span class='g-pl'>die/keine Bücher</span>.",
+                    "<b>Thời gian:</b> <b>am</b> Montag, <b>am</b> Vormittag, <b>am</b> Abend — nhưng luôn là <b>in der</b> Nacht."
+                ],
+                example: "Hast du am Montag nicht frei? — Doch, am Montag habe ich frei!",
+                trap: "Rất hay dùng 'Ja!' thay cho 'Doch!' khi phản bác câu có 'nicht/kein'. Ngôi ihr của sein là 'seid' (không phải 'seit')."
+            },
+            {
+                id: 2, title: "Lektion 2: Wie gut kennst du ...?",
+                sub: "arbeiten (-t/-d) · Inversion · Genitiv-s · Possessivartikel · Plural & nghề nghiệp -in",
+                formula: "Inversion: [Thành phần nhấn mạnh] + [V vị trí 2] + [S] • Possessiv: mein, dein, sein, ihr, unser, euer (eure), ihr, Ihr (+ -e cho Fem/Pl)",
+                points: [
+                    "<b>Gốc -t/-d (arbeiten):</b> du arbeit<b>est</b>, er/sie arbeit<b>et</b>, ihr arbeit<b>et</b> (thêm -e-).",
+                    "<b>Đảo ngữ (Inversion):</b> <i>Tennis <b>finde</b> ich interessant.</i> (Động từ luôn giữ vị trí 2).",
+                    "<b>Genitiv-s & Nghề nữ:</b> <i>Tim<b>s</b> Familie</i> (không dấu nháy) • <i>der Arzt → die Ärzt<b>in</b>, der Koch → die Köch<b>in</b></i>.",
+                    "<b>Nước có mạo từ:</b> <i>aus <b>der</b> Schweiz, aus <b>der</b> Türkei, aus <b>den</b> USA</i>."
+                ],
+                example: "Das ist Tims Schwester. Ihre Mutter arbeitet als Ärztin in der Schweiz.",
+                trap: "Nhầm 'sein' (của anh ấy) và 'ihr' (của cô ấy/họ). Chú ý 'euer' khi thêm -e bị rụng chữ e giữa → <b>eure</b> Mutter!"
+            },
+            {
+                id: 3, title: "Lektion 3: Was ist für Sie wichtig?",
+                sub: "Biến âm e→i/ie · mögen/möchten · Akkusativ (den/einen/keinen) · Uhrzeit (halb/Viertel)",
+                formula: "Akkusativ (chỉ đổi Maskulin!): der→den | ein→einen | kein→keinen | mein→meinen • Giờ: um 8 Uhr | von 7 bis 9 Uhr | 14:30 = halb drei",
+                points: [
+                    "<b>Biến âm (chỉ ngôi du & er/es/sie):</b> lesen→<b>liest</b>, sehen→<b>sieht</b>, essen→<b>isst</b>, treffen→<b>trifft</b>, nehmen→<b>nimmst/nimmt</b>.",
+                    "<b>mögen / möchten:</b> ich <b>mag</b>, du magst, er <b>mag</b> | ich <b>möchte</b>, du möchtest, er <b>möchte</b>.",
+                    "<b>Động từ + Akkusativ:</b> <i>haben, brauchen, kaufen, nehmen, essen, trinken, bezahlen, finden, es gibt</i>."
+                ],
+                example: "Ich brauche einen neuen Tisch und möchte einen Kaffee trinken.",
+                trap: "14:30 là <b>halb drei</b> (nửa đường đến 3 giờ, KHÔNG phải halb zwei!). Sau 'sein' luôn là Nominativ, không dùng Akkusativ."
+            },
+            {
+                id: 4, title: "Lektion 4: Muss ich heute ...?",
+                sub: "Modalverben (müssen/können/wollen/dürfen) · Trennbare Verben · a→ä · man/niemand",
+                formula: "Satzklammer: [Modalverb chia ở V2] + ... + [Infinitiv cuối câu] • Động từ tách: tách ở câu hiện tại, DÍNH LẠI sau Modalverb!",
+                points: [
+                    "<b>Modalverben (ich = er/es/sie, không đuôi -e/-t):</b> muss, kann, will, darf.",
+                    "<b>Trennbare Verben:</b> <i>Ich <b>stehe</b> um 6 Uhr <b>auf</b>.</i> → Với Modalverb: <i>Ich <b>muss</b> um 6 Uhr <b>aufstehen</b>.</i>",
+                    "<b>Biến âm a→ä:</b> fahren (fährst/fährt), schlafen (schläfst/schläft), waschen (wäschst/wäscht). <b>man/niemand</b> chia ngôi 3 số ít."
+                ],
+                example: "Hier darf man nicht rauchen, und ich muss morgen um sechs Uhr aufstehen.",
+                trap: "Rất hay thêm -t ở ngôi er/sie của Modalverb (❌ er musst, er kannt → ✅ er muss, er kann)."
+            },
+            {
+                id: 5, title: "Lektion 5: Wo ist ...?",
+                sub: "Dativ (dem/dem/der/den+n) · 9 Giới từ Wo? · stehen/liegen/hängen · für + Akk · wissen · denn",
+                formula: "Wo? + Dativ: der→dem | das→dem | die→der | Pl→den + n • Rút gọn: in+dem = im, an+dem = am • denn = vị trí 0 (KHÔNG đảo ngữ)",
+                points: [
+                    "<b>9 Giới từ Wo? (+ Dativ):</b> <i>in, an, auf, neben, über, unter, vor, hinter, zwischen</i>.",
+                    "<b>Động từ vị trí:</b> <b>stehen</b> (đứng thẳng), <b>liegen</b> (nằm ngang), <b>hängen</b> (treo tường/trần).",
+                    "<b>für + Akkusativ:</b> mich, dich, ihn, sie, es, uns, euch, sie/Sie | <b>wissen:</b> ich/er <b>weiß</b>, du <b>weißt</b>."
+                ],
+                example: "Die Gitarre hängt an der Wand, denn für mich ist Musik sehr wichtig.",
+                trap: "Quên thêm -n ở Dativ Plural (❌ unter den Stühle → ✅ unter den Stühlen). Sau 'für' luôn dùng Akkusativ (für ihn/mich), KHÔNG dùng Dativ."
+            },
+            {
+                id: 6, title: "Lektion 6: Was ist dein Problem?",
+                sub: "Datum (Số thứ tự) · Imperativ (du/ihr/Sie) · Präteritum (war/hatte) · deshalb · Dativ (ein-/mein-)",
+                formula: "Datum: der 1.–19. (-te), từ 20. (-ste); sau 'am' thêm -n (am ersten/dritten/zwanzigsten) • deshalb = vị trí 1 (ĐẢO ĐỘNG TỪ V2)",
+                points: [
+                    "<b>Imperativ:</b> du bỏ -st & bỏ Umlaut a→ä (<i>Mach! Fahr! Nimm! Iss! Ruf an!</i>) | ihr giữ nguyên (<i>Macht!</i>) | Sie: <i>Machen Sie!</i>",
+                    "<b>Präteritum:</b> sein → <b>war, warst, war, waren, wart, waren</b> | haben → <b>hatte, hattest, hatte, hatten, hattet, hatten</b>.",
+                    "<b>deshalb (vì vậy):</b> <i>Ich bin krank, <b>deshalb bleibe</b> ich im Bett.</i> (Ngược với <i>denn</i> không đảo ngữ!)."
+                ],
+                example: "Gestern hatte ich Fieber, deshalb war ich nicht im Büro. Nimm bitte eine Tablette!",
+                trap: "Nhầm trật tự câu giữa <b>denn</b> (S + V) và <b>deshalb</b> (V + S). Trong Imperativ du, biến âm e→i (Nimm! Iss! Lies!) phải GIỮ NGUYÊN."
+            },
+            {
+                id: 7, title: "Lektion 7: Wohin fahren Sie?",
+                sub: "Perfekt mit haben · Giới từ mit/zu/von/bei + Dativ · nach · werden",
+                formula: "Perfekt mit haben: [haben chia ở V2] + ... + [Partizip II cuối câu] • mit/zu/von/bei + Dativ (zum, zur, vom, beim) • nach + TP/Nước",
+                points: [
+                    "<b>Partizip II:</b> Có quy tắc <i>ge-...-(e)t</i> (gemacht, gekauft, gewartet) | Bất quy tắc <i>ge-...-en</i> (gesehen, getrunken, gegessen, genommen, gefunden, getroffen) | Hỗn hợp (gebracht, gedacht).",
+                    "<b>Giới từ địa điểm & phương tiện:</b> <b>mit</b> dem Zug/der U-Bahn | <b>nach</b> Berlin/Italien | <b>zum</b> Bahnhof / <b>zur</b> Apotheke | <b>beim</b> Arzt | <b>vom</b> Flughafen.",
+                    "<b>werden:</b> ich werde, du <b>wirst</b>, er/es/sie <b>wird</b>, wir werden, ihr werdet, sie/Sie werden."
+                ],
+                example: "Ich fahre mit dem Zug nach München. Im Urlaub haben wir viele Fotos gemacht.",
+                trap: "Nhớ: <b>essen → gegessen</b> (có 2 chữ g), <b>bringen → gebracht</b>, <b>trinken → getrunken</b>. Đi đến thành phố dùng <i>nach</i>, đến địa điểm cụ thể dùng <i>zu + Dativ</i>."
+            },
+            {
+                id: 8, title: "Lektion 8: Hast du schon gehört?",
+                sub: "Perfekt mit sein · Dativ-Verben & đại từ Dativ · welch-/dies- · sollen · vor/nach/seit/ab & ohne/gegen",
+                formula: "Perfekt mit sein (di chuyển): ist gefahren / gegangen / gekommen / geflogen / geschwommen • Dativ-Verben: gefallen, gehören, schmecken + mir/dir/ihm/ihr/uns/euch/ihnen/Ihnen",
+                points: [
+                    "<b>welch- / dies-:</b> Đuôi giống hệt der/das/die (<i>welcher/welchen/welchem Ort, dieses Auto, diese Straße</i>).",
+                    "<b>sollen:</b> ich/er <b>soll</b>, du sollst, wir/sie/Sie sollen, ihr sollt.",
+                    "<b>Giới từ L8:</b> <b>vor, nach, seit, ab + Dativ</b> (<i>vor einem Monat, seit einem Jahr, ab Montag</i>) | <b>ohne, gegen + Akkusativ</b> (<i>ohne einen Rucksack, gegen einen Baum</i>)."
+                ],
+                example: "Ich bin mit dem Zug gefahren. Gefällt dir dieser Pullover? — Ja, er gefällt mir sehr!",
+                trap: "Đừng quên dùng <b>sein</b> cho động từ di chuyển trong Perfekt! Và phân biệt <b>seit + Dativ</b> (từ trước đến nay) với <b>ab + Dativ</b> (từ nay/tương lai trở đi)."
+            }
+        ];
+
+        // ============================================================================
+        // 2. 80 CORE VOCABULARY ITEMS (10 PER LEKTION x 8) & REDEMITTEL
+        // ============================================================================
+        const VOCAB_80 = [
+            // L1
+            { l: 1, art: "der", w: "Stuhl", pl: "Stühle", vi: "cái ghế" },
+            { l: 1, art: "der", w: "Kugelschreiber", pl: "Kugelschreiber", vi: "bút bi" },
+            { l: 1, art: "das", w: "Heft", pl: "Hefte", vi: "quyển vở" },
+            { l: 1, art: "das", w: "Buch", pl: "Bücher", vi: "quyển sách" },
+            { l: 1, art: "das", w: "Handy", pl: "Handys", vi: "điện thoại" },
+            { l: 1, art: "die", w: "Lampe", pl: "Lampen", vi: "cái đèn" },
+            { l: 1, art: "die", w: "Nacht", pl: "Nächte", vi: "ban đêm" },
+            { l: 1, art: "der", w: "Vormittag", pl: "Vormittage", vi: "buổi sáng (9–12h)" },
+            { l: 1, art: "der", w: "Bus", pl: "Busse", vi: "xe buýt" },
+            { l: 1, art: "die", w: "Telefonnummer", pl: "Telefonnummern", vi: "số điện thoại" },
+            // L2
+            { l: 2, art: "der", w: "Bruder", pl: "Brüder", vi: "anh/em trai" },
+            { l: 2, art: "die", w: "Schwester", pl: "Schwestern", vi: "chị/em gái" },
+            { l: 2, art: "der", w: "Arzt", pl: "Ärzte", vi: "bác sĩ nam" },
+            { l: 2, art: "die", w: "Ärztin", pl: "Ärztinnen", vi: "bác sĩ nữ" },
+            { l: 2, art: "der", w: "Koch", pl: "Köche", vi: "đầu bếp nam" },
+            { l: 2, art: "der", w: "Beruf", pl: "Berufe", vi: "nghề nghiệp" },
+            { l: 2, art: "das", w: "Kind", pl: "Kinder", vi: "đứa trẻ" },
+            { l: 2, art: "das", w: "Schiff", pl: "Schiffe", vi: "con tàu" },
+            { l: 2, art: "die", w: "Familie", pl: "Familien", vi: "gia đình" },
+            { l: 2, art: "die", w: "Stadt", pl: "Städte", vi: "thành phố" },
+            // L3
+            { l: 3, art: "der", w: "Käse", pl: "—", vi: "phô mai" },
+            { l: 3, art: "der", w: "Kaffee", pl: "—", vi: "cà phê" },
+            { l: 3, art: "der", w: "Kühlschrank", pl: "Kühlschränke", vi: "tủ lạnh" },
+            { l: 3, art: "der", w: "Salat", pl: "Salate", vi: "món salad" },
+            { l: 3, art: "der", w: "Apfel", pl: "Äpfel", vi: "quả táo" },
+            { l: 3, art: "das", w: "Brot", pl: "Brote", vi: "bánh mì ổ" },
+            { l: 3, art: "das", w: "Brötchen", pl: "Brötchen", vi: "bánh mì nhỏ" },
+            { l: 3, art: "das", w: "Frühstück", pl: "Frühstücke", vi: "bữa sáng" },
+            { l: 3, art: "die", w: "Milch", pl: "—", vi: "sữa" },
+            { l: 3, art: "die", w: "Rechnung", pl: "Rechnungen", vi: "hóa đơn" },
+            // L4
+            { l: 4, art: "der", w: "Alltag", pl: "—", vi: "đời sống hằng ngày" },
+            { l: 4, art: "der", w: "Urlaub", pl: "Urlaube", vi: "kỳ nghỉ" },
+            { l: 4, art: "der", w: "Hund", pl: "Hunde", vi: "con chó" },
+            { l: 4, art: "der", w: "Garten", pl: "Gärten", vi: "khu vườn" },
+            { l: 4, art: "das", w: "Büro", pl: "Büros", vi: "văn phòng" },
+            { l: 4, art: "das", w: "Klavier", pl: "Klaviere", vi: "đàn piano" },
+            { l: 4, art: "die", w: "Wohnung", pl: "Wohnungen", vi: "căn hộ" },
+            { l: 4, art: "die", w: "Hausarbeit", pl: "Hausarbeiten", vi: "việc nhà" },
+            { l: 4, art: "die", w: "Freizeit", pl: "—", vi: "thời gian rảnh" },
+            { l: 4, art: "die", w: "Schule", pl: "Schulen", vi: "trường học" },
+            // L5
+            { l: 5, art: "der", w: "Bahnhof", pl: "Bahnhöfe", vi: "nhà ga" },
+            { l: 5, art: "der", w: "Supermarkt", pl: "Supermärkte", vi: "siêu thị" },
+            { l: 5, art: "der", w: "Schrank", pl: "Schränke", vi: "cái tủ" },
+            { l: 5, art: "der", w: "Herd", pl: "Herde", vi: "bếp nấu" },
+            { l: 5, art: "der", w: "Balkon", pl: "Balkone", vi: "ban công" },
+            { l: 5, art: "das", w: "Regal", pl: "Regale", vi: "cái kệ / giá sách" },
+            { l: 5, art: "das", w: "Krankenhaus", pl: "Krankenhäuser", vi: "bệnh viện" },
+            { l: 5, art: "die", w: "Apotheke", pl: "Apotheken", vi: "hiệu thuốc" },
+            { l: 5, art: "die", w: "Küche", pl: "Küchen", vi: "nhà bếp" },
+            { l: 5, art: "die", w: "Wand", pl: "Wände", vi: "bức tường" },
+            // L6
+            { l: 6, art: "der", w: "Kopf", pl: "Köpfe", vi: "cái đầu" },
+            { l: 6, art: "der", w: "Arm", pl: "Arme", vi: "cánh tay" },
+            { l: 6, art: "der", w: "Rücken", pl: "Rücken", vi: "cái lưng" },
+            { l: 6, art: "der", w: "Termin", pl: "Termine", vi: "lịch hẹn" },
+            { l: 6, art: "der", w: "Ausweis", pl: "Ausweise", vi: "thẻ căn cước" },
+            { l: 6, art: "das", w: "Fieber", pl: "—", vi: "cơn sốt" },
+            { l: 6, art: "das", w: "Bein", pl: "Beine", vi: "cái chân" },
+            { l: 6, art: "die", w: "Hand", pl: "Hände", vi: "bàn tay" },
+            { l: 6, art: "die", w: "Brieftasche", pl: "Brieftaschen", vi: "ví tiền" },
+            { l: 6, art: "die", w: "Gesundheit", pl: "—", vi: "sức khỏe" },
+            // L7
+            { l: 7, art: "der", w: "Zug", pl: "Züge", vi: "tàu hỏa" },
+            { l: 7, art: "der", w: "Flughafen", pl: "Flughäfen", vi: "sân bay" },
+            { l: 7, art: "der", w: "Koffer", pl: "Koffer", vi: "va-li" },
+            { l: 7, art: "der", w: "Regen", pl: "—", vi: "cơn mưa" },
+            { l: 7, art: "das", w: "Flugzeug", pl: "Flugzeuge", vi: "máy bay" },
+            { l: 7, art: "das", w: "Wetter", pl: "—", vi: "thời tiết" },
+            { l: 7, art: "das", w: "Doppelzimmer", pl: "Doppelzimmer", vi: "phòng đôi" },
+            { l: 7, art: "die", w: "U-Bahn", pl: "U-Bahnen", vi: "tàu điện ngầm" },
+            { l: 7, art: "die", w: "Sonne", pl: "—", vi: "mặt trời" },
+            { l: 7, art: "die", w: "Sehenswürdigkeit", pl: "Sehenswürdigkeiten", vi: "danh lam thắng cảnh" },
+            // L8
+            { l: 8, art: "der", w: "Pullover", pl: "Pullover", vi: "áo len" },
+            { l: 8, art: "der", w: "Mantel", pl: "Mäntel", vi: "áo khoác dài" },
+            { l: 8, art: "der", w: "Hut", pl: "Hüte", vi: "cái mũ" },
+            { l: 8, art: "der", w: "Rucksack", pl: "Rucksäcke", vi: "ba-lô" },
+            { l: 8, art: "der", w: "Baum", pl: "Bäume", vi: "cái cây" },
+            { l: 8, art: "das", w: "Hemd", pl: "Hemden", vi: "áo sơ mi" },
+            { l: 8, art: "das", w: "Kleid", pl: "Kleider", vi: "váy liền" },
+            { l: 8, art: "das", w: "Geschenk", pl: "Geschenke", vi: "món quà" },
+            { l: 8, art: "die", w: "Zeitung", pl: "Zeitungen", vi: "tờ báo" },
+            { l: 8, art: "die", w: "Jacke", pl: "Jacken", vi: "áo khoác" }
+        ];
+
+        const REDEMITTEL_A1 = [
+            { l: "L1–L2", de: "Wie heißen Sie? Woher kommen Sie? Was sind Sie von Beruf?", vi: "Ông/Bà tên gì? Đến từ đâu? Làm nghề gì?" },
+            { l: "L3", de: "Ich möchte einen Salat und einen Kaffee. Die Rechnung, bitte! Zusammen, bitte.", vi: "Tôi muốn 1 salad và 1 cà phê. Tính tiền giúp tôi! Trả chung ạ." },
+            { l: "L4", de: "Wann musst du aufstehen? — Ich muss um sechs Uhr aufstehen. Darf man hier rauchen?", vi: "Mấy giờ bạn phải dậy? — 6 giờ. Ở đây có được hút thuốc không?" },
+            { l: "L5", de: "Entschuldigung, wo ist hier eine Apotheke? — Gehen Sie geradeaus und dann nach links.", vi: "Xin lỗi, hiệu thuốc ở đâu ạ? — Đi thẳng rồi rẽ trái." },
+            { l: "L6", de: "Ich habe Fieber, deshalb bleibe ich zu Hause. — Gute Besserung!", vi: "Tôi bị sốt nên ở nhà. — Chúc bạn mau khỏe!" },
+            { l: "L7", de: "Ich brauche ein Doppelzimmer mit Frühstück für zwei Nächte. Wie wird das Wetter morgen?", vi: "Tôi cần 1 phòng đôi có bữa sáng cho 2 đêm. Thời tiết ngày mai thế nào?" },
+            { l: "L8", de: "Gefällt dir dieser Pullover? — Ja, er gefällt mir sehr gut! Seit wann lernst du Deutsch?", vi: "Bạn có thích chiếc áo len này không? — Rất thích! Bạn học tiếng Đức từ khi nào?" }
+        ];
+
+        // ============================================================================
+        // 3. EXERCISES: 40 MCQ (5/LEKTION) + 32 FILL (4/LEKTION) + 12 SATZBAU + 12 FEHLERSUCHE
+        // ============================================================================
+        const MCQ_40 = [
+            // L1 (5)
+            { id: "m1", l: 1, q: "1. Guten Tag! Wie ___ Sie?", opts: ["heißt", "heißen", "heiße", "heiß"], ans: 1, exp: "Ngôi lịch sự Sie → heißen." },
+            { id: "m2", l: 1, q: "2. Es ist zwei Uhr ___ Nacht.", opts: ["am", "im", "in der", "um"], ans: 2, exp: "Ban đêm luôn dùng 'in der Nacht'." },
+            { id: "m3", l: 1, q: "3. Da ist kein Bus. — ___, da ist ein Bus!", opts: ["Ja", "Nein", "Doch", "Nicht"], ans: 2, exp: "Phản bác câu phủ định ('kein Bus') dùng 'Doch!'." },
+            { id: "m4", l: 1, q: "4. ___ ihr am Dienstag auch in Berlin?", opts: ["Sind", "Seid", "Bist", "Ist"], ans: 1, exp: "Ngôi ihr của 'sein' là 'seid'." },
+            { id: "m5", l: 1, q: "5. Das ist ___ Gitarre. (die Gitarre)", opts: ["kein", "keinen", "keine", "nicht"], ans: 2, exp: "Phủ định danh từ giống cái ở Nominativ → keine." },
+            // L2 (5)
+            { id: "m6", l: 2, q: "6. Wo ___ dein Bruder?", opts: ["arbeitst", "arbeitet", "arbeiten", "arbeite"], ans: 1, exp: "Gốc -t (arbeiten) thêm -et ở ngôi er/es/sie → arbeitet." },
+            { id: "m7", l: 2, q: "7. Klassische Musik ___ ich super!", opts: ["finde", "findest", "findet", "finden"], ans: 0, exp: "Đảo ngữ (Inversion): động từ chia theo chủ ngữ 'ich' → finde." },
+            { id: "m8", l: 2, q: "8. Das ist Karoline. ___ Tochter heißt Michaela.", opts: ["Sein", "Seine", "Ihr", "Ihre"], ans: 3, exp: "Karoline (nữ) → ihr; die Tochter (fem) → Ihre." },
+            { id: "m9", l: 2, q: "9. Adia kommt aus ___ Schweiz.", opts: ["—", "dem", "der", "den"], ans: 2, exp: "die Schweiz → aus der Schweiz." },
+            { id: "m10", l: 2, q: "10. Dana arbeitet als ___ auf dem Schiff. (der Koch)", opts: ["Kochin", "Köchin", "Koche", "Köcherin"], ans: 1, exp: "Nghề nữ của der Koch có Umlaut + -in → die Köchin." },
+            // L3 (5)
+            { id: "m11", l: 3, q: "11. Ich brauche ___ neuen Tisch. (der Tisch)", opts: ["ein", "einen", "eine", "der"], ans: 1, exp: "brauchen + Akkusativ maskulin → einen." },
+            { id: "m12", l: 3, q: "12. Wir haben ___ Käse mehr. (der Käse)", opts: ["kein", "keine", "keinen", "nicht"], ans: 2, exp: "haben + Akkusativ maskulin phủ định → keinen." },
+            { id: "m13", l: 3, q: "13. Was ___ du heute in der Kantine? (nehmen)", opts: ["nehmst", "nimmst", "nimmt", "nehmen"], ans: 1, exp: "nehmen ngôi du → nimmst." },
+            { id: "m14", l: 3, q: "14. Es ist 14:30 Uhr. Das ist ___.", opts: ["halb zwei", "halb drei", "Viertel nach zwei", "Viertel vor drei"], ans: 1, exp: "14:30 = halb drei (nửa đường đến 3 giờ)." },
+            { id: "m15", l: 3, q: "15. Sarah ___ sehr gern Bücher. (lesen)", opts: ["lest", "liest", "lese", "lesen"], ans: 1, exp: "lesen biến âm e→ie → liest." },
+            // L4 (5)
+            { id: "m16", l: 4, q: "16. Hier ___ man nicht rauchen!", opts: ["darfst", "darf", "dürfen", "dürft"], ans: 1, exp: "'man' chia ngôi 3 số ít → darf." },
+            { id: "m17", l: 4, q: "17. Jeden Morgen stehe ich um sechs Uhr ___.", opts: ["an", "auf", "ein", "ab"], ans: 1, exp: "aufstehen = thức dậy → stehe ... auf." },
+            { id: "m18", l: 4, q: "18. Ich muss morgen früh ___.", opts: ["stehe auf", "aufstehe", "aufstehen", "stehen auf"], ans: 2, exp: "Sau Modalverb 'muss' giữ nguyên mẫu dính liền → aufstehen." },
+            { id: "m19", l: 4, q: "19. ___ du am Wochenende nach München? (fahren)", opts: ["Fahrst", "Fährst", "Fährt", "Fahren"], ans: 1, exp: "fahren biến âm a→ä ở ngôi du → fährst." },
+            { id: "m20", l: 4, q: "20. Er ___ nicht mehr so viel arbeiten. (wollen)", opts: ["willt", "will", "willst", "wollen"], ans: 1, exp: "Ngôi er của wollen không có đuôi -t → will." },
+            // L5 (5)
+            { id: "m21", l: 5, q: "21. Das Fahrrad steht vor ___ Supermarkt. (der Supermarkt)", opts: ["der", "den", "dem", "das"], ans: 2, exp: "Wo? + vor + Dativ maskulin → vor dem Supermarkt." },
+            { id: "m22", l: 5, q: "22. Die Apotheke ist hinter ___ Post. (die Post)", opts: ["die", "der", "dem", "den"], ans: 1, exp: "Wo? + hinter + Dativ feminin → hinter der Post." },
+            { id: "m23", l: 5, q: "23. Norbert sucht den Schlüssel unter ___ Stühlen. (Plural)", opts: ["die", "der", "dem", "den"], ans: 3, exp: "Dativ Plural luôn là 'den' + danh từ thêm '-n'." },
+            { id: "m24", l: 5, q: "24. Für ___ ist die Arbeit sehr wichtig. (er)", opts: ["er", "ihm", "ihn", "sein"], ans: 2, exp: "für + Akkusativ của er → ihn." },
+            { id: "m25", l: 5, q: "25. Tut mir leid, das ___ ich nicht. (wissen)", opts: ["wisse", "weißt", "weiß", "wissen"], ans: 2, exp: "wissen ngôi ich → weiß." },
+            // L6 (5)
+            { id: "m26", l: 6, q: "26. Ich habe einen Termin am ___ April. (16.)", opts: ["sechzehnte", "sechzehnten", "sechzehn", "sechzehnter"], ans: 1, exp: "Sau 'am' số thứ tự thêm -n → am sechzehnten April." },
+            { id: "m27", l: 6, q: "27. ___ mehr Obst und Gemüse! (du - essen)", opts: ["Ess", "Isst", "Iss", "Essen"], ans: 2, exp: "Imperativ du giữ biến âm e→i → Iss!" },
+            { id: "m28", l: 6, q: "28. Ich habe kein Geld, ___ kann ich kein Auto kaufen.", opts: ["denn", "deshalb", "aber", "und"], ans: 1, exp: "Đảo động từ 'kann' ngay sau liên từ + chỉ kết quả → deshalb." },
+            { id: "m29", l: 6, q: "29. Wo ___ du gestern Abend?", opts: ["bist", "war", "warst", "waren"], ans: 2, exp: "Präteritum của sein ngôi du → warst." },
+            { id: "m30", l: 6, q: "30. Sie hat ein Tattoo auf ___ Hand. (die Hand)", opts: ["ihr", "ihre", "ihrem", "ihrer"], ans: 3, exp: "auf + Dativ feminin → auf ihrer Hand." },
+            // L7 (5)
+            { id: "m31", l: 7, q: "31. Ich fahre gern ___ dem Zug nach Wien.", opts: ["zu", "mit", "bei", "nach"], ans: 1, exp: "Phương tiện giao thông → mit + Dativ." },
+            { id: "m32", l: 7, q: "32. Nächste Woche fliege ich ___ Frankfurt.", opts: ["zu", "zum", "in", "nach"], ans: 3, exp: "Đi đến thành phố → nach Frankfurt." },
+            { id: "m33", l: 7, q: "33. Ich bin jetzt ___ Arzt. (bei + der Arzt)", opts: ["zum", "beim", "nach", "vom"], ans: 1, exp: "Đang ở chỗ bác sĩ → beim (= bei dem) Arzt." },
+            { id: "m34", l: 7, q: "34. Wir haben zwei Stunden Kaffee ___. (trinken)", opts: ["getrinkt", "getrinken", "getrunken", "trank"], ans: 2, exp: "Partizip II bất quy tắc của trinken → getrunken." },
+            { id: "m35", l: 7, q: "35. Wie ___ das Wetter morgen in Berlin?", opts: ["werde", "wirst", "wird", "werden"], ans: 2, exp: "das Wetter (es) + werden → wird." },
+            // L8 (5)
+            { id: "m36", l: 8, q: "36. Karla ___ mit dem Zug nach München gefahren.", opts: ["hat", "ist", "war", "sind"], ans: 1, exp: "fahren (di chuyển) → Perfekt với 'sein' (ist gefahren)." },
+            { id: "m37", l: 8, q: "37. Gefällt ___ die neue Jacke? (du)", opts: ["du", "dich", "dir", "dein"], ans: 2, exp: "gefallen + Dativ ngôi du → dir." },
+            { id: "m38", l: 8, q: "38. ___ Buch liest du gern? (das Buch)", opts: ["Welcher", "Welches", "Welche", "Welchen"], ans: 1, exp: "das Buch (Neutrum Akk) → Welches Buch." },
+            { id: "m39", l: 8, q: "39. Ich lerne ___ einem Jahr Deutsch. (vẫn đang học)", opts: ["vor", "nach", "seit", "ab"], ans: 2, exp: "Bắt đầu trong quá khứ và tiếp diễn đến nay → seit." },
+            { id: "m40", l: 8, q: "40. Das Auto ist gegen ___ Baum gefahren. (der Baum)", opts: ["ein", "einen", "einem", "einer"], ans: 1, exp: "gegen + Akkusativ maskulin → gegen einen Baum." }
+        ];
+
+        const FILL_32 = [
+            // L1 (4)
+            { id: "f1", l: 1, prompt: "1. Hallo! Ich ___ (heißen) Paola.", ans: ["heiße"], hint: "Ngôi ich + -e" },
+            { id: "f2", l: 1, prompt: "2. Wir ___ (sein) am Montag im Café.", ans: ["sind"], hint: "Ngôi wir của sein" },
+            { id: "f3", l: 1, prompt: "3. ___ (Khi nào) hast du frei?", ans: ["Wann", "wann"], hint: "Từ hỏi thời gian" },
+            { id: "f4", l: 1, prompt: "4. Das ist ___ (không phải) Buch. (das Buch)", ans: ["kein"], hint: "Phủ định giống trung Nominativ" },
+            // L2 (4)
+            { id: "f5", l: 2, prompt: "5. ___ (arbeiten) du auch am Samstag?", ans: ["Arbeitest", "arbeitest"], hint: "arbeiten + du → arbeitest" },
+            { id: "f6", l: 2, prompt: "6. Das ist Tims Schwester. ___ (của cô ấy) Name ist Michaela.", ans: ["Ihr", "ihr"], hint: "der Name + của cô ấy" },
+            { id: "f7", l: 2, prompt: "7. Sonja ist ___ (nữ bác sĩ - der Arzt).", ans: ["Ärztin"], hint: "der Arzt → Ärztin" },
+            { id: "f8", l: 2, prompt: "8. Ich habe zwei ___ (Plural của der Bruder).", ans: ["Brüder"], hint: "Có Umlaut: Brüder" },
+            // L3 (4)
+            { id: "f9", l: 3, prompt: "9. Er ___ (essen) morgens gern Brot mit Käse.", ans: ["isst"], hint: "essen: e → i" },
+            { id: "f10", l: 3, prompt: "10. Ich trinke ___ (một) Kaffee. (der Kaffee)", ans: ["einen"], hint: "Akkusativ maskulin" },
+            { id: "f11", l: 3, prompt: "11. Wir treffen uns ___ (vào lúc) 18:00 Uhr.", ans: ["um"], hint: "Giới từ trước giờ" },
+            { id: "f12", l: 3, prompt: "12. ___ (mögen) du Äpfel?", ans: ["Magst", "magst"], hint: "mögen ngôi du" },
+            // L4 (4)
+            { id: "f13", l: 4, prompt: "13. ___ (können) ihr gut schwimmen?", ans: ["Könnt", "könnt"], hint: "Ngôi ihr của können" },
+            { id: "f14", l: 4, prompt: "14. Du ___ (dürfen) hier nicht rauchen.", ans: ["darfst"], hint: "Ngôi du của dürfen" },
+            { id: "f15", l: 4, prompt: "15. Sie ruft ihre Mutter ___ (anrufen).", ans: ["an"], hint: "Tiền tố tách an" },
+            { id: "f16", l: 4, prompt: "16. Vera ___ (waschen) jeden Tag die Wäsche.", ans: ["wäscht"], hint: "waschen: a → ä" },
+            // L5 (4)
+            { id: "f17", l: 5, prompt: "17. Der Schrank steht neben ___ (die) Tür.", ans: ["der"], hint: "Dativ feminin: der" },
+            { id: "f18", l: 5, prompt: "18. Die Gitarre ___ (treo - hängen) an der Wand.", ans: ["hängt"], hint: "Ngôi 3 số ít của hängen" },
+            { id: "f19", l: 5, prompt: "19. Das Geschenk ist für ___ (du - Akkusativ).", ans: ["dich"], hint: "für + Akkusativ của du" },
+            { id: "f20", l: 5, prompt: "20. Günter braucht das GPS, ___ (bởi vì) er kann nicht sehen.", ans: ["denn"], hint: "Liên từ vị trí 0" },
+            // L6 (4)
+            { id: "f21", l: 6, prompt: "21. Mein Geburtstag ist am ___ (3.) Oktober.", ans: ["dritten"], hint: "3. sau am → dritten" },
+            { id: "f22", l: 6, prompt: "22. ___ (nehmen - Imperativ du) bitte Platz!", ans: ["Nimm", "nimm"], hint: "Imperativ du của nehmen" },
+            { id: "f23", l: 6, prompt: "23. Gestern ___ (sein - Präteritum) wir im Park.", ans: ["waren"], hint: "Präteritum của sein ngôi wir" },
+            { id: "f24", l: 6, prompt: "24. Ich ___ (haben - Präteritum) gestern leider keine Zeit.", ans: ["hatte"], hint: "Präteritum của haben ngôi ich" },
+            // L7 (4)
+            { id: "f25", l: 7, prompt: "25. Sie geht ___ (zu der) Apotheke.", ans: ["zur"], hint: "zu + der = zur" },
+            { id: "f26", l: 7, prompt: "26. Wir haben Pizza ___ (essen - Partizip II).", ans: ["gegessen"], hint: "essen → gegessen" },
+            { id: "f27", l: 7, prompt: "27. Ich habe viele Fotos ___ (machen - Partizip II).", ans: ["gemacht"], hint: "machen → gemacht" },
+            { id: "f28", l: 7, prompt: "28. Er hat das Buch ___ (nehmen - Partizip II).", ans: ["genommen"], hint: "nehmen → genommen" },
+            // L8 (4)
+            { id: "f29", l: 8, prompt: "29. Wir sind nach Spanien ___ (fliegen - Partizip II).", ans: ["geflogen"], hint: "fliegen → geflogen" },
+            { id: "f30", l: 8, prompt: "30. Der Hut gefällt ___ (ich - Dativ) sehr gut.", ans: ["mir"], hint: "Dativ của ich" },
+            { id: "f31", l: 8, prompt: "31. Ich kaufe ___ (dies-) Pullover. (der Pullover - Akk)", ans: ["diesen"], hint: "Akkusativ maskulin của dies-" },
+            { id: "f32", l: 8, prompt: "32. Was ___ (sollen) ich machen?", ans: ["soll"], hint: "Ngôi ich của sollen" }
+        ];
+
+        const SATZBAU_12 = [
+            { id: "sb1", l: 1, words: ["Hast", "du", "am", "Montag", "frei?"], ans: "Hast du am Montag frei?" },
+            { id: "sb2", l: 2, words: ["Tennis", "finde", "ich", "sehr", "interessant."], ans: "Tennis finde ich sehr interessant." },
+            { id: "sb3", l: 3, words: ["Ich", "brauche", "einen", "neuen", "Tisch."], ans: "Ich brauche einen neuen Tisch." },
+            { id: "sb4", l: 4, words: ["Ich", "muss", "um", "sechs", "Uhr", "aufstehen."], ans: "Ich muss um sechs Uhr aufstehen." },
+            { id: "sb5", l: 4, words: ["Hier", "darf", "man", "nicht", "rauchen."], ans: "Hier darf man nicht rauchen." },
+            { id: "sb6", l: 5, words: ["Das", "Buch", "liegt", "auf", "dem", "Tisch."], ans: "Das Buch liegt auf dem Tisch." },
+            { id: "sb7", l: 5, words: ["Für", "mich", "ist", "die", "Altstadt", "sehr", "wichtig."], ans: "Für mich ist die Altstadt sehr wichtig." },
+            { id: "sb8", l: 6, words: ["Ich", "bin", "krank,", "deshalb", "bleibe", "ich", "im", "Bett."], ans: "Ich bin krank, deshalb bleibe ich im Bett." },
+            { id: "sb9", l: 7, words: ["Ich", "fahre", "mit", "dem", "Zug", "nach", "München."], ans: "Ich fahre mit dem Zug nach München." },
+            { id: "sb10", l: 7, words: ["Wir", "haben", "gestern", "viel", "Deutsch", "gelernt."], ans: "Wir haben gestern viel Deutsch gelernt." },
+            { id: "sb11", l: 8, words: ["Ich", "bin", "am", "Wochenende", "ins", "Kino", "gegangen."], ans: "Ich bin am Wochenende ins Kino gegangen." },
+            { id: "sb12", l: 8, words: ["Die", "neue", "Jacke", "gefällt", "mir", "sehr", "gut."], ans: "Die neue Jacke gefällt mir sehr gut." }
+        ];
+
+        const FEHLER_12 = [
+            { id: "fs1", l: 1, buggy: "Es ist zwei Uhr am Nacht.", ans: ["Es ist zwei Uhr in der Nacht."], hint: "Ban đêm luôn dùng 'in der Nacht'." },
+            { id: "fs2", l: 2, buggy: "Adia kommt aus Schweiz.", ans: ["Adia kommt aus der Schweiz."], hint: "die Schweiz có mạo từ → 'aus der Schweiz'." },
+            { id: "fs3", l: 3, buggy: "Ich habe kein Hunger.", ans: ["Ich habe keinen Hunger."], hint: "haben + Akkusativ maskulin (der Hunger) → 'keinen Hunger'." },
+            { id: "fs4", l: 4, buggy: "Er kannt sehr gut Klavier spielen.", ans: ["Er kann sehr gut Klavier spielen."], hint: "Ngôi er của können là 'kann' (không có -t)." },
+            { id: "fs5", l: 4, buggy: "Ich muss morgen früh aufstehe.", ans: ["Ich muss morgen früh aufstehen."], hint: "Sau Modalverb 'muss' là nguyên mẫu → 'aufstehen'." },
+            { id: "fs6", l: 5, buggy: "Die Bücher liegen auf den Tisch.", ans: ["Die Bücher liegen auf dem Tisch."], hint: "Wo? + auf + Dativ maskulin → 'auf dem Tisch'." },
+            { id: "fs7", l: 5, buggy: "Für ihm ist die Arbeit wichtig.", ans: ["Für ihn ist die Arbeit wichtig."], hint: "für + Akkusativ của er → 'Für ihn'." },
+            { id: "fs8", l: 6, buggy: "Ich bin müde, deshalb ich gehe ins Bett.", ans: ["Ich bin müde, deshalb gehe ich ins Bett."], hint: "Sau 'deshalb' phải đảo động từ lên vị trí 2 → 'deshalb gehe ich'." },
+            { id: "fs9", l: 7, buggy: "Ich fahre mit die U-Bahn zur Arbeit.", ans: ["Ich fahre mit der U-Bahn zur Arbeit."], hint: "mit + Dativ feminin → 'mit der U-Bahn'." },
+            { id: "fs10", l: 7, buggy: "Wir haben gestern Pizza geesst.", ans: ["Wir haben gestern Pizza gegessen."], hint: "Partizip II của essen là 'gegessen'." },
+            { id: "fs11", l: 8, buggy: "Gestern habe ich nach Berlin gefahren.", ans: ["Gestern bin ich nach Berlin gefahren."], hint: "fahren là động từ di chuyển → dùng 'bin ... gefahren'." },
+            { id: "fs12", l: 8, buggy: "Der Pullover gefällt mich sehr gut.", ans: ["Der Pullover gefällt mir sehr gut."], hint: "gefallen + Dativ của ich → 'mir'." }
+        ];
+
+        // ============================================================================
+        // 4. STATE & PERSISTENCE
+        // ============================================================================
+        const STORAGE_KEY = "motive_a1_wiederholung_ueben_v1";
+
+        let state = {
+            doneIds: {},
+            vocabKnown: {},
+            fehlerbuch: [],
+            customTexts: {},
+            fontSize: 16
+        };
+
+        let activeTab = "wied";
+        let vocabMode = "list"; // list | fc | game
+        let vocabLek = "all";
+        let vocabQuery = "";
+        let fcIdx = 0;
+        let gScore = 0, gStreak = 0, gCurr = null;
+
+        let mcqFilter = "all";
+        let fillFilter = "all";
+        let mixedSub = "sb"; // sb | fs
+        const sbState = {};
+        let editMode = false;
+        let lastFocused = null;
+
+        document.addEventListener("focusin", (e) => {
+            if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA" || e.target.isContentEditable)) {
+                lastFocused = e.target;
+            }
+        });
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) state = { ...state, ...JSON.parse(raw) };
+            } catch (e) { }
+        }
+
+        function saveState() {
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) { }
+            updateHeaderStats();
+        }
+
+        function markDone(id) { state.doneIds[id] = true; saveState(); }
+
+        function addFehler(item) {
+            const idx = state.fehlerbuch.findIndex(f => f.id === item.id);
+            if (idx >= 0) state.fehlerbuch[idx] = item;
+            else state.fehlerbuch.unshift(item);
+            saveState();
+        }
+
+        function removeFehler(id) {
+            state.fehlerbuch = state.fehlerbuch.filter(f => f.id !== id);
+            saveState();
+        }
+
+        function norm(s) { return (s || "").trim().replace(/\s+/g, " ").toLowerCase(); }
+        function normNoPunct(s) { return (s || "").trim().replace(/[.!?]+$/, "").replace(/\s+/g, " ").toLowerCase(); }
+
+        function updateHeaderStats() {
+            const done = Object.keys(state.doneIds).length;
+            document.getElementById("stat-pill").textContent = `Đã đạt: ${done}/96`;
+            const b = document.getElementById("fb-badge");
+            if (state.fehlerbuch.length > 0) {
+                b.textContent = state.fehlerbuch.length;
+                b.classList.remove("hidden");
+            } else b.classList.add("hidden");
+        }
+
+        // ============================================================================
+        // 5. UI HELPERS (TOAST, CHAR BAR, FONT SIZE, INLINE EDIT, TTS, MODAL)
+        // ============================================================================
+        let toastT = null;
+        function showToast(msg) {
+            const t = document.getElementById("toast");
+            t.textContent = msg;
+            t.classList.remove("translate-y-20", "opacity-0");
+            clearTimeout(toastT);
+            toastT = setTimeout(() => t.classList.add("translate-y-20", "opacity-0"), 2300);
+        }
+
+        function insertChar(ch) {
+            if (lastFocused && document.body.contains(lastFocused)) {
+                if (lastFocused.isContentEditable) {
+                    lastFocused.focus();
+                    document.execCommand("insertText", false, ch);
+                    return;
+                }
+                const s = lastFocused.selectionStart ?? lastFocused.value.length;
+                const e = lastFocused.selectionEnd ?? lastFocused.value.length;
+                const v = lastFocused.value;
+                lastFocused.value = v.slice(0, s) + ch + v.slice(e);
+                lastFocused.focus();
+                lastFocused.selectionStart = lastFocused.selectionEnd = s + ch.length;
+                lastFocused.dispatchEvent(new Event("input", { bubbles: true }));
+            } else {
+                const ta = document.createElement("textarea");
+                ta.value = ch; document.body.appendChild(ta); ta.select();
+                try { document.execCommand("copy"); showToast(`Đã sao chép "${ch}"`); } catch (err) { }
+                document.body.removeChild(ta);
+            }
+        }
+
+        function applyFontSize() {
+            const fs = Math.min(22, Math.max(13, state.fontSize || 16));
+            state.fontSize = fs;
+            document.documentElement.style.fontSize = fs + "px";
+            const lbl = document.getElementById("fs-label");
+            if (lbl) lbl.textContent = fs + "px";
+        }
+
+        function changeFontSize(delta) {
+            state.fontSize = Math.min(22, Math.max(13, (state.fontSize || 16) + delta));
+            applyFontSize();
+            saveState();
+            showToast(`Cỡ chữ: ${state.fontSize}px`);
+        }
+
+        function toggleEditMode() {
+            editMode = !editMode;
+            document.body.classList.toggle("edit-mode", editMode);
+            const btn = document.getElementById("edit-mode-btn");
+            const banner = document.getElementById("edit-banner");
+            if (editMode) {
+                btn.textContent = "✓ Đang sửa chữ";
+                btn.className = "px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white border border-amber-600 font-bold text-xs sm:text-sm transition";
+                banner.classList.remove("hidden");
+                showToast("✏️ Đã bật Chế độ Sửa chữ — bấm vào văn bản để chỉnh sửa!");
+            } else {
+                btn.textContent = "✏️ Sửa chữ";
+                btn.className = "px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 font-bold text-xs sm:text-sm transition";
+                banner.classList.add("hidden");
+                showToast("✅ Đã lưu các chỉnh sửa chữ!");
+            }
+            applyCustomTextsAndEditMode();
+        }
+
+        function resetCustomTexts() {
+            state.customTexts = {};
+            saveState();
+            showToast("↺ Đã khôi phục toàn bộ chữ gốc!");
+            switchTab(activeTab);
+        }
+
+        function applyCustomTextsAndEditMode() {
+            const main = document.getElementById("app-main");
+            if (!main) return;
+            const scope = activeTab === "mixed" ? `mixed_${mixedSub}` : activeTab === "vocab" ? `vocab_${vocabMode}` : activeTab;
+            const candidates = main.querySelectorAll("[data-ekey], h2, h3, h4, p, li, td, th");
+            let autoIdx = 0;
+
+            candidates.forEach(el => {
+                if (/^(mfb-|ffb-|sbfb-|fsfb-|fbmsg-|art-fb)/.test(el.id || "")) return;
+                if (el.querySelector("input, textarea, select, button")) return;
+                if (el.parentElement && el.parentElement.closest("[data-ekey]")) return;
+
+                if (!el.dataset.ekey) el.dataset.ekey = `${scope}_el_${autoIdx++}`;
+                const key = el.dataset.ekey;
+
+                if (state.customTexts && state.customTexts[key] !== undefined && el.innerHTML !== state.customTexts[key]) {
+                    el.innerHTML = state.customTexts[key];
+                }
+
+                if (editMode) {
+                    el.setAttribute("contenteditable", "true");
+                    el.setAttribute("spellcheck", "false");
+                    if (!el.dataset.edBound) {
+                        el.dataset.edBound = "1";
+                        el.addEventListener("input", () => {
+                            if (!state.customTexts) state.customTexts = {};
+                            state.customTexts[el.dataset.ekey] = el.innerHTML;
+                            saveState();
+                        });
+                    }
+                } else {
+                    el.removeAttribute("contenteditable");
+                }
+            });
+        }
+
+        function speakDe(text) {
+            if (!("speechSynthesis" in window)) { showToast("Trình duyệt không hỗ trợ đọc giọng Đức."); return; }
+            window.speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance(text);
+            u.lang = "de-DE"; u.rate = 0.9;
+            const de = (window.speechSynthesis.getVoices() || []).find(v => v.lang && v.lang.toLowerCase().startsWith("de"));
+            if (de) u.voice = de;
+            window.speechSynthesis.speak(u);
+        }
+
+        function openResetModal() { const m = document.getElementById("reset-modal"); m.classList.remove("hidden"); m.classList.add("flex"); }
+        function closeResetModal() { const m = document.getElementById("reset-modal"); m.classList.add("hidden"); m.classList.remove("flex"); }
+        function confirmReset() {
+            state = { doneIds: {}, vocabKnown: {}, fehlerbuch: [], customTexts: {}, fontSize: 16 };
+            applyFontSize();
+            saveState();
+            closeResetModal();
+            showToast("Đã đặt lại toàn bộ tiến độ!");
+            switchTab(activeTab);
+        }
+
+        // ============================================================================
+        // 6. TAB NAVIGATION
+        // ============================================================================
+        function switchTab(tab) {
+            activeTab = tab;
+            document.querySelectorAll(".nav-tab").forEach(b => {
+                const on = b.dataset.tab === tab;
+                b.className = `nav-tab px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-1.5 ${on ? 'bg-indigo-600 text-white shadow-xs' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}`;
+            });
+            if (tab === "wied") renderWiederholung();
+            else if (tab === "vocab") renderVocab();
+            else if (tab === "mcq") renderMCQ();
+            else if (tab === "fill") renderFill();
+            else if (tab === "mixed") renderMixed();
+            else renderFehler();
+            applyCustomTextsAndEditMode();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        // ============================================================================
+        // 7. TAB 1: WIEDERHOLUNG GRAMMATIK (LEKTION 1–8)
+        // ============================================================================
+        function renderWiederholung() {
+            const doneCnt = Object.keys(state.doneIds).length;
+            const pct = Math.round((doneCnt / 96) * 100);
+
+            document.getElementById("app-main").innerHTML = `
+    <div class="fade-in space-y-4">
+      <div class="bg-gradient-to-r from-slate-900 via-blue-900 to-indigo-800 text-white rounded-3xl p-6 shadow-md flex flex-wrap items-center justify-between gap-4">
+        <div class="max-w-2xl space-y-1.5">
+          <span class="inline-block px-3 py-0.5 rounded-full bg-white/15 text-xs font-bold">HUEBER MOTIVE A1 • WIEDERHOLUNG & ÜBEN</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold">Tổng Ôn Ngữ Pháp & Luyện Tập Trọn Bộ A1 (Lektion 1–8)</h2>
+          <p class="text-xs sm:text-sm text-blue-100">Ôn nhanh công thức + bẫy hay sai của cả 8 bài, sau đó thực hành ngay <strong>96 bài tập</strong> (40 Trắc nghiệm, 32 Điền từ, 12 Satzbau, 12 Sửa lỗi) và <strong>80 từ vựng cốt lõi</strong>.</p>
+        </div>
+        <div class="bg-white/15 backdrop-blur-xs rounded-2xl px-5 py-3.5 min-w-[180px] border border-white/20">
+          <div class="text-xs text-blue-100 font-bold">Tiến độ Üben A1</div>
+          <div class="text-2xl font-extrabold text-amber-300">${pct}% <span class="text-xs text-blue-100">(${doneCnt}/96)</span></div>
+          <button onclick="switchTab('mcq')" class="mt-2 w-full py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-900 font-extrabold text-xs transition">Luyện ngay →</button>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap justify-end gap-2">
+        <button onclick="toggleAllAcc(true)" class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-700 hover:bg-slate-50">Mở tất cả 8 bài</button>
+        <button onclick="toggleAllAcc(false)" class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-700 hover:bg-slate-50">Thu gọn tất cả</button>
+      </div>
+
+      <div class="space-y-3">
+        ${WIED_LEKTIONEN.map((l, idx) => `
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+            <button onclick="document.getElementById('wbody-${l.id}').classList.toggle('hidden')" class="w-full text-left px-5 py-4 flex items-center justify-between gap-3 hover:bg-slate-50 transition">
+              <div>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="px-2.5 py-0.5 rounded-lg bg-indigo-100 text-indigo-900 font-extrabold text-xs">Lektion ${l.id}</span>
+                  <span class="font-extrabold text-slate-900 text-sm sm:text-base">${l.title.replace(/^Lektion \d+:\s*/, '')}</span>
+                </div>
+                <div class="text-xs text-slate-500 mt-1">${l.sub}</div>
+              </div>
+              <span class="text-slate-400 font-bold text-sm shrink-0">▼</span>
+            </button>
+            <div id="wbody-${l.id}" class="wied-acc-body ${idx < 2 ? '' : 'hidden'} px-5 pb-5 pt-2 border-t border-slate-100 space-y-3">
+              <div class="p-3.5 rounded-xl bg-indigo-50 border border-indigo-200 text-xs sm:text-sm font-bold text-indigo-950">📌 ${l.formula}</div>
+              <ul class="list-disc pl-5 text-xs sm:text-sm text-slate-700 space-y-1.5">
+                ${l.points.map(p => `<li>${p}</li>`).join("")}
+              </ul>
+              <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-between gap-2 text-xs sm:text-sm text-emerald-950">
+                <span><strong>💬 Ví dụ:</strong> ${l.example}</span>
+                <button onclick="speakDe(\`${l.example}\`)" class="shrink-0 px-2.5 py-1 rounded-lg bg-white border border-emerald-300 text-emerald-800 font-bold text-xs hover:bg-emerald-100">🔊</button>
+              </div>
+              <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs sm:text-sm text-amber-950">
+                <strong>⚠️ Bẫy hay sai:</strong> ${l.trap}
+              </div>
+              <div class="flex justify-end gap-2 pt-1">
+                <button onclick="mcqFilter='${l.id}';switchTab('mcq')" class="px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs">Làm Trắc nghiệm L${l.id} →</button>
+                <button onclick="fillFilter='${l.id}';switchTab('fill')" class="px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs">Điền từ L${l.id}</button>
+              </div>
+            </div>
+          </div>
+        `).join("")}
+      </div>
+    </div>
+  `;
+        }
+
+        function toggleAllAcc(open) {
+            document.querySelectorAll(".wied-acc-body").forEach(el => el.classList.toggle("hidden", !open));
+        }
+
+        // ============================================================================
+        // 8. TAB 2: 80 VOCABULARY + 3D FLASHCARDS + DER/DAS/DIE GAME + REDEMITTEL
+        // ============================================================================
+        function getFilteredVocab() {
+            const q = vocabQuery.trim().toLowerCase();
+            return VOCAB_80.filter(v => {
+                const okL = vocabLek === "all" || v.l === Number(vocabLek);
+                const okQ = !q || v.w.toLowerCase().includes(q) || v.vi.toLowerCase().includes(q);
+                return okL && okQ;
+            });
+        }
+
+        function renderVocab() {
+            document.getElementById("app-main").innerHTML = `
+    <div class="fade-in space-y-5">
+      <div class="bg-white rounded-2xl p-3.5 border border-slate-200 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap gap-1.5">
+          <button onclick="vocabMode='list';renderVocab()" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition ${vocabMode === 'list' ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">📋 80 Từ cốt lõi</button>
+          <button onclick="vocabMode='fc';fcIdx=0;renderVocab()" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition ${vocabMode === 'fc' ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">🃏 Flashcards 3D</button>
+          <button onclick="vocabMode='game';renderVocab()" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition ${vocabMode === 'game' ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">⚡ Game der/das/die</button>
+          <button onclick="vocabMode='rede';renderVocab()" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition ${vocabMode === 'rede' ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">💬 Mẫu câu Redemittel</button>
+        </div>
+        ${vocabMode !== 'rede' ? `
+          <select onchange="vocabLek=this.value;fcIdx=0;renderVocabStage()" class="px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-bold text-slate-700">
+            <option value="all" ${vocabLek === 'all' ? 'selected' : ''}>Tất cả L1–L8 (80 từ)</option>
+            ${WIED_LEKTIONEN.map(l => `<option value="${l.id}" ${vocabLek == l.id ? 'selected' : ''}>Lektion ${l.id}</option>`).join("")}
+          </select>
+        ` : ''}
+      </div>
+      <div id="vocab-stage"></div>
+    </div>
+  `;
+            renderVocabStage();
+        }
+
+        function renderVocabStage() {
+            const st = document.getElementById("vocab-stage");
+            if (!st) return;
+
+            if (vocabMode === "list") {
+                const list = getFilteredVocab();
+                st.innerHTML = `
+      <div class="mb-3">
+        <input type="text" value="${vocabQuery}" oninput="vocabQuery=this.value;renderVocabStage()" placeholder="Tìm từ tiếng Đức hoặc nghĩa tiếng Việt..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-indigo-600 outline-none text-sm" />
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+        ${list.map(v => {
+                    const key = `${v.l}_${v.w}`;
+                    const known = !!state.vocabKnown[key];
+                    const cls = v.art === "der" ? "g-der" : v.art === "das" ? "g-das" : "g-die";
+                    return `
+            <div class="bg-white rounded-2xl p-3.5 border ${known ? 'border-emerald-300 bg-emerald-50/20' : 'border-slate-200'} shadow-2xs flex items-center justify-between gap-2">
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-1.5 mb-0.5">
+                  <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-100 text-slate-500">L${v.l}</span>
+                  <span class="${cls} text-sm sm:text-base">${v.art} ${v.w}</span>
+                </div>
+                <div class="text-[11px] text-slate-400 font-semibold">Pl: ${v.pl === '—' ? 'Không có' : 'die ' + v.pl}</div>
+                <div class="text-xs text-slate-700 font-semibold mt-0.5">${v.vi}</div>
+              </div>
+              <div class="flex flex-col gap-1 shrink-0">
+                <button onclick="speakDe('${v.art} ${v.w}')" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-indigo-600 hover:text-white text-slate-700 text-xs font-bold transition">🔊</button>
+                <button onclick="toggleVK('${key}')" class="w-8 h-7 rounded-lg text-xs font-bold transition ${known ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-500 hover:bg-emerald-50'}">✓</button>
+              </div>
+            </div>
+          `;
+                }).join("")}
+      </div>
+    `;
+            } else if (vocabMode === "fc") {
+                const list = getFilteredVocab();
+                if (list.length === 0) return;
+                if (fcIdx >= list.length) fcIdx = 0;
+                const v = list[fcIdx];
+                const key = `${v.l}_${v.w}`;
+                const known = !!state.vocabKnown[key];
+                const cls = v.art === "der" ? "g-der" : v.art === "das" ? "g-das" : "g-die";
+                st.innerHTML = `
+      <div class="max-w-md mx-auto space-y-4">
+        <div class="flex justify-between text-xs font-bold text-slate-500">
+          <span>Thẻ ${fcIdx + 1} / ${list.length} • Đã thuộc: ${Object.keys(state.vocabKnown).length}/80</span>
+          <button onclick="speakDe('${v.art} ${v.w}')" class="text-indigo-600 hover:underline">🔊 Phát âm</button>
+        </div>
+        <div class="perspective cursor-pointer" onclick="document.getElementById('fc-inner').classList.toggle('flipped')">
+          <div id="fc-inner" class="flip-inner h-60 w-full">
+            <div class="flip-face absolute inset-0 bg-white rounded-3xl border-2 border-indigo-200 shadow-md flex flex-col items-center justify-center p-6 text-center">
+              <span class="px-3 py-0.5 rounded-full bg-indigo-50 text-indigo-800 text-xs font-extrabold mb-3">Lektion ${v.l}</span>
+              <div class="${cls} text-3xl">${v.art} ${v.w}</div>
+              <p class="text-xs text-slate-400 mt-4">Chạm để lật xem nghĩa & số nhiều</p>
+            </div>
+            <div class="flip-face flip-back absolute inset-0 bg-indigo-50 rounded-3xl border-2 border-indigo-300 shadow-md flex flex-col items-center justify-center p-6 text-center">
+              <div class="text-2xl font-extrabold text-slate-900 mb-2">${v.vi}</div>
+              <div class="text-sm font-bold text-indigo-800">Plural: ${v.pl === '—' ? 'Không có' : 'die ' + v.pl}</div>
+            </div>
+          </div>
+        </div>
+        <div class="flex justify-center gap-2">
+          <button onclick="fcIdx=(fcIdx-1+${list.length})%${list.length};renderVocabStage()" class="px-4 py-2 rounded-xl bg-white border border-slate-200 font-bold text-xs sm:text-sm">← Trước</button>
+          <button onclick="toggleVK('${key}');fcIdx=(fcIdx+1)%${list.length};renderVocabStage()" class="px-4 py-2 rounded-xl ${known ? 'bg-amber-100 text-amber-900' : 'bg-emerald-600 text-white'} font-bold text-xs sm:text-sm">${known ? 'Ôn lại' : '✓ Đã thuộc'}</button>
+          <button onclick="fcIdx=(fcIdx+1)%${list.length};renderVocabStage()" class="px-4 py-2 rounded-xl bg-indigo-600 text-white font-bold text-xs sm:text-sm">Tiếp →</button>
+        </div>
+      </div>
+    `;
+            } else if (vocabMode === "game") {
+                const list = getFilteredVocab();
+                gCurr = list[Math.floor(Math.random() * list.length)];
+                st.innerHTML = `
+      <div class="max-w-md mx-auto bg-white rounded-3xl p-7 border border-slate-200 shadow-sm text-center space-y-5">
+        <div class="flex justify-between text-xs font-extrabold">
+          <span class="text-slate-500">Điểm: <b class="text-indigo-700">${gScore}</b></span>
+          <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-900">🔥 Streak: ${gStreak}</span>
+        </div>
+        <div>
+          <div class="text-3xl font-extrabold text-slate-900">${gCurr.w}</div>
+          <div class="text-sm text-slate-500 mt-1">(${gCurr.vi} • Lektion ${gCurr.l})</div>
+        </div>
+        <div class="grid grid-cols-3 gap-3">
+          <button onclick="ansArt('der')" class="py-3 rounded-2xl bg-blue-50 hover:bg-blue-600 hover:text-white text-blue-700 font-extrabold text-lg border border-blue-200 transition">der</button>
+          <button onclick="ansArt('das')" class="py-3 rounded-2xl bg-emerald-50 hover:bg-emerald-600 hover:text-white text-emerald-700 font-extrabold text-lg border border-emerald-200 transition">das</button>
+          <button onclick="ansArt('die')" class="py-3 rounded-2xl bg-rose-50 hover:bg-rose-600 hover:text-white text-rose-700 font-extrabold text-lg border border-rose-200 transition">die</button>
+        </div>
+        <div id="art-fb" class="text-sm font-bold min-h-[24px]"></div>
+      </div>
+    `;
+            } else {
+                st.innerHTML = `
+      <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs divide-y divide-slate-100">
+        ${REDEMITTEL_A1.map(r => `
+          <div class="py-3 flex items-start justify-between gap-3">
+            <div>
+              <span class="inline-block px-2 py-0.5 rounded bg-indigo-50 text-indigo-800 text-[11px] font-extrabold mb-1">${r.l}</span>
+              <div class="font-bold text-slate-900 text-sm sm:text-base">${r.de}</div>
+              <div class="text-xs text-slate-500 mt-0.5">${r.vi}</div>
+            </div>
+            <button onclick="speakDe(\`${r.de}\`)" class="shrink-0 px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-indigo-600 hover:text-white text-slate-700 text-xs font-bold transition">🔊</button>
+          </div>
+        `).join("")}
+      </div>
+    `;
+            }
+            applyCustomTextsAndEditMode();
+        }
+
+        function toggleVK(key) {
+            if (state.vocabKnown[key]) delete state.vocabKnown[key];
+            else state.vocabKnown[key] = true;
+            saveState();
+            if (vocabMode === "list") renderVocabStage();
+        }
+
+        function ansArt(ch) {
+            const fb = document.getElementById("art-fb");
+            if (ch === gCurr.art) {
+                gScore += 10; gStreak++;
+                fb.className = "text-sm font-bold text-emerald-600";
+                fb.textContent = `✅ Chính xác! ${gCurr.art} ${gCurr.w}`;
+                setTimeout(renderVocabStage, 650);
+            } else {
+                gStreak = 0;
+                fb.className = "text-sm font-bold text-rose-600";
+                fb.textContent = `❌ Sai! Đáp án: ${gCurr.art} ${gCurr.w}`;
+                setTimeout(renderVocabStage, 1200);
+            }
+        }
+
+        // ============================================================================
+        // 9. TAB 3: ÜBEN TRẮC NGHIỆM (40 CÂU)
+        // ============================================================================
+        function renderMCQ() {
+            const list = mcqFilter === "all" ? MCQ_40 : MCQ_40.filter(q => q.l === Number(mcqFilter));
+            document.getElementById("app-main").innerHTML = `
+    <div class="fade-in space-y-4">
+      <div class="bg-white rounded-2xl p-3.5 border border-slate-200 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap gap-1.5">
+          <button onclick="mcqFilter='all';renderMCQ()" class="px-3 py-1 rounded-xl text-xs font-bold ${mcqFilter === 'all' ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-600'}">Tất cả (40)</button>
+          ${WIED_LEKTIONEN.map(l => `<button onclick="mcqFilter='${l.id}';renderMCQ()" class="px-2.5 py-1 rounded-xl text-xs font-bold ${mcqFilter == l.id ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-600'}">L${l.id}</button>`).join("")}
+        </div>
+        <span class="text-xs font-bold text-emerald-700">Đã đạt: ${MCQ_40.filter(q => state.doneIds[q.id]).length}/40</span>
+      </div>
+
+      ${list.map(q => `
+        <div class="bg-white rounded-2xl p-5 border ${state.doneIds[q.id] ? 'border-emerald-300 bg-emerald-50/15' : 'border-slate-200'} shadow-xs space-y-3">
+          <div class="flex items-start justify-between gap-2">
+            <p class="font-bold text-slate-900 text-sm sm:text-base">${q.q}</p>
+            <span class="shrink-0 px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[11px] font-bold">Lektion ${q.l}</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            ${q.opts.map((opt, oi) => `
+              <button onclick="checkMCQ('${q.id}',${oi})" class="mopt-${q.id} text-left px-4 py-2.5 rounded-xl border border-slate-200 hover:border-indigo-400 text-sm font-medium transition">
+                <strong class="text-slate-400 mr-1.5">${String.fromCharCode(65 + oi)}.</strong> ${opt}
+              </button>
+            `).join("")}
+          </div>
+          <div id="mfb-${q.id}" class="hidden p-3 rounded-xl text-xs sm:text-sm font-semibold"></div>
+        </div>
+      `).join("")}
+    </div>
+  `;
+            applyCustomTextsAndEditMode();
+        }
+
+        function checkMCQ(id, oi) {
+            const q = MCQ_40.find(x => x.id === id);
+            const fb = document.getElementById(`mfb-${id}`);
+            document.querySelectorAll(`.mopt-${id}`).forEach((b, i) => {
+                b.className = `mopt-${id} text-left px-4 py-2.5 rounded-xl border text-sm font-medium transition `;
+                if (i === oi) b.className += (i === q.ans) ? "bg-emerald-100 border-emerald-500 text-emerald-900 font-bold" : "bg-rose-100 border-rose-500 text-rose-900";
+                else b.className += "border-slate-200 hover:border-indigo-400";
+            });
+            fb.classList.remove("hidden", "bg-emerald-50", "text-emerald-800", "bg-rose-50", "text-rose-800");
+            if (oi === q.ans) {
+                fb.classList.add("bg-emerald-50", "text-emerald-800");
+                fb.innerHTML = `✅ <strong>Chính xác!</strong> ${q.exp}`;
+                markDone(q.id);
+            } else {
+                fb.classList.add("bg-rose-50", "text-rose-800");
+                fb.innerHTML = `❌ <strong>Chưa đúng.</strong> Đáp án: <b>${q.opts[q.ans]}</b>. ${q.exp} (Đã lưu vào Sổ lỗi sai)`;
+                addFehler({ id: q.id, cat: `Trắc nghiệm L${q.l}`, prompt: q.q, ans: [q.opts[q.ans]], displayAns: q.opts[q.ans], userAns: q.opts[oi], exp: q.exp });
+            }
+        }
+
+        // ============================================================================
+        // 10. TAB 4: ÜBEN ĐIỀN TỪ (32 CÂU)
+        // ============================================================================
+        function renderFill() {
+            const list = fillFilter === "all" ? FILL_32 : FILL_32.filter(f => f.l === Number(fillFilter));
+            document.getElementById("app-main").innerHTML = `
+    <div class="fade-in space-y-4">
+      <div class="bg-white rounded-2xl p-3.5 border border-slate-200 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap gap-1.5">
+          <button onclick="fillFilter='all';renderFill()" class="px-3 py-1 rounded-xl text-xs font-bold ${fillFilter === 'all' ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-600'}">Tất cả (32)</button>
+          ${WIED_LEKTIONEN.map(l => `<button onclick="fillFilter='${l.id}';renderFill()" class="px-2.5 py-1 rounded-xl text-xs font-bold ${fillFilter == l.id ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-600'}">L${l.id}</button>`).join("")}
+        </div>
+        <span class="text-xs font-bold text-emerald-700">Đã đạt: ${FILL_32.filter(f => state.doneIds[f.id]).length}/32</span>
+      </div>
+
+      ${list.map(f => `
+        <div class="bg-white rounded-2xl p-5 border ${state.doneIds[f.id] ? 'border-emerald-300 bg-emerald-50/15' : 'border-slate-200'} shadow-xs space-y-2.5">
+          <div class="flex justify-between items-center">
+            <span class="px-2 py-0.5 rounded bg-indigo-50 text-indigo-800 text-[11px] font-bold">Lektion ${f.l}</span>
+            ${state.doneIds[f.id] ? '<span class="text-xs font-bold text-emerald-700">✓ Đã đạt</span>' : ''}
+          </div>
+          <p class="font-semibold text-slate-900 text-sm sm:text-base">${f.prompt}</p>
+          <div class="flex flex-wrap gap-2">
+            <input id="finp-${f.id}" type="text" placeholder="Nhập đáp án..." onkeydown="if(event.key==='Enter') checkFill('${f.id}')" class="flex-1 min-w-[200px] max-w-sm px-3.5 py-2 rounded-xl border border-slate-300 focus:border-indigo-600 outline-none text-sm font-bold" />
+            <button onclick="checkFill('${f.id}')" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">Kiểm tra</button>
+            <button onclick="showFillHint('${f.id}')" class="px-3 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">💡 Gợi ý</button>
+            <button onclick="revealFill('${f.id}')" class="px-3 py-2 rounded-xl bg-amber-100 text-amber-900 text-xs font-bold">Đáp án</button>
+          </div>
+          <div id="ffb-${f.id}" class="hidden p-2.5 rounded-xl text-xs sm:text-sm font-semibold"></div>
+        </div>
+      `).join("")}
+    </div>
+  `;
+            applyCustomTextsAndEditMode();
+        }
+
+        function checkFill(id) {
+            const f = FILL_32.find(x => x.id === id);
+            const inp = document.getElementById(`finp-${id}`);
+            const fb = document.getElementById(`ffb-${id}`);
+            const val = inp.value.trim();
+            if (!val) return;
+            const ok = f.ans.some(a => norm(a) === norm(val));
+            fb.classList.remove("hidden", "bg-emerald-50", "text-emerald-800", "bg-rose-50", "text-rose-800", "bg-slate-50", "text-slate-700", "bg-amber-50", "text-amber-900");
+            if (ok) {
+                fb.classList.add("bg-emerald-50", "text-emerald-800");
+                fb.innerHTML = `✅ <strong>Chính xác!</strong> Đáp án: <b>${f.ans[0]}</b>`;
+                inp.classList.remove("border-rose-500"); inp.classList.add("border-emerald-500", "bg-emerald-50");
+                markDone(f.id);
+            } else {
+                fb.classList.add("bg-rose-50", "text-rose-800");
+                fb.innerHTML = `❌ <strong>Chưa đúng.</strong> Gợi ý: ${f.hint} (Đã lưu vào Sổ lỗi sai)`;
+                inp.classList.add("border-rose-500");
+                addFehler({ id: f.id, cat: `Điền từ L${f.l}`, prompt: f.prompt, ans: f.ans, displayAns: f.ans[0], userAns: val, exp: f.hint });
+            }
+        }
+
+        function showFillHint(id) {
+            const f = FILL_32.find(x => x.id === id);
+            const fb = document.getElementById(`ffb-${id}`);
+            fb.className = "p-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-50 text-slate-700 border border-slate-200";
+            fb.innerHTML = `💡 ${f.hint}`;
+        }
+
+        function revealFill(id) {
+            const f = FILL_32.find(x => x.id === id);
+            document.getElementById(`finp-${id}`).value = f.ans[0];
+            const fb = document.getElementById(`ffb-${id}`);
+            fb.className = "p-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-amber-50 text-amber-900 border border-amber-200";
+            fb.innerHTML = `👀 Đáp án chuẩn: <b>${f.ans[0]}</b>`;
+        }
+
+        // ============================================================================
+        // 11. TAB 5: SATZBAU (12) & FEHLERSUCHE (12)
+        // ============================================================================
+        function renderMixed() {
+            document.getElementById("app-main").innerHTML = `
+    <div class="fade-in space-y-4">
+      <div class="bg-white rounded-2xl p-2 border border-slate-200 flex flex-wrap gap-1.5">
+        <button onclick="mixedSub='sb';renderMixed()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold ${mixedSub === 'sb' ? 'bg-indigo-600 text-white' : 'text-slate-600 hover:bg-slate-100'}">A. Sắp xếp câu Satzbau (12 câu)</button>
+        <button onclick="mixedSub='fs';renderMixed()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold ${mixedSub === 'fs' ? 'bg-indigo-600 text-white' : 'text-slate-600 hover:bg-slate-100'}">B. Tìm & Sửa lỗi sai (12 câu)</button>
+      </div>
+      <div id="mixed-stage" class="space-y-3"></div>
+    </div>
+  `;
+            const st = document.getElementById("mixed-stage");
+            if (mixedSub === "sb") {
+                SATZBAU_12.forEach(s => { if (!sbState[s.id]) sbState[s.id] = []; });
+                st.innerHTML = SATZBAU_12.map((s, idx) => `
+      <div class="bg-white rounded-2xl p-5 border ${state.doneIds[s.id] ? 'border-emerald-300' : 'border-slate-200'} shadow-xs space-y-3">
+        <div class="flex justify-between items-center">
+          <span class="px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-800 text-xs font-extrabold">Satzbau ${idx + 1}/12 • Lektion ${s.l}</span>
+          ${state.doneIds[s.id] ? '<span class="text-xs font-bold text-emerald-700">✓ Đã đạt</span>' : ''}
+        </div>
+        <div id="sb-drop-${s.id}" class="min-h-[48px] p-2.5 rounded-xl bg-slate-50 border-2 border-dashed border-slate-300 flex flex-wrap gap-2 items-center"></div>
+        <div id="sb-pool-${s.id}" class="flex flex-wrap gap-2"></div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="checkSB('${s.id}')" class="px-3.5 py-1.5 rounded-lg bg-indigo-600 text-white text-xs font-bold hover:bg-indigo-700">Kiểm tra</button>
+          <button onclick="sbState['${s.id}'].pop();drawSB('${s.id}')" class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold">↩ Hoàn tác</button>
+          <button onclick="sbState['${s.id}']=[];drawSB('${s.id}');document.getElementById('sbfb-${s.id}').classList.add('hidden')" class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold">Làm lại</button>
+          <button onclick="showSBAns('${s.id}')" class="px-3 py-1.5 rounded-lg bg-amber-100 text-amber-900 text-xs font-bold">Đáp án</button>
+        </div>
+        <div id="sbfb-${s.id}" class="hidden p-3 rounded-xl text-xs sm:text-sm font-semibold"></div>
+      </div>
+    `).join("");
+                SATZBAU_12.forEach(s => drawSB(s.id));
+            } else {
+                st.innerHTML = FEHLER_12.map((f, idx) => `
+      <div class="bg-white rounded-2xl p-5 border ${state.doneIds[f.id] ? 'border-emerald-300' : 'border-slate-200'} shadow-xs space-y-3">
+        <div class="flex justify-between items-center">
+          <span class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 text-xs font-extrabold">Fehlersuche ${idx + 1}/12 • Lektion ${f.l}</span>
+          ${state.doneIds[f.id] ? '<span class="text-xs font-bold text-emerald-700">✓ Đã sửa đúng</span>' : ''}
+        </div>
+        <div class="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-900 font-bold text-sm">❌ ${f.buggy}</div>
+        <div class="flex flex-wrap gap-2">
+          <input id="fsinp-${f.id}" type="text" placeholder="Nhập lại câu đúng hoàn chỉnh..." onkeydown="if(event.key==='Enter') checkFS('${f.id}')" class="flex-1 min-w-[220px] px-3.5 py-2 rounded-xl border border-slate-300 focus:border-indigo-600 outline-none text-sm font-semibold" />
+          <button onclick="checkFS('${f.id}')" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold">Kiểm tra</button>
+          <button onclick="revealFS('${f.id}')" class="px-3 py-2 rounded-xl bg-amber-100 text-amber-900 text-xs font-bold">Đáp án</button>
+        </div>
+        <div id="fsfb-${f.id}" class="hidden p-3 rounded-xl text-xs sm:text-sm font-semibold"></div>
+      </div>
+    `).join("");
+            }
+            applyCustomTextsAndEditMode();
+        }
+
+        function drawSB(id) {
+            const s = SATZBAU_12.find(x => x.id === id);
+            const p = sbState[id] || [];
+            const drop = document.getElementById(`sb-drop-${id}`);
+            const pool = document.getElementById(`sb-pool-${id}`);
+            if (!drop || !pool) return;
+            drop.innerHTML = p.length === 0 ? `<span class="text-xs text-slate-400">Bấm các từ bên dưới để ghép câu...</span>` :
+                p.map((wi, pos) => `<button onclick="sbState['${id}'].splice(${pos},1);drawSB('${id}')" class="px-3 py-1.5 rounded-lg bg-indigo-600 text-white text-xs sm:text-sm font-bold">${s.words[wi]}</button>`).join("");
+            pool.innerHTML = s.words.map((w, wi) => `<button ${p.includes(wi) ? 'disabled' : ''} onclick="sbState['${id}'].push(${wi});drawSB('${id}')" class="px-3 py-1.5 rounded-lg border text-xs sm:text-sm font-semibold ${p.includes(wi) ? 'bg-slate-100 text-slate-300 border-slate-100' : 'bg-white border-slate-300 hover:border-indigo-500'}">${w}</button>`).join("");
+        }
+
+        function checkSB(id) {
+            const s = SATZBAU_12.find(x => x.id === id);
+            const built = sbState[id].map(i => s.words[i]).join(" ");
+            const fb = document.getElementById(`sbfb-${id}`);
+            fb.classList.remove("hidden", "bg-emerald-50", "text-emerald-800", "bg-rose-50", "text-rose-800", "bg-amber-50", "text-amber-900");
+            if (built === s.ans) {
+                fb.classList.add("bg-emerald-50", "text-emerald-800");
+                fb.innerHTML = `✅ <strong>Chính xác!</strong> ${s.ans}`;
+                markDone(s.id);
+            } else {
+                fb.classList.add("bg-rose-50", "text-rose-800");
+                fb.innerHTML = `❌ <strong>Chưa đúng.</strong> Kiểm tra lại vị trí động từ (Position 2 / cuối câu).`;
+            }
+        }
+
+        function showSBAns(id) {
+            const s = SATZBAU_12.find(x => x.id === id);
+            const fb = document.getElementById(`sbfb-${id}`);
+            fb.className = "p-3 rounded-xl text-xs sm:text-sm font-semibold bg-amber-50 text-amber-900";
+            fb.innerHTML = `👀 Đáp án chuẩn: <b>${s.ans}</b>`;
+        }
+
+        function checkFS(id) {
+            const f = FEHLER_12.find(x => x.id === id);
+            const inp = document.getElementById(`fsinp-${id}`);
+            const fb = document.getElementById(`fsfb-${id}`);
+            const val = inp.value.trim();
+            if (!val) return;
+            const ok = f.ans.some(a => normNoPunct(a) === normNoPunct(val));
+            fb.classList.remove("hidden", "bg-emerald-50", "text-emerald-800", "bg-rose-50", "text-rose-800", "bg-amber-50", "text-amber-900");
+            if (ok) {
+                fb.classList.add("bg-emerald-50", "text-emerald-800");
+                fb.innerHTML = `✅ <strong>Chính xác!</strong> ${f.ans[0]}`;
+                markDone(f.id);
+            } else {
+                fb.classList.add("bg-rose-50", "text-rose-800");
+                fb.innerHTML = `❌ <strong>Chưa đúng.</strong> Gợi ý: ${f.hint}`;
+                addFehler({ id: f.id, cat: `Fehlersuche L${f.l}`, prompt: `Sửa lỗi: ${f.buggy}`, ans: f.ans, displayAns: f.ans[0], userAns: val, exp: f.hint });
+            }
+        }
+
+        function revealFS(id) {
+            const f = FEHLER_12.find(x => x.id === id);
+            document.getElementById(`fsinp-${id}`).value = f.ans[0];
+            const fb = document.getElementById(`fsfb-${id}`);
+            fb.className = "p-3 rounded-xl text-xs sm:text-sm font-semibold bg-amber-50 text-amber-900";
+            fb.innerHTML = `👀 Câu đúng: <b>${f.ans[0]}</b> — ${f.hint}`;
+        }
+
+        // ============================================================================
+        // 12. TAB 6: FEHLERBUCH
+        // ============================================================================
+        function renderFehler() {
+            const main = document.getElementById("app-main");
+            if (state.fehlerbuch.length === 0) {
+                main.innerHTML = `
+      <div class="fade-in max-w-lg mx-auto bg-white rounded-3xl p-10 border border-slate-200 text-center space-y-2">
+        <div class="text-4xl">🎉</div>
+        <h3 class="font-extrabold text-slate-900 text-lg">Sổ lỗi sai đang trống!</h3>
+        <p class="text-sm text-slate-500">Mọi câu làm sai từ Trắc nghiệm, Điền từ hoặc Sửa lỗi sẽ tự động lưu tại đây để bạn luyện lại trực tiếp.</p>
+      </div>
+    `;
+                return;
+            }
+
+            main.innerHTML = `
+    <div class="fade-in max-w-3xl mx-auto space-y-3">
+      <div class="flex items-center justify-between">
+        <span class="text-sm font-bold text-slate-600">Có <strong class="text-rose-600">${state.fehlerbuch.length}</strong> câu cần ôn lại:</span>
+        <button onclick="state.fehlerbuch=[];saveState();renderFehler();showToast('Đã xóa sổ lỗi sai!');" class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-600 hover:bg-rose-50 hover:text-rose-700">🗑️ Xóa tất cả</button>
+      </div>
+      ${state.fehlerbuch.map(f => `
+        <div class="bg-white rounded-2xl p-5 border border-rose-200 shadow-xs space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 text-xs font-bold">${f.cat}</span>
+            <button onclick="removeFehler('${f.id}');renderFehler()" class="text-xs font-bold text-slate-400 hover:text-slate-700">✕ Bỏ qua</button>
+          </div>
+          <p class="font-bold text-slate-900 text-sm sm:text-base">${f.prompt}</p>
+          <p class="text-xs text-rose-600 font-semibold">Lần trước bạn chọn/nhập: <strong>${f.userAns}</strong></p>
+          <div class="flex flex-wrap gap-2">
+            <input id="fbinp-${f.id}" type="text" placeholder="Nhập lại đáp án đúng..." onkeydown="if(event.key==='Enter') retryFehler('${f.id}')" class="flex-1 min-w-[200px] px-3.5 py-2 rounded-xl border border-slate-300 focus:border-indigo-600 outline-none text-sm font-semibold" />
+            <button onclick="retryFehler('${f.id}')" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs sm:text-sm">Kiểm tra</button>
+          </div>
+          <div id="fbmsg-${f.id}" class="hidden text-xs font-semibold"></div>
+        </div>
+      `).join("")}
+    </div>
+  `;
+        }
+
+        function retryFehler(id) {
+            const f = state.fehlerbuch.find(x => x.id === id);
+            const val = document.getElementById(`fbinp-${id}`).value.trim();
+            const msg = document.getElementById(`fbmsg-${id}`);
+            const ok = f.ans.some(a => normNoPunct(a) === normNoPunct(val));
+            if (ok) {
+                showToast("🎉 Chính xác! Đã gỡ khỏi Sổ lỗi sai.");
+                removeFehler(id);
+                renderFehler();
+            } else {
+                msg.className = "text-xs font-semibold text-rose-700";
+                msg.innerHTML = `❌ Chưa đúng. Đáp án chuẩn: <b>${f.displayAns}</b> (${f.exp})`;
+            }
+        }
+
+        // ============================================================================
+        // 13. INIT
+        // ============================================================================
+        loadState();
+        applyFontSize();
+        updateHeaderStats();
+        switchTab("wied");
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,1844 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Schritte plus Neu B1.2 – Lektion 10 Master (Werbung und Konsum)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    .fade-in {
+      animation: fadeIn 0.22s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .flag-stripe {
+      background: linear-gradient(90deg, #0f172a 33.3%, #dc2626 33.3%, #dc2626 66.6%, #eab308 66.6%);
+    }
+
+    .g-der {
+      color: #2563eb;
+      font-weight: 800;
+    }
+
+    .g-das {
+      color: #16a34a;
+      font-weight: 800;
+    }
+
+    .g-die {
+      color: #dc2626;
+      font-weight: 800;
+    }
+
+    .g-pl {
+      color: #d97706;
+      font-weight: 800;
+    }
+
+    .kw {
+      color: #dc2626;
+      font-weight: 800;
+    }
+
+    mark.ev-hl {
+      background: #fef08a;
+      color: #0f172a;
+      padding: 1px 4px;
+      border-radius: 4px;
+      font-weight: 700;
+    }
+
+    /* Flashcard 3D */
+    .perspective {
+      perspective: 1000px;
+    }
+
+    .flip-inner {
+      transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+      transform-style: preserve-3d;
+      position: relative;
+    }
+
+    .flip-inner.flipped {
+      transform: rotateY(180deg);
+    }
+
+    .flip-face {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    .flip-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Chế độ sửa chữ trực tiếp */
+    body.edit-mode [data-ekey] {
+      outline: 1.5px dashed #f59e0b;
+      outline-offset: 2px;
+      border-radius: 6px;
+      cursor: text;
+      transition: background-color 0.15s, outline-color 0.15s;
+    }
+
+    body.edit-mode [data-ekey]:hover {
+      background-color: rgba(254, 243, 199, 0.55);
+    }
+
+    body.edit-mode [data-ekey]:focus {
+      outline: 2px solid #ea580c;
+      background-color: #ffffff;
+      color: #0f172a;
+    }
+
+    /* Hiệu ứng micro đang nghe */
+    .pulse-mic {
+      animation: pulseMic 1.2s infinite;
+    }
+
+    @keyframes pulseMic {
+
+      0%,
+      100% {
+        box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.55);
+      }
+
+      50% {
+        box-shadow: 0 0 0 12px rgba(225, 29, 72, 0);
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-slate-100 text-slate-900 min-h-screen antialiased pb-24">
+
+  <!-- Sticky Header -->
+  <header class="static md:sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-xs">
+    <div class="h-1 w-full flag-stripe"></div>
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div
+          class="w-10 h-10 rounded-xl bg-gradient-to-br from-orange-600 to-rose-600 text-white font-extrabold text-xs flex items-center justify-center shrink-0">
+          B1·L10
+        </div>
+        <div>
+          <h1 class="font-extrabold text-slate-900 text-sm sm:text-base leading-tight">Schritte plus Neu B1.2 – Lektion
+            10 Master</h1>
+          <p class="text-xs text-slate-500 font-medium">Werbung und Konsum · sowohl...als auch · weder...noch · wo/was ·
+            Partizip I</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 flex-wrap">
+        <!-- Chỉnh cỡ chữ -->
+        <div class="flex items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200"
+          title="Điều chỉnh cỡ chữ">
+          <button onclick="changeFontSize(-1)"
+            class="px-2 py-1 rounded-lg bg-white hover:bg-orange-600 hover:text-white text-slate-700 font-extrabold text-xs transition">A-</button>
+          <span id="fs-label" class="text-[11px] font-bold text-slate-600 px-1">16px</span>
+          <button onclick="changeFontSize(1)"
+            class="px-2 py-1 rounded-lg bg-white hover:bg-orange-600 hover:text-white text-slate-700 font-extrabold text-xs transition">A+</button>
+        </div>
+        <!-- Sửa chữ trực tiếp -->
+        <button id="edit-mode-btn" onclick="toggleEditMode()"
+          class="px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 font-bold text-xs sm:text-sm transition">
+          ✏️ Sửa chữ
+        </button>
+        <div id="stat-pill"
+          class="px-3 py-1.5 rounded-xl bg-orange-50 text-orange-800 border border-orange-200 font-bold text-xs sm:text-sm">
+          Đã đạt: 0/62
+        </div>
+        <button onclick="openResetModal()"
+          class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-rose-50 hover:text-rose-700 text-slate-600 font-bold text-xs transition">
+          ↺ Reset
+        </button>
+      </div>
+    </div>
+
+    <!-- Banner Chế độ Sửa chữ -->
+    <div id="edit-banner" class="hidden bg-amber-50 border-t border-amber-200">
+      <div
+        class="max-w-6xl mx-auto px-4 py-2 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-amber-950">
+        <span>✏️ <strong>Đang bật Chế độ Sửa chữ:</strong> Bấm trực tiếp vào bất kỳ đoạn chữ nào (ngữ pháp, ví dụ, từ
+          vựng, câu hỏi, bài đọc) để chỉnh sửa — tự động lưu!</span>
+        <div class="flex items-center gap-2">
+          <button onclick="resetCustomTexts()"
+            class="px-3 py-1 rounded-lg bg-white hover:bg-rose-50 text-rose-700 border border-rose-200 font-bold text-xs transition">↺
+            Khôi phục chữ gốc</button>
+          <button onclick="toggleEditMode()"
+            class="px-3 py-1 rounded-lg bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs transition">✓
+            Xong</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="max-w-6xl mx-auto px-4 pb-2.5 flex flex-wrap gap-1.5">
+      <button onclick="switchTab('grammar')" data-tab="grammar"
+        class="nav-tab px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition">
+        📘 1. Ngữ pháp (Übersicht)
+      </button>
+      <button onclick="switchTab('vocab')" data-tab="vocab"
+        class="nav-tab px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition">
+        🃏 2. Từ vựng, Flashcards & Khảo từ
+      </button>
+      <button onclick="switchTab('reading')" data-tab="reading"
+        class="nav-tab px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition">
+        📖 3. Đọc hiểu 3 bài (Kolumnen & D1)
+      </button>
+      <button onclick="switchTab('ex1')" data-tab="ex1"
+        class="nav-tab px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition">
+        🎯 4. Bài tập sowohl / weder & wo / was
+      </button>
+      <button onclick="switchTab('ex2')" data-tab="ex2"
+        class="nav-tab px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition">
+        🧩 5. Partizip I, Khiếu nại & Satzbau
+      </button>
+      <button onclick="switchTab('speakAI')" data-tab="speakAI"
+        class="nav-tab px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition">
+        🎙️ 6. Nói cùng Trợ lý AI
+      </button>
+      <button onclick="switchTab('fehler')" data-tab="fehler"
+        class="nav-tab px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-1.5">
+        <span>📕 7. Sổ lỗi sai</span>
+        <span id="fb-badge" class="hidden px-1.5 py-0.5 text-[11px] rounded-full bg-rose-600 text-white">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="app-main" class="max-w-6xl mx-auto px-4 pt-5"></main>
+
+  <!-- Sticky Bottom-Right German Character Bar -->
+  <div
+    class="fixed bottom-4 right-4 z-50 flex items-center gap-1 bg-slate-900/95 backdrop-blur-md px-2.5 py-1.5 rounded-2xl shadow-xl border border-white/15">
+    <span class="text-[11px] font-bold text-slate-300 px-1 hidden sm:inline">Ký tự Đức:</span>
+    <button onmousedown="event.preventDefault()" onclick="insertChar('ä')"
+      class="w-8 h-8 rounded-lg bg-white hover:bg-orange-600 hover:text-white text-slate-900 font-extrabold text-sm transition">ä</button>
+    <button onmousedown="event.preventDefault()" onclick="insertChar('ö')"
+      class="w-8 h-8 rounded-lg bg-white hover:bg-orange-600 hover:text-white text-slate-900 font-extrabold text-sm transition">ö</button>
+    <button onmousedown="event.preventDefault()" onclick="insertChar('ü')"
+      class="w-8 h-8 rounded-lg bg-white hover:bg-orange-600 hover:text-white text-slate-900 font-extrabold text-sm transition">ü</button>
+    <button onmousedown="event.preventDefault()" onclick="insertChar('ß')"
+      class="w-8 h-8 rounded-lg bg-white hover:bg-orange-600 hover:text-white text-slate-900 font-extrabold text-sm transition">ß</button>
+    <button onmousedown="event.preventDefault()" onclick="insertChar('Ä')"
+      class="w-8 h-8 rounded-lg bg-white hover:bg-orange-600 hover:text-white text-slate-900 font-extrabold text-sm transition hidden sm:inline-flex items-center justify-center">Ä</button>
+    <button onmousedown="event.preventDefault()" onclick="insertChar('Ö')"
+      class="w-8 h-8 rounded-lg bg-white hover:bg-orange-600 hover:text-white text-slate-900 font-extrabold text-sm transition hidden sm:inline-flex items-center justify-center">Ö</button>
+    <button onmousedown="event.preventDefault()" onclick="insertChar('Ü')"
+      class="w-8 h-8 rounded-lg bg-white hover:bg-orange-600 hover:text-white text-slate-900 font-extrabold text-sm transition hidden sm:inline-flex items-center justify-center">Ü</button>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast"
+    class="fixed bottom-16 right-4 z-50 bg-slate-900 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl shadow-lg transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+  </div>
+
+  <!-- Reset Confirmation Modal -->
+  <div id="reset-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/55 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 fade-in">
+      <h3 class="text-lg font-extrabold text-slate-900 mb-2">Đặt lại toàn bộ tiến độ?</h3>
+      <p class="text-sm text-slate-600 mb-5">Mọi câu đã làm, từ vựng đã thuộc, chỉnh sửa chữ và Sổ lỗi sai sẽ được khôi
+        phục về mặc định.</p>
+      <div class="flex justify-end gap-2">
+        <button onclick="closeResetModal()"
+          class="px-4 py-2 rounded-xl text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">Hủy</button>
+        <button onclick="confirmReset()"
+          class="px-4 py-2 rounded-xl text-sm font-bold bg-rose-600 text-white hover:bg-rose-700">Xác nhận xóa</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ============================================================================
+    // 1. DATA — REDEMITTEL & 36 VOCABULARY ITEMS (B1.2 LEKTION 10)
+    // ============================================================================
+    const REDEMITTEL_B1L10 = [
+      {
+        title: "1. Khiếu nại của Khách hàng (Kunde: sich beschweren – A3)",
+        badge: "Phần A3 • Kunde",
+        items: [
+          { de: "Ich musste nun leider feststellen, dass das Kleid weder die richtige Farbe noch die richtige Größe hat.", vi: "Giờ tôi rất tiếc phải phát hiện ra rằng chiếc váy không đúng màu mà cũng chẳng đúng cỡ." },
+          { de: "Ich bin wirklich sehr verärgert / enttäuscht. Das geht doch nicht!", vi: "Tôi thực sự rất bực mình / thất vọng. Thế này thì không chấp nhận được!" },
+          { de: "Es war abgemacht / vereinbart, dass Sie sowohl das Bad renovieren als auch die Wände streichen.", vi: "Đã thỏa thuận rằng anh sẽ vừa sửa phòng tắm vừa sơn tường mà." },
+          { de: "Dazu möchte ich aber noch anmerken, dass ... / Das Hauptproblem war, ... / Das kann man doch nicht machen.", vi: "Về việc này tôi muốn lưu ý thêm rằng... / Vấn đề chính là... / Không thể làm vậy được." }
+        ]
+      },
+      {
+        title: "2. Phản hồi & Xử lý của Người bán (Verkäufer reagieren – A3)",
+        badge: "Phần A3 • Verkäufer",
+        items: [
+          { de: "Ich kann verstehen, dass Sie enttäuscht / verärgert sind.", vi: "Tôi hoàn toàn hiểu rằng quý khách đang thất vọng / bực mình." },
+          { de: "Ach, wirklich? Das ist wirklich sehr ärgerlich. Ich werde mich sofort persönlich darum kümmern.", vi: "Ồ, thật vậy sao? Chuyện này thực sự rất phiền toái. Tôi sẽ trực tiếp xử lý ngay lập tức." },
+          { de: "Selbstverständlich, das ist überhaupt kein Problem.", vi: "Tất nhiên rồi, hoàn toàn không có vấn đề gì ạ." },
+          { de: "Oh, das tut mir leid. Da sehe ich leider nur eine Möglichkeit: ...", vi: "Ồ, tôi rất xin lỗi. Trong trường hợp này tiếc là tôi chỉ thấy một cách duy nhất: ..." }
+        ]
+      },
+      {
+        title: "3. Kể sự cố ngượng ngùng & Phản hồi (Pannen & Missgeschicke – B3)",
+        badge: "Phần B3",
+        items: [
+          { de: "Mir ist mal etwas richtig Peinliches passiert: Ich habe mal eine Nachricht abgeschickt, die für jemand anderen war.", vi: "Tôi từng gặp chuyện siêu xấu hổ: tôi từng gửi nhầm một tin nhắn dành cho người khác." },
+          { de: "Es gibt so Tage, an denen geht alles schief, was schiefgehen kann.", vi: "Có những ngày mà mọi chuyện có thể hỏng thì đều hỏng hết." },
+          { de: "Oje, wie peinlich! Das kenne ich. Das ist mir auch schon passiert.", vi: "Ôi trời, xấu hổ quá! Tôi hiểu mà. Tôi cũng từng bị như vậy rồi." },
+          { de: "Da hast du später bestimmt noch oft darüber gelacht, oder?", vi: "Chắc sau này nghĩ lại bạn vẫn cười mãi phải không?" }
+        ]
+      },
+      {
+        title: "4. Giới thiệu sản phẩm độc đáo & Quảng cáo (C2c & D3)",
+        badge: "Phần C2c & D3",
+        items: [
+          { de: "Unser kochender Kühlschrank ist einfach super! Er kann sowohl kühlen als auch kochen.", vi: "Chiếc tủ lạnh biết nấu ăn của chúng tôi thật tuyệt vời! Nó vừa làm lạnh vừa nấu ăn được." },
+          { de: "Stellen Sie sich nur vor, er kann nicht nur kochen, sondern auch selbstständig im Online-Supermarkt bestellen!", vi: "Hãy thử tưởng tượng xem, nó không chỉ nấu ăn mà còn tự đặt hàng ở siêu thị trực tuyến!" },
+          { de: "Damit können Sie sowohl Zeit als auch Geld sparen. Und das Beste kommt noch!", vi: "Nhờ nó bạn có thể tiết kiệm cả thời gian lẫn tiền bạc. Và điều tuyệt nhất vẫn còn ở phía sau!" },
+          { de: "Unglaublich! / Wahnsinn! Ach, wirklich? Das ist ja nicht zu glauben.", vi: "Không thể tin được! / Đỉnh thật! Ồ thật sao? Thật khó tin quá!" }
+        ]
+      }
+    ];
+
+    const VOCAB_B1L10 = [
+      // Nhóm 1: Quảng cáo, Khiếu nại & Bảo hành (12)
+      { cat: "ad", art: "die", w: "Werbung", pl: "Werbungen", vi: "quảng cáo (Radiowerbung)" },
+      { cat: "ad", art: "der", w: "Konsum", pl: "—", vi: "sự tiêu dùng" },
+      { cat: "ad", art: "der", w: "Schadensersatz", pl: "—", vi: "tiền bồi thường thiệt hại" },
+      { cat: "ad", art: "die", w: "Entschädigung", pl: "Entschädigungen", vi: "khoản đền bù" },
+      { cat: "ad", art: "der", w: "Hautausschlag", pl: "Hautausschläge", vi: "chứng phát ban ngoài da" },
+      { cat: "ad", art: "die", w: "Garantie", pl: "Garantien", vi: "chế độ bảo hành (Garantiebedingungen)" },
+      { cat: "ad", art: "die", w: "Verpackung", pl: "Verpackungen", vi: "bao bì / vỏ hộp đóng gói" },
+      { cat: "ad", art: "der", w: "Umtausch", pl: "—", vi: "việc đổi hàng" },
+      { cat: "ad", art: "die", w: "Lieferung", pl: "Lieferungen", vi: "đơn giao hàng" },
+      { cat: "ad", art: "die", w: "Überprüfung", pl: "Überprüfungen", vi: "sự kiểm tra (kỹ thuật)" },
+      { cat: "ad", art: "die", w: "Panne", pl: "Pannen", vi: "sự cố / trục trặc" },
+      { cat: "ad", art: "das", w: "Missgeschick", pl: "Missgeschicke", vi: "chuyện xui xẻo / lỡ tay" },
+
+      // Nhóm 2: Crowdsourcing, Sản phẩm & Câu chuyện bàn chải (12)
+      { cat: "prod", art: "die", w: "Marktforschung", pl: "—", vi: "nghiên cứu thị trường" },
+      { cat: "prod", art: "der", w: "Verbraucher", pl: "Verbraucher", vi: "người tiêu dùng (Verbrauchertest)" },
+      { cat: "prod", art: "die", w: "Mischung", pl: "Mischungen", vi: "hỗn hợp (Nussmischung)" },
+      { cat: "prod", art: "das", w: "Gewürz", pl: "Gewürze", vi: "gia vị (Zimt, Ingwer, Vanille)" },
+      { cat: "prod", art: "die", w: "Zutat", pl: "Zutaten", vi: "nguyên liệu / thành phần" },
+      { cat: "prod", art: "die", w: "Zahnbürste", pl: "Zahnbürsten", vi: "bàn chải đánh răng" },
+      { cat: "prod", art: "der", w: "Schalter", pl: "Schalter", vi: "công tắc (bật/tắt)" },
+      { cat: "prod", art: "der", w: "Schraubenzieher", pl: "Schraubenzieher", vi: "tuốc-nơ-vít" },
+      { cat: "prod", art: "das", w: "Pflaster", pl: "Pflaster", vi: "băng keo cá nhân" },
+      { cat: "prod", art: "die", w: "Baugrube", pl: "Baugruben", vi: "hố công trình đào đường" },
+      { cat: "prod", art: "das", w: "Fahrzeug", pl: "Fahrzeuge", vi: "phương tiện xe cộ" },
+      { cat: "prod", art: "die", w: "Schlange", pl: "Schlangen", vi: "hàng người xếp hàng" },
+
+      // Nhóm 3: Động từ & Partizip I đặc trưng Lektion 10 (12)
+      { cat: "verb", art: "—", w: "veröffentlichen", pl: "hat veröffentlicht", vi: "đăng tải / công bố công khai" },
+      { cat: "verb", art: "—", w: "sich wehren", pl: "hat sich gewehrt", vi: "tự vệ / đấu tranh chống lại" },
+      { cat: "verb", art: "—", w: "beeinflussen", pl: "hat beeinflusst", vi: "ảnh hưởng / tác động" },
+      { cat: "verb", art: "—", w: "sich beschweren", pl: "hat sich beschwert", vi: "khiếu nại / phàn nàn" },
+      { cat: "verb", art: "—", w: "abstimmen", pl: "über + Akk.", vi: "bỏ phiếu / bình chọn" },
+      { cat: "verb", art: "—", w: "schiefgehen", pl: "ist schiefgegangen", vi: "hỏng bét / gặp trục trặc" },
+      { cat: "verb", art: "—", w: "wohltuend", pl: "Partizip I (wohltun)", vi: "dễ chịu / có lợi cho sức khỏe" },
+      { cat: "verb", art: "—", w: "hupend", pl: "Partizip I (hupen)", vi: "đang bấm còi" },
+      { cat: "verb", art: "—", w: "leuchtend", pl: "Partizip I (leuchten)", vi: "đang phát sáng" },
+      { cat: "verb", art: "—", w: "duftend", pl: "Partizip I (duften)", vi: "đang tỏa hương thơm" },
+      { cat: "verb", art: "—", w: "schrumpfend", pl: "Partizip I (schrumpfen)", vi: "đang thu nhỏ lại" },
+      { cat: "verb", art: "—", w: "korrigierend", pl: "Partizip I (korrigieren)", vi: "đang sửa lỗi" }
+    ];
+
+    // ============================================================================
+    // 2. READING DATA — 3 ORIGINAL TEXTS FROM LEKTION 10 (12 QUESTIONS)
+    // ============================================================================
+    const READING_TEXTS = [
+      {
+        id: "rd1",
+        title: "Bài đọc 1 (Ellas Kolumne – Trang 2): Der strahlende Sieger",
+        text: "Philipp K. (28) hatte ziemlich viel Stress in letzter Zeit. Zuerst bekam er allergischen Hautausschlag, weil er einen „Wellness-Tee“ getrunken hatte. Seine Erfahrung postete er im Internet und bekam deshalb Probleme mit seinem sozialen Netzwerk. Zuletzt lag auch noch Post vom Rechtsanwalt im Briefkasten. Die Teefirma wollte ihm verbieten, von dem Erlebnis öffentlich zu berichten. Da reichte es K. Er kam mit dem Tee zum „Stadt-Kurier“ und wir machten einen Live-Allergie-Test in der Redaktion. Als wir der Firma das Ergebnis zeigten, nahm sie den Tee vom Markt, entschuldigte sich bei K. und zahlte ihm 500 Euro Entschädigung. Die Antwort des strahlenden Siegers: „Wer sich nicht wehrt, lebt verkehrt.“",
+        qs: [
+          { id: "r1_1", q: "1. Die Teefirma hat der Zeitung den Live-Allergie-Test verboten.", opts: ["Richtig", "Falsch"], ans: 1, ev: "Die Teefirma wollte ihm verbieten, von dem Erlebnis öffentlich zu berichten. ... wir machten einen Live-Allergie-Test in der Redaktion.", exp: "Sai (Falsch)! Công ty trà muốn cấm Philipp đăng chuyện công khai, còn tờ báo vẫn thực hiện bài test dị ứng trực tiếp." },
+          { id: "r1_2", q: "2. Die Firma verkauft den Tee nach dem Test nicht mehr.", opts: ["Richtig", "Falsch"], ans: 0, ev: "Als wir der Firma das Ergebnis zeigten, nahm sie den Tee vom Markt", exp: "Đúng (Richtig)! 'vom Markt nehmen' = rút sản phẩm khỏi thị trường (không bán nữa)." },
+          { id: "r1_3", q: "3. Philipp König musste 500 Euro Schadensersatz an die Teefirma zahlen.", opts: ["Richtig", "Falsch"], ans: 1, ev: "entschuldigte sich bei K. und zahlte ihm 500 Euro Entschädigung.", exp: "Sai (Falsch)! Ngược lại: chính công ty trà phải xin lỗi và trả 500 Euro bồi thường cho Philipp." },
+          { id: "r1_4", q: "4. Philipp König meint: Wenn man ungerecht behandelt wird, muss man etwas dagegen tun.", opts: ["Richtig", "Falsch"], ans: 0, ev: "Die Antwort des strahlenden Siegers: „Wer sich nicht wehrt, lebt verkehrt.“", exp: "Đúng (Richtig)! Câu 'Wer sich nicht wehrt, lebt verkehrt' có nghĩa là ai không biết tự đấu tranh bảo vệ mình là sống sai lầm." }
+        ]
+      },
+      {
+        id: "rd2",
+        title: "Bài đọc 2 (Phần D1 – Crowdsourcing): Mit der Hilfe von vielen (Nuss-Werk)",
+        text: "Bei Crowdsourcing helfen viele Kunden freiwillig im Internet bei der Entwicklung neuer Produkte mit. Ein gutes Beispiel ist die Firma „Nuss-Werk“ in Bremerhaven. Zunächst hat das Unternehmen seine Kunden im Internet dazu eingeladen, eine neue Nussmischung zu erfinden. Auf der Internetseite haben über 2000 Kunden ihre Lieblingsmischung zusammengestellt. Hinterher konnte online über die 50 am häufigsten genannten Ideen abgestimmt werden. Schließlich probierte eine Jury die drei besten Snacks und wählte die Nussmischung, die produziert werden sollte. Auch den Namen für das neue Produkt haben die Kunden entwickelt. Als Dank bekam ein Teilnehmer wie Fred ein Paket mit dem neuen Nuss-Snack — bezahlt werden die freiwilligen Helfer in der Regel aber nicht. Für die Unternehmen ist Crowdsourcing mit vielen Vorteilen verbunden: Sie sparen einerseits Kosten für die Marktforschung, andererseits auch Kosten für Verbrauchertests und Werbung.",
+        qs: [
+          { id: "r2_1", q: "5. Die Firma Nuss-Werk hat ihre Kunden per Brief eingeladen, eine neue Nussmischung zu erfinden.", opts: ["Richtig", "Falsch"], ans: 1, ev: "Zunächst hat das Unternehmen seine Kunden im Internet dazu eingeladen", exp: "Sai (Falsch)! Công ty mời khách hàng trên Internet (im Internet), không phải qua thư giấy." },
+          { id: "r2_2", q: "6. Über die 50 beliebtesten Ideen konnte online abgestimmt werden.", opts: ["Richtig", "Falsch"], ans: 0, ev: "Hinterher konnte online über die 50 am häufigsten genannten Ideen abgestimmt werden.", exp: "Đúng (Richtig)! Mọi người bình chọn trực tuyến (online) cho 50 ý tưởng được nhắc đến nhiều nhất." },
+          { id: "r2_3", q: "7. Crowdsourcing hat für Unternehmen viele Vorteile, weil sie Kosten für Marktforschung und Werbung sparen.", opts: ["Richtig", "Falsch"], ans: 0, ev: "Für die Unternehmen ist Crowdsourcing mit vielen Vorteilen verbunden: Sie sparen einerseits Kosten für die Marktforschung, andererseits auch Kosten für Verbrauchertests und Werbung.", exp: "Đúng (Richtig)! Doanh nghiệp tiết kiệm được nhiều chi phí nghiên cứu thị trường, thử nghiệm và quảng cáo." },
+          { id: "r2_4", q: "8. Die freiwilligen Verbraucher werden für ihre Ideen normalerweise gut bezahlt.", opts: ["Richtig", "Falsch"], ans: 1, ev: "bezahlt werden die freiwilligen Helfer in der Regel aber nicht.", exp: "Sai (Falsch)! Người tiêu dùng tình nguyện thường không được trả tiền (chỉ nhận quà nhỏ như gói hạt)." }
+        ]
+      },
+      {
+        id: "rd3",
+        title: "Bài đọc 3 (Phần E1 – Kolumne von Axel Hacke): Die sprechende Zahnbürste",
+        text: "Paola hat neulich für ihren Sohn Luis eine sprechende Zahnbürste gekauft, weil Luis oft nicht Zähne putzen wollte. Wenn Luis sich damit die Zähne putzte, sagte die Zahnbürste mit roboterhafter Stimme drei Minuten lang: „Weitermachen!“ Das funktionierte gut. Aber eines Nachts um drei Uhr wachte der Vater (Ich-Erzähler) auf, weil er aus dem Bad ein leises, metallisches „Weitermachen!“ hörte. Die Zahnbürste war vom Waschbecken gefallen und sprach ununterbrochen weiter. Es gab keinen Schalter zum Ausknipsen. Auch unter drei Handtüchern war das Metallstimmchen noch zu hören. Er versuchte mit einem Messer, die winzige Schraube am Batteriefach zu lösen, aber er rutschte ab und schnitt sich in den Finger. Hysterisch warf er schließlich die Zahnbürste aus dem Wohnzimmerfenster direkt in eine tiefe Kanalbaugrube vor dem Haus. Kurz darauf kam ein Betrunkener vorbei, hörte das „Weitermachen!“ aus der Grube und dachte erschrocken, jemand sei hinuntergefallen. Als der Vater rief, es sei nur eine defekte Zahnbürste, schüttelte der Mann den Kopf und murmelte entsetzt, er höre jetzt schon Zahnbürsten aus der Tiefe zu ihm sprechen.",
+        qs: [
+          { id: "r3_1", q: "9. Warum hat Paola die sprechende Zahnbürste gekauft?", opts: ["Weil sie selbst nachts Musik hören wollte.", "Damit ihr Sohn Luis motiviert ist, drei Minuten lang Zähne zu putzen."], ans: 1, ev: "weil Luis oft nicht Zähne putzen wollte. ... sagte die Zahnbürste mit roboterhafter Stimme drei Minuten lang: „Weitermachen!“", exp: "Paola mua để động viên cậu con trai Luis đánh răng đủ 3 phút." },
+          { id: "r3_2", q: "10. Warum holte der Erzähler mitten in der Nacht ein Messer?", opts: ["Um die kleine Schraube am Batteriefach zu öffnen und die Batterie herauszunehmen.", "Um die Zahnbürste in zwei Teile zu schneiden."], ans: 0, ev: "Er versuchte mit einem Messer, die winzige Schraube am Batteriefach zu lösen", exp: "Vì các tuốc-nơ-vít đều quá lớn nên anh dùng dao mở con ốc nhỏ ở nắp pin (và bị đứt tay)." },
+          { id: "r3_3", q: "11. Was hat der Erzähler am Ende mit der Zahnbürste gemacht?", opts: ["Er hat sie im Schrank versteckt.", "Er hat sie aus dem Fenster in eine tiefe Baugrube geworfen."], ans: 1, ev: "warf er schließlich die Zahnbürste aus dem Wohnzimmerfenster direkt in eine tiefe Kanalbaugrube vor dem Haus.", exp: "Quá hoảng loạn và mất ngủ, anh ném luôn bàn chải qua cửa sổ xuống hố công trình trước nhà." },
+          { id: "r3_4", q: "12. Wie reagierte der Betrunkene, als er die Stimme aus der Baugrube hörte?", opts: ["Er dachte erst, jemand sei hineingefallen, und war dann schockiert, sprechende Zahnbürsten zu hören.", "Er sprang sofort in die Grube, um die Zahnbürste zu retten."], ans: 0, ev: "dachte erschrocken, jemand sei hinuntergefallen. ... schüttelte der Mann den Kopf und murmelte entsetzt, er höre jetzt schon Zahnbürsten aus der Tiefe zu ihm sprechen.", exp: "Ông ta tưởng có ai rơi xuống hố, rồi sau đó lại hoảng hốt vì tưởng mình say đến mức nghe bàn chải nói chuyện." }
+        ]
+      }
+    ];
+
+    // ============================================================================
+    // 3. EXERCISES TAB 4: SOWOHL...ALS AUCH / WEDER...NOCH & WO / WAS (22 CÂU)
+    // ============================================================================
+    const EX1_MCQ = [
+      { id: "e1_m1", grp: "sowohl...als auch", q: "1. (A1) Der Tee soll ___ lecker schmecken ___ gute Laune machen.", opts: ["weder / noch", "sowohl / als auch", "sowohl / noch", "nicht / als auch"], ans: 1, exp: "Quảng cáo liệt kê 2 đặc điểm tích cực (vừa ngon vừa tạo tâm trạng tốt) → sowohl ... als auch." },
+      { id: "e1_m2", grp: "weder...noch", q: "2. (A1) Ella meint, dass der Tee ___ lecker ist ___ gute Laune macht.", opts: ["sowohl / als auch", "weder / als auch", "weder / noch", "nicht / noch"], ans: 2, exp: "Phủ định cả 2 đặc điểm (không ngon mà cũng chẳng vui) → weder ... noch." },
+      { id: "e1_m3", grp: "sowohl...als auch", q: "3. (A1) Philipp K. bekommt ___ Probleme mit seinem Netzwerk ___ Post vom Rechtsanwalt.", opts: ["sowohl / als auch", "weder / noch", "entweder / oder", "nicht / sondern"], ans: 0, exp: "Gặp cả 2 chuyện cùng lúc (vừa rắc rối với mạng xã hội vừa nhận thư luật sư) → sowohl ... als auch." },
+      { id: "e1_m4", grp: "weder...noch", q: "4. (A1) Er darf das Foto ___ im Internet ___ sonst irgendwo veröffentlichen.", opts: ["sowohl / als auch", "weder / noch", "nicht / noch", "weder / oder"], ans: 1, exp: "Cấm đăng ở cả 2 nơi (không trên mạng cũng không ở bất cứ đâu) → weder ... noch." },
+      { id: "e1_m5", grp: "weder...noch (Bẫy)", q: "5. (A1b) Der Fitnessriegel hat kein Zucker und kein Fett. Viết lại đúng là:", opts: ["Er hat weder keinen Zucker noch kein Fett.", "Er hat weder Zucker noch Fett.", "Er hat nicht weder Zucker noch Fett.", "Er hat sowohl Zucker noch Fett."], ans: 1, exp: "Tuyệt đối KHÔNG dùng phủ định kép 'kein/nicht' khi đã dùng 'weder ... noch'!" },
+      { id: "e1_m6", grp: "A2b (Khiếu nại)", q: "6. (A2b) Tja, das ist ja das Dumme: Wir haben ___ die Verpackung ___ die Rechnung weggeworfen.", opts: ["weder / noch", "sowohl / als auch", "weder / als auch", "nicht / sondern"], ans: 1, exp: "Họ đã vứt đi CẢ bao bì LẪN hóa đơn (2 hành động đều đã xảy ra) → sowohl ... als auch." },
+      { id: "e1_m7", grp: "A2b (Bảo hành)", q: "7. (A2b) Wenn es am Gerät liegt, müssen Sie natürlich ___ für die Überprüfung ___ für die Reparatur bezahlen.", opts: ["sowohl / als auch", "weder / noch", "nicht / noch", "zwar / aber"], ans: 1, exp: "Nếu lỗi do máy, khách hàng KHÔNG phải trả tiền kiểm tra CŨNG KHÔNG phải trả tiền sửa → weder ... noch." },
+      { id: "e1_m8", grp: "Relativsatz wo", q: "8. (B1) Warum fahre ich immer genau dort, ___ der Stau am schlimmsten ist?", opts: ["was", "wo", "das", "die"], ans: 1, exp: "Sau trạng từ chỉ nơi chốn 'dort' → bắt buộc dùng 'wo'." },
+      { id: "e1_m9", grp: "Relativsatz was", q: "9. (B1) Das, ___ du suchst, findest du immer dort, ___ du zuletzt nachschaust.", opts: ["wo / was", "das / wo", "was / wo", "was / was"], ans: 2, exp: "Sau đại từ chỉ định 'Das' dùng 'was'; sau 'dort' dùng 'wo'." },
+      { id: "e1_m10", grp: "Relativsatz was", q: "10. (B2b) Es gibt so Tage, an denen geht alles schief, ___ schiefgehen kann.", opts: ["das", "wo", "was", "welches"], ans: 2, exp: "Sau đại từ bất định 'alles' bắt buộc dùng 'was'." },
+      { id: "e1_m11", grp: "Relativsatz was", q: "11. (B2b) Das ist etwas, ___ ich noch nie verstanden habe.", opts: ["das", "wo", "was", "es"], ans: 2, exp: "Sau đại từ bất định 'etwas' bắt buộc dùng 'was'." },
+      { id: "e1_m12", grp: "Relativsatz wo", q: "12. (B2b) Dass wir uns ausgerechnet dort anstellen, ___ es am langsamsten geht!", opts: ["was", "wo", "das", "wie"], ans: 1, exp: "Sau 'dort' (chỉ vị trí xếp hàng) → dùng 'wo'." }
+    ];
+
+    const EX1_FILL = [
+      { id: "e1_f1", prompt: "1. (A1b) Der Wellness-Tee ist ___ (vừa) lecker als auch gesund.", ans: ["sowohl"], hint: "sowohl ... als auch" },
+      { id: "e1_f2", prompt: "2. (A2b) Beim Auspacken musste ich feststellen, dass das Kleid weder die richtige Farbe ___ (cũng không) die richtige Größe hat.", ans: ["noch"], hint: "weder ... noch" },
+      { id: "e1_f3", prompt: "3. (A2b) Bei meinem letzten Handy hatte ich sowohl auf das Gerät ___ ___ (lẫn) auf den Akku zwei Jahre Garantie.", ans: ["als auch"], hint: "sowohl ... als auch" },
+      { id: "e1_f4", prompt: "4. (A2b) Es war abgemacht, dass Sie sowohl das Bad renovieren ___ ___ (lẫn) die Wände streichen.", ans: ["als auch"], hint: "als auch" },
+      { id: "e1_f5", prompt: "5. (B2b) Na, am besten da, ___ (nơi mà) du ihn immer hinlegst.", ans: ["wo"], hint: "Sau 'da' → wo" },
+      { id: "e1_f6", prompt: "6. (B2b) Sag mal, gibt's sonst noch etwas, ___ (mà) wir brauchen?", ans: ["was"], hint: "Sau 'etwas' → was" },
+      { id: "e1_f7", prompt: "7. (B2b) Ist das alles, ___ (mà) dir dazu einfällt?", ans: ["was"], hint: "Sau 'alles' → was" },
+      { id: "e1_f8", prompt: "8. (B2b) Es gibt nichts, ___ (mà) ich richtig mache.", ans: ["was"], hint: "Sau 'nichts' → was" },
+      { id: "e1_f9", prompt: "9. (B2b) Warum dauert eigentlich alles, ___ (mà) man noch schnell erledigen möchte, länger?", ans: ["was"], hint: "Sau 'alles' → was" },
+      { id: "e1_f10", prompt: "10. (Übersicht) Überall, ___ (nơi mà) ich bin, gibt es Werbung.", ans: ["wo"], hint: "Sau 'überall' → wo" }
+    ];
+
+    // ============================================================================
+    // 4. EXERCISES TAB 5: PARTIZIP I, A3 KUNDE/VERKÄUFER & SATZBAU (28 CÂU)
+    // ============================================================================
+    const EX2_MCQ = [
+      { id: "e2_m1", grp: "Partizip I (C1)", q: "1. (C1) Ein Tee, der wohltut, ist ein ___ Tee.", opts: ["wohltuende", "wohltuender", "wohltuendes", "wohltuend"], ans: 1, exp: "Nominativ + Maskulin + mạo từ không xác định 'ein' → đuôi -er: ein wohltuender Tee." },
+      { id: "e2_m2", grp: "Partizip I (C1)", q: "2. (C1) Ein Fahrzeug, das hupt, ist ein ___ Fahrzeug.", opts: ["hupende", "hupender", "hupendes", "hupenden"], ans: 2, exp: "Nominativ + Neutrum + 'ein' → đuôi -es: ein hupendes Fahrzeug." },
+      { id: "e2_m3", grp: "Partizip I (C1)", q: "3. (C1) Eine Puppe, die spricht, ist eine ___ Puppe.", opts: ["sprechende", "sprechender", "sprechendes", "sprechenden"], ans: 0, exp: "Nominativ + Feminin + 'eine' → đuôi -e: eine sprechende Puppe." },
+      { id: "e2_m4", grp: "Partizip I (C1)", q: "4. (C1) Schuhe, die leuchten, sind ___ Schuhe. (Nullartikel Plural)", opts: ["leuchtenden", "leuchtender", "leuchtende", "leuchtend"], ans: 2, exp: "Nominativ Plural KHÔNG có mạo từ (Nullartikel) → đuôi -e: leuchtende Schuhe." },
+      { id: "e2_m5", grp: "Partizip I (C1)", q: "5. (C1) Die Schuhe, die leuchten, sind die ___ Schuhe. (có 'die')", opts: ["leuchtende", "leuchtenden", "leuchtender", "leuchtend"], ans: 1, exp: "Nominativ Plural CÓ mạo từ xác định 'die' → đuôi -en: die leuchtenden Schuhe." },
+      { id: "e2_m6", grp: "Partizip I (Übersicht)", q: "6. Mir gefallen am Morgen meine ___ Kinder. (lachen)", opts: ["lachende", "lachenden", "lachender", "lachend"], ans: 1, exp: "Plural sau đại từ sở hữu 'meine' → đuôi -en: meine lachenden Kinder." },
+      { id: "e2_m7", grp: "Partizip I (Übersicht)", q: "7. Mir gefällt am Morgen der ___ Kaffee. (duften)", opts: ["duftender", "duftende", "duftenden", "duftend"], ans: 1, exp: "Nominativ Maskulin sau 'der' → đuôi -e: der duftende Kaffee." },
+      { id: "e2_m8", grp: "Partizip I (Übersicht)", q: "8. Aber der ___ Wecker gefällt mir überhaupt nicht! (klingeln)", opts: ["klingelnde", "klingelnder", "klingelnden", "klingelnd"], ans: 0, exp: "klingeln + d = klingelnd + đuôi -e (sau 'der') → der klingelnde Wecker." },
+      { id: "e2_m9", grp: "Partizip I (C2)", q: "9. (C2) Ein Kühlschrank, der kocht, ist der ___ Kühlschrank.", opts: ["gekochte", "kochende", "kochender", "kochend"], ans: 1, exp: "Tủ lạnh ĐANG tự nấu ăn (chủ động) + sau 'der' → der kochende Kühlschrank." },
+      { id: "e2_m10", grp: "A3 (Kunde vs. Verkäufer)", q: "10. (A3) Wer sagt: „Ich kann verstehen, dass Sie enttäuscht sind.“?", opts: ["Der Kunde / Die Kundin", "Der Verkäufer / Die Verkäuferin"], ans: 1, exp: "Câu thể hiện sự thông cảm với khách hàng → Verkäufer/in." },
+      { id: "e2_m11", grp: "A3 (Kunde vs. Verkäufer)", q: "11. (A3) Wer sagt: „Ich musste nun leider feststellen, dass ...“?", opts: ["Der Kunde / Die Kundin", "Der Verkäufer / Die Verkäuferin"], ans: 0, exp: "Câu mở đầu khiếu nại sản phẩm/dịch vụ → Kunde/Kundin." },
+      { id: "e2_m12", grp: "A3 (Kunde vs. Verkäufer)", q: "12. (A3) Wer sagt: „Ich werde mich sofort persönlich darum kümmern.“?", opts: ["Der Kunde / Die Kundin", "Der Verkäufer / Die Verkäuferin"], ans: 1, exp: "Lời hứa trực tiếp xử lý vấn đề ngay lập tức → Verkäufer/in." }
+    ];
+
+    const EX2_FILL = [
+      { id: "e2_f1", prompt: "1. (Übersicht) Mir gefällt am Morgen der ___ (duften) Kaffee.", ans: ["duftende"], hint: "der + duftend + -e" },
+      { id: "e2_f2", prompt: "2. (Übersicht) Mir gefällt die ___ (aufgehen) Sonne.", ans: ["aufgehende"], hint: "die + aufgehend + -e" },
+      { id: "e2_f3", prompt: "3. (Übersicht) Mir gefällt ein fit ___ (machen) Frühstück.", ans: ["machendes"], hint: "das Frühstück (Nom Neut, ein) → machendes" },
+      { id: "e2_f4", prompt: "4. (Übersicht) Aber der ___ (klingeln) Wecker gefällt mir überhaupt nicht.", ans: ["klingelnde"], hint: "klingeln + d + -e → klingelnde" },
+      { id: "e2_f5", prompt: "5. (C1) Der ___ (wohltun) Tee hilft gegen Stress.", ans: ["wohltuende"], hint: "ngoại lệ tun → tuend → der wohltuende Tee" },
+      { id: "e2_f6", prompt: "6. (C1) Das ___ (hupen) Fahrzeug stört die Nachbarn.", ans: ["hupende"], hint: "das + hupend + -e" },
+      { id: "e2_f7", prompt: "7. (C2) Der ___ (kochen) Kühlschrank kennt alle Rezepte der Welt.", ans: ["kochende"], hint: "der + kochend + -e" },
+      { id: "e2_f8", prompt: "8. (C2) Ein ___ (schrumpfen) Auto findet immer einen Parkplatz!", ans: ["schrumpfendes"], hint: "das Auto (ein) → schrumpfendes" },
+      { id: "e2_f9", prompt: "9. (C2) Ein ___ (korrigieren) Bleistift macht keine Fehler.", ans: ["korrigierender"], hint: "der Bleistift (ein) → korrigierender" },
+      { id: "e2_f10", prompt: "10. (E1) Paola hat eine ___ (sprechen) Zahnbürste gekauft.", ans: ["sprechende"], hint: "Akkusativ Feminin (eine) → sprechende" }
+    ];
+
+    const SATZBAU_B1L10 = [
+      { id: "sb1", words: ["Der", "Tee", "soll", "sowohl", "lecker", "schmecken", "als", "auch", "gute", "Laune", "machen."], ans: "Der Tee soll sowohl lecker schmecken als auch gute Laune machen." },
+      { id: "sb2", words: ["Ella", "meint,", "dass", "der", "Tee", "weder", "lecker", "ist", "noch", "gute", "Laune", "macht."], ans: "Ella meint, dass der Tee weder lecker ist noch gute Laune macht." },
+      { id: "sb3", words: ["Warum", "fahre", "ich", "immer", "dort,", "wo", "der", "Stau", "am", "schlimmsten", "ist?"], ans: "Warum fahre ich immer dort, wo der Stau am schlimmsten ist?" },
+      { id: "sb4", words: ["Das,", "was", "du", "suchst,", "findest", "du", "immer", "zuletzt."], ans: "Das, was du suchst, findest du immer zuletzt." },
+      { id: "sb5", words: ["Unser", "kochender", "Kühlschrank", "kann", "sowohl", "kühlen", "als", "auch", "kochen."], ans: "Unser kochender Kühlschrank kann sowohl kühlen als auch kochen." },
+      { id: "sb6", words: ["Ich", "kann", "verstehen,", "dass", "Sie", "sehr", "verärgert", "sind."], ans: "Ich kann verstehen, dass Sie sehr verärgert sind." }
+    ];
+
+    // ============================================================================
+    // 5. STATE & PERSISTENCE
+    // ============================================================================
+    const STORAGE_KEY = "schritte_b1_2_lektion10_master_v1";
+
+    let state = {
+      doneIds: {},
+      vocabKnown: {},
+      readAns: {},
+      readGraded: { rd1: false, rd2: false, rd3: false },
+      fehlerbuch: [],
+      customTexts: {},
+      fontSize: 16
+    };
+
+    let activeTab = "grammar";
+    let vocabSub = "list"; // list | fc | quiz
+    let vocabFilter = "all";
+    let fcOrder = VOCAB_B1L10.map((_, i) => i);
+    let fcIdx = 0;
+    let fcUnknownOnly = false;
+    let vqMode = "vi2de"; // vi2de | art | type
+    let vqScore = 0, vqStreak = 0, vqCurr = null, vqOpts = [];
+    let ex1Sub = "mcq";
+    let ex2Sub = "mcq";
+    let editMode = false;
+    const sbState = {};
+    let lastFocused = null;
+
+    document.addEventListener("focusin", (e) => {
+      if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA" || e.target.isContentEditable)) {
+        lastFocused = e.target;
+      }
+    });
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) state = { ...state, ...JSON.parse(raw) };
+      } catch (e) { }
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) { }
+      updateHeaderStats();
+    }
+
+    function markDone(id) { state.doneIds[id] = true; saveState(); }
+
+    function addFehler(item) {
+      const idx = state.fehlerbuch.findIndex(f => f.id === item.id);
+      if (idx >= 0) state.fehlerbuch[idx] = item;
+      else state.fehlerbuch.unshift(item);
+      saveState();
+    }
+
+    function removeFehler(id) {
+      state.fehlerbuch = state.fehlerbuch.filter(f => f.id !== id);
+      saveState();
+    }
+
+    function norm(s) { return (s || "").trim().replace(/\s+/g, " ").toLowerCase(); }
+    function normNoPunct(s) { return (s || "").trim().replace(/[.!?]+$/, "").replace(/\s+/g, " ").toLowerCase(); }
+
+    function updateHeaderStats() {
+      // 12 (Reading) + 22 (Ex1) + 22 (Ex2) + 6 (SB) = 62
+      const done = Object.keys(state.doneIds).length;
+      document.getElementById("stat-pill").textContent = `Đã đạt: ${done}/62`;
+      const b = document.getElementById("fb-badge");
+      if (state.fehlerbuch.length > 0) {
+        b.textContent = state.fehlerbuch.length;
+        b.classList.remove("hidden");
+      } else b.classList.add("hidden");
+    }
+
+    // ============================================================================
+    // 6. UI HELPERS (TOAST, CHAR BAR, FONT SIZE, INLINE EDIT, TTS, MODAL)
+    // ============================================================================
+    let toastT = null;
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.remove("translate-y-20", "opacity-0");
+      clearTimeout(toastT);
+      toastT = setTimeout(() => t.classList.add("translate-y-20", "opacity-0"), 2300);
+    }
+
+    function insertChar(ch) {
+      if (lastFocused && document.body.contains(lastFocused)) {
+        if (lastFocused.isContentEditable) {
+          lastFocused.focus();
+          document.execCommand("insertText", false, ch);
+          return;
+        }
+        const s = lastFocused.selectionStart ?? lastFocused.value.length;
+        const e = lastFocused.selectionEnd ?? lastFocused.value.length;
+        const v = lastFocused.value;
+        lastFocused.value = v.slice(0, s) + ch + v.slice(e);
+        lastFocused.focus();
+        lastFocused.selectionStart = lastFocused.selectionEnd = s + ch.length;
+        lastFocused.dispatchEvent(new Event("input", { bubbles: true }));
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = ch; document.body.appendChild(ta); ta.select();
+        try { document.execCommand("copy"); showToast(`Đã sao chép "${ch}"`); } catch (err) { }
+        document.body.removeChild(ta);
+      }
+    }
+
+    function applyFontSize() {
+      const fs = Math.min(22, Math.max(13, state.fontSize || 16));
+      state.fontSize = fs;
+      document.documentElement.style.fontSize = fs + "px";
+      const lbl = document.getElementById("fs-label");
+      if (lbl) lbl.textContent = fs + "px";
+    }
+
+    function changeFontSize(delta) {
+      state.fontSize = Math.min(22, Math.max(13, (state.fontSize || 16) + delta));
+      applyFontSize();
+      saveState();
+      showToast(`Cỡ chữ: ${state.fontSize}px`);
+    }
+
+    function toggleEditMode() {
+      editMode = !editMode;
+      document.body.classList.toggle("edit-mode", editMode);
+      const btn = document.getElementById("edit-mode-btn");
+      const banner = document.getElementById("edit-banner");
+      if (editMode) {
+        btn.textContent = "✓ Đang sửa chữ";
+        btn.className = "px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white border border-amber-600 font-bold text-xs sm:text-sm transition";
+        banner.classList.remove("hidden");
+        showToast("✏️ Đã bật Chế độ Sửa chữ — bấm vào văn bản để chỉnh sửa!");
+      } else {
+        btn.textContent = "✏️ Sửa chữ";
+        btn.className = "px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 font-bold text-xs sm:text-sm transition";
+        banner.classList.add("hidden");
+        showToast("✅ Đã lưu các chỉnh sửa chữ!");
+      }
+      applyCustomTextsAndEditMode();
+    }
+
+    function resetCustomTexts() {
+      state.customTexts = {};
+      saveState();
+      showToast("↺ Đã khôi phục toàn bộ chữ gốc!");
+      switchTab(activeTab);
+    }
+
+    function applyCustomTextsAndEditMode() {
+      const main = document.getElementById("app-main");
+      if (!main) return;
+      const scope = activeTab === "ex1" ? `ex1_${ex1Sub}` : activeTab === "ex2" ? `ex2_${ex2Sub}` : activeTab === "vocab" ? `vocab_${vocabSub}` : activeTab;
+      const candidates = main.querySelectorAll("[data-ekey], h2, h3, h4, p, li, td, th");
+      let autoIdx = 0;
+
+      candidates.forEach(el => {
+        if (el.closest("#fc-card") || el.closest("#vq-box") || el.closest("#ai-chat-wrap")) return;
+        if (/^(mfb-|ffb-|sbfb-|fbmsg-|vq-fb)/.test(el.id || "")) return;
+        if (el.querySelector("input, textarea, select, button")) return;
+        if (el.parentElement && el.parentElement.closest("[data-ekey]")) return;
+
+        if (!el.dataset.ekey) el.dataset.ekey = `${scope}_el_${autoIdx++}`;
+        const key = el.dataset.ekey;
+
+        if (state.customTexts && state.customTexts[key] !== undefined && el.innerHTML !== state.customTexts[key]) {
+          el.innerHTML = state.customTexts[key];
+        }
+
+        if (editMode) {
+          el.setAttribute("contenteditable", "true");
+          el.setAttribute("spellcheck", "false");
+          if (!el.dataset.edBound) {
+            el.dataset.edBound = "1";
+            el.addEventListener("input", () => {
+              if (!state.customTexts) state.customTexts = {};
+              state.customTexts[el.dataset.ekey] = el.innerHTML;
+              saveState();
+            });
+          }
+        } else {
+          el.removeAttribute("contenteditable");
+        }
+      });
+    }
+
+    function speakDe(text) {
+      if (!("speechSynthesis" in window)) { showToast("Trình duyệt không hỗ trợ đọc giọng Đức (de-DE)."); return; }
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = "de-DE"; u.rate = 0.9;
+      const voices = window.speechSynthesis.getVoices() || [];
+      const de = voices.find(v => v.lang && v.lang.toLowerCase().startsWith("de"));
+      if (de) u.voice = de;
+      window.speechSynthesis.speak(u);
+    }
+
+    function openResetModal() { const m = document.getElementById("reset-modal"); m.classList.remove("hidden"); m.classList.add("flex"); }
+    function closeResetModal() { const m = document.getElementById("reset-modal"); m.classList.add("hidden"); m.classList.remove("flex"); }
+    function confirmReset() {
+      state = { doneIds: {}, vocabKnown: {}, readAns: {}, readGraded: { rd1: false, rd2: false, rd3: false }, fehlerbuch: [], customTexts: {}, fontSize: 16 };
+      applyFontSize();
+      saveState();
+      closeResetModal();
+      showToast("Đã đặt lại toàn bộ tiến độ!");
+      switchTab(activeTab);
+    }
+
+    // ============================================================================
+    // 7. TAB NAVIGATION
+    // ============================================================================
+    function switchTab(tab) {
+      stopVoiceInput();
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      activeTab = tab;
+      document.querySelectorAll(".nav-tab").forEach(b => {
+        const on = b.dataset.tab === tab;
+        b.className = `nav-tab px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-1.5 ${on ? 'bg-orange-600 text-white shadow-xs' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}`;
+      });
+      if (tab === "grammar") renderGrammar();
+      else if (tab === "vocab") renderVocab();
+      else if (tab === "reading") renderReading();
+      else if (tab === "ex1") renderEx1();
+      else if (tab === "ex2") renderEx2();
+      else if (tab === "speakAI") renderSpeakingAI();
+      else renderFehler();
+      applyCustomTextsAndEditMode();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // ============================================================================
+    // 8. TAB 1: PHÂN TÍCH NGỮ PHÁP TRỌNG TÂM (GRAMMATIK UND KOMMUNIKATION)
+    // ============================================================================
+    function renderGrammar() {
+      document.getElementById("app-main").innerHTML = `
+    <div class="fade-in space-y-5">
+      <div class="bg-gradient-to-r from-slate-900 via-orange-900 to-rose-700 text-white rounded-3xl p-6 shadow-md flex flex-wrap items-center justify-between gap-4">
+        <div class="max-w-2xl space-y-1.5">
+          <span class="inline-block px-3 py-0.5 rounded-full bg-white/15 text-xs font-bold">SCHRITTE PLUS NEU B1.2 • LEKTION 10</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold">Ngữ Pháp Trọng Tâm Lektion 10: Werbung und Konsum</h2>
+          <p class="text-xs sm:text-sm text-orange-100">Tổng hợp 4 điểm ngữ pháp vàng của bài 10: <strong>sowohl ... als auch</strong>, <strong>weder ... noch</strong>, <strong>Relativsatz mit wo &amp; was</strong> và <strong>Partizip Präsens (Partizip I) als Adjektiv</strong>.</p>
+        </div>
+        <button onclick="switchTab('speakAI')" class="px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-900 font-extrabold text-sm shadow-sm transition">
+          🎙️ Luyện nói khiếu nại AI →
+        </button>
+      </div>
+
+      <!-- 1 & 2. Zweiteilige Konjunktionen: sowohl...als auch & weder...noch -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 border-t-4 border-t-orange-600 shadow-xs space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="font-extrabold text-slate-900 text-base sm:text-lg">1 &amp; 2. Liên từ hai phần: <span class="kw">sowohl ... als auch</span> &amp; <span class="kw">weder ... noch</span></h3>
+          <button onclick="speakDe('Der Tee soll sowohl lecker schmecken als auch gute Laune machen. Ella meint, dass der Tee weder lecker ist noch gute Laune macht.')" class="px-3 py-1 rounded-lg bg-orange-50 hover:bg-orange-600 hover:text-white text-orange-800 text-xs font-bold transition">🔊 Nghe ví dụ</button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm">
+          <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200 space-y-1.5">
+            <div class="font-extrabold text-emerald-900">① <span class="kw">sowohl ... als auch</span> (vừa ... vừa / cả ... lẫn ...)</div>
+            <div>• Liệt kê khẳng định (+ / +): <i>sowohl lecker als auch gesund = lecker und gesund</i>.</div>
+            <div>• <i>Der Tee soll <b class="kw">sowohl</b> lecker schmecken <b class="kw">als auch</b> gute Laune machen.</i></div>
+            <div>• <i>Philipp K. bekommt <b class="kw">sowohl</b> Probleme mit seinem Netzwerk <b class="kw">als auch</b> Post vom Rechtsanwalt.</i></div>
+          </div>
+          <div class="p-4 rounded-xl bg-rose-50/70 border border-rose-200 space-y-1.5">
+            <div class="font-extrabold text-rose-900">② <span class="kw">weder ... noch</span> (không ... mà cũng không ...)</div>
+            <div>• Liệt kê phủ định (- / -): <i>weder lecker noch gesund = nicht lecker und nicht gesund</i>.</div>
+            <div>• <i>Ella meint, dass der Tee <b class="kw">weder</b> lecker ist <b class="kw">noch</b> gute Laune macht.</i></div>
+            <div>• <i>Er darf das Foto <b class="kw">weder</b> im Internet <b class="kw">noch</b> sonst irgendwo veröffentlichen.</i></div>
+          </div>
+        </div>
+
+        <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs sm:text-sm text-amber-950">
+          <strong>⚠️ Bẫy hay sai B1:</strong> Bản thân <b>weder ... noch</b> đã mang nghĩa phủ định nên <b>TUYỆT ĐỐI KHÔNG</b> dùng thêm <i>nicht</i> hay <i>kein-</i> (❌ <i>weder kein Zucker noch kein Fett</i> → ✅ <b>weder Zucker noch Fett</b>).
+        </div>
+      </div>
+
+      <!-- 3. Relativsatz mit wo und was -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 border-t-4 border-t-blue-600 shadow-xs space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="font-extrabold text-slate-900 text-base sm:text-lg">3. Mệnh đề quan hệ với <span class="kw">wo</span> &amp; <span class="kw">was</span> (Phần B)</h3>
+          <button onclick="speakDe('Warum fahre ich immer genau dort, wo der Stau am schlimmsten ist? Das, was du suchst, findest du immer zuletzt.')" class="px-3 py-1 rounded-lg bg-blue-50 hover:bg-blue-600 hover:text-white text-blue-800 text-xs font-bold transition">🔊 Nghe ví dụ</button>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm">
+          <div class="p-4 rounded-xl bg-blue-50/60 border border-blue-200 space-y-1.5">
+            <div class="font-extrabold text-blue-900">📍 Relativsatz mit <span class="kw">wo</span> (chỉ nơi chốn)</div>
+            <div>• Dùng sau: <b>dort, da, überall, die Stadt, der Ort</b>...</div>
+            <div>• <i>Warum fahre ich immer genau <b>dort, <span class="kw">wo</span></b> der Stau am schlimmsten <b>ist</b>?</i></div>
+            <div>• <i>Am besten <b>da, <span class="kw">wo</span></b> du ihn immer <b>hinlegst</b>.</i></div>
+          </div>
+          <div class="p-4 rounded-xl bg-indigo-50/60 border border-indigo-200 space-y-1.5">
+            <div class="font-extrabold text-indigo-900">💡 Relativsatz mit <span class="kw">was</span> (chỉ sự việc chung)</div>
+            <div>• Dùng sau: <b>das, alles, nichts, etwas, vieles</b> (hoặc thay cả mệnh đề trước).</div>
+            <div>• <i><b>Das, <span class="kw">was</span></b> du <b>suchst</b>, findest du immer dort, wo du zuletzt nachschaust.</i></div>
+            <div>• <i>Es gibt <b>nichts, <span class="kw">was</span></b> ich richtig <b>mache</b>. / Es geht <b>alles</b> schief, <b class="kw">was</b> schiefgehen <b>kann</b>.</i></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Partizip Präsens (Partizip I) als Adjektiv -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 border-t-4 border-t-rose-600 shadow-xs space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="font-extrabold text-slate-900 text-base sm:text-lg">4. Phân từ hiện tại làm tính từ: <span class="kw">Partizip Präsens (Partizip I)</span> (Phần C)</h3>
+          <button onclick="speakDe('der wohltuende Tee, das hupende Fahrzeug, die sprechende Puppe, die leuchtenden Schuhe')" class="px-3 py-1 rounded-lg bg-rose-50 hover:bg-rose-600 hover:text-white text-rose-700 text-xs font-bold transition">🔊 Nghe ví dụ</button>
+        </div>
+
+        <div class="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-xs sm:text-sm font-bold text-rose-950">
+          📌 Công thức: <b>Infinitiv + <span class="kw">d</span> + Đuôi tính từ (Adjektivendung)</b> → Diễn tả hành động <b>CHỦ ĐỘNG</b>, đang diễn ra! (Ngoại lệ: <i>tun → tuend, sein → seiend</i>)
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs sm:text-sm border-collapse">
+            <thead>
+              <tr class="bg-slate-800 text-white text-left">
+                <th class="p-2.5 border border-slate-700">Infinitiv</th>
+                <th class="p-2.5 border border-slate-700">Partizip I</th>
+                <th class="p-2.5 border border-slate-700">Mạo từ xác định / không xác định (Nominativ)</th>
+                <th class="p-2.5 border border-slate-700">Nghĩa (= Relativsatz)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="bg-blue-50/40">
+                <td class="p-2.5 border font-bold">wohltun</td>
+                <td class="p-2.5 border font-extrabold text-rose-700">wohltuend</td>
+                <td class="p-2.5 border"><span class="g-der">der</span> wohltuen<b class="kw">de</b> / <span class="g-der">ein</span> wohltuen<b class="kw">der</b> Tee</td>
+                <td class="p-2.5 border">ein Tee, der wohltut (trà dễ chịu)</td>
+              </tr>
+              <tr class="bg-emerald-50/40">
+                <td class="p-2.5 border font-bold">hupen</td>
+                <td class="p-2.5 border font-extrabold text-rose-700">hupend</td>
+                <td class="p-2.5 border"><span class="g-das">das</span> hupen<b class="kw">de</b> / <span class="g-das">ein</span> hupen<b class="kw">des</b> Fahrzeug</td>
+                <td class="p-2.5 border">ein Fahrzeug, das hupt (xe đang bấm còi)</td>
+              </tr>
+              <tr class="bg-rose-50/40">
+                <td class="p-2.5 border font-bold">sprechen</td>
+                <td class="p-2.5 border font-extrabold text-rose-700">sprechend</td>
+                <td class="p-2.5 border"><span class="g-die">die</span> sprechen<b class="kw">de</b> / <span class="g-die">eine</span> sprechen<b class="kw">de</b> Puppe</td>
+                <td class="p-2.5 border">eine Puppe, die spricht (búp bê biết nói)</td>
+              </tr>
+              <tr class="bg-amber-50/40">
+                <td class="p-2.5 border font-bold">leuchten</td>
+                <td class="p-2.5 border font-extrabold text-rose-700">leuchtend</td>
+                <td class="p-2.5 border"><span class="g-pl">die</span> leuchten<b class="kw">den</b> / — leuchten<b class="kw">de</b> Schuhe</td>
+                <td class="p-2.5 border">Schuhe, die leuchten (giày phát sáng)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  `;
+    }
+
+    // ============================================================================
+    // 9. TAB 2: TỪ VỰNG, FLASHCARDS 3D, KHẢO TỪ (3 CHẾ ĐỘ) & REDEMITTEL
+    // ============================================================================
+    function renderVocab() {
+      const knownCnt = Object.keys(state.vocabKnown).length;
+      document.getElementById("app-main").innerHTML = `
+    <div class="fade-in space-y-4">
+      <div class="bg-white rounded-2xl p-3 border border-slate-200 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap gap-1.5">
+          <button onclick="vocabSub='list';renderVocab()" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition ${vocabSub === 'list' ? 'bg-orange-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">📋 Danh sách &amp; Redemittel</button>
+          <button onclick="vocabSub='fc';renderVocab()" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition ${vocabSub === 'fc' ? 'bg-orange-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">🃏 Flashcards 3D</button>
+          <button onclick="vocabSub='quiz';nextVocabQuiz();renderVocab()" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition ${vocabSub === 'quiz' ? 'bg-orange-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">⚡ Khảo từ vựng (3 chế độ)</button>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-orange-50 text-orange-800 border border-orange-200 text-xs font-extrabold">Đã thuộc: ${knownCnt}/${VOCAB_B1L10.length} từ</span>
+      </div>
+      <div id="vocab-stage"></div>
+    </div>
+  `;
+      if (vocabSub === "list") renderVocabList();
+      else if (vocabSub === "fc") renderFlashcards();
+      else renderVocabQuiz();
+    }
+
+    function renderVocabList() {
+      const filtered = vocabFilter === "all" ? VOCAB_B1L10 : VOCAB_B1L10.filter(v => v.cat === vocabFilter);
+      document.getElementById("vocab-stage").innerHTML = `
+    <div class="space-y-5">
+      <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="font-extrabold text-slate-900 text-base">🗂️ 36 Từ vựng trọng tâm B1.2 Lektion 10 (Werbung &amp; Konsum)</h3>
+          <div class="flex flex-wrap gap-1.5">
+            ${[
+          { k: "all", l: "Tất cả (36)" },
+          { k: "ad", l: "Quảng cáo & Khiếu nại (12)" },
+          { k: "prod", l: "Sản phẩm & Câu chuyện (12)" },
+          { k: "verb", l: "Động từ & Partizip I (12)" }
+        ].map(f => `<button onclick="vocabFilter='${f.k}';renderVocabList()" class="px-3 py-1 rounded-xl text-xs font-bold transition ${vocabFilter === f.k ? 'bg-orange-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">${f.l}</button>`).join("")}
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5">
+          ${filtered.map(v => {
+          const cls = v.art === "der" ? "g-der" : v.art === "das" ? "g-das" : v.art === "die" ? "g-die" : "font-extrabold text-slate-900";
+          const full = v.art === "—" ? v.w : `${v.art} ${v.w}`;
+          const known = !!state.vocabKnown[v.w];
+          return `
+              <div class="p-3.5 rounded-2xl border ${known ? 'border-emerald-300 bg-emerald-50/30' : 'border-slate-200 bg-white'} flex items-center justify-between gap-2 shadow-2xs">
+                <div class="min-w-0 flex-1">
+                  <div class="${cls} text-sm sm:text-base">${full}</div>
+                  <div class="text-[11px] text-slate-400 font-semibold">${v.pl}</div>
+                  <div class="text-xs text-slate-700 font-semibold mt-0.5">${v.vi}</div>
+                </div>
+                <div class="flex flex-col gap-1 shrink-0">
+                  <button onclick="speakDe('${full}')" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-orange-600 hover:text-white text-slate-700 text-xs font-bold transition">🔊</button>
+                  <button onclick="toggleKnownVocab('${v.w}')" title="Đánh dấu đã thuộc" class="w-8 h-7 rounded-lg text-xs font-bold transition ${known ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-500 hover:bg-emerald-50'}">✓</button>
+                </div>
+              </div>
+            `;
+        }).join("")}
+        </div>
+      </div>
+
+      <div class="space-y-3">
+        <h3 class="font-extrabold text-slate-900 text-base">💬 Kho Mẫu câu Giao tiếp (Redemittel Lektion 10)</h3>
+        ${REDEMITTEL_B1L10.map(g => `
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h4 class="font-extrabold text-orange-900 text-sm sm:text-base">${g.title}</h4>
+              <span class="px-2.5 py-0.5 rounded-full bg-orange-50 text-orange-800 text-xs font-bold">${g.badge}</span>
+            </div>
+            <div class="divide-y divide-slate-100">
+              ${g.items.map(it => `
+                <div class="py-2 flex items-start justify-between gap-3">
+                  <div>
+                    <div class="font-bold text-slate-900 text-sm">${it.de}</div>
+                    <div class="text-xs text-slate-500 mt-0.5">${it.vi}</div>
+                  </div>
+                  <button onclick="speakDe(\`${it.de.replace(/`/g, '')}\`)" class="shrink-0 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-orange-600 hover:text-white text-slate-700 text-xs font-bold transition">🔊</button>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `).join("")}
+      </div>
+    </div>
+  `;
+      applyCustomTextsAndEditMode();
+    }
+
+    function toggleKnownVocab(word) {
+      if (state.vocabKnown[word]) delete state.vocabKnown[word];
+      else state.vocabKnown[word] = true;
+      saveState();
+      renderVocab();
+    }
+
+    function getFcList() {
+      return fcOrder.map(i => VOCAB_B1L10[i]).filter(v => (vocabFilter === "all" || v.cat === vocabFilter) && (!fcUnknownOnly || !state.vocabKnown[v.w]));
+    }
+
+    function renderFlashcards() {
+      const list = getFcList();
+      const st = document.getElementById("vocab-stage");
+      if (list.length === 0) {
+        st.innerHTML = `<div class="bg-white rounded-3xl p-10 border border-slate-200 text-center max-w-md mx-auto space-y-3"><div class="text-4xl">🎉</div><div class="font-extrabold text-slate-900">Bạn đã thuộc hết thẻ trong nhóm này!</div><button onclick="fcUnknownOnly=false;renderFlashcards()" class="px-4 py-2 rounded-xl bg-orange-600 text-white text-xs font-bold">Xem lại tất cả thẻ</button></div>`;
+        return;
+      }
+      if (fcIdx >= list.length) fcIdx = 0;
+      const v = list[fcIdx];
+      const known = !!state.vocabKnown[v.w];
+      const full = v.art === "—" ? v.w : `${v.art} ${v.w}`;
+      const cls = v.art === "der" ? "g-der" : v.art === "das" ? "g-das" : v.art === "die" ? "g-die" : "font-extrabold text-slate-900";
+
+      st.innerHTML = `
+    <div id="fc-card" class="max-w-lg mx-auto space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
+        <div class="flex items-center gap-2">
+          <select onchange="vocabFilter=this.value;fcIdx=0;renderFlashcards()" class="px-2.5 py-1 rounded-lg border border-slate-300 bg-white text-xs font-bold">
+            <option value="all" ${vocabFilter === 'all' ? 'selected' : ''}>Tất cả (36)</option>
+            <option value="ad" ${vocabFilter === 'ad' ? 'selected' : ''}>Quảng cáo & Khiếu nại (12)</option>
+            <option value="prod" ${vocabFilter === 'prod' ? 'selected' : ''}>Sản phẩm & Câu chuyện (12)</option>
+            <option value="verb" ${vocabFilter === 'verb' ? 'selected' : ''}>Động từ & Partizip I (12)</option>
+          </select>
+          <label class="flex items-center gap-1 cursor-pointer text-slate-600">
+            <input type="checkbox" ${fcUnknownOnly ? 'checked' : ''} onchange="fcUnknownOnly=this.checked;fcIdx=0;renderFlashcards()" />
+            Chỉ thẻ chưa thuộc
+          </label>
+        </div>
+        <button onclick="shuffleFC()" class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 hover:bg-slate-50">🔀 Trộn</button>
+      </div>
+
+      <div class="text-center text-xs font-bold text-slate-500">Thẻ ${fcIdx + 1} / ${list.length} — Chạm để lật</div>
+
+      <div class="perspective cursor-pointer" onclick="document.getElementById('fc-inner').classList.toggle('flipped')">
+        <div id="fc-inner" class="flip-inner h-64 w-full">
+          <div class="flip-face absolute inset-0 bg-white rounded-3xl border-2 border-orange-200 shadow-md flex flex-col items-center justify-center p-6 text-center">
+            <span class="px-3 py-0.5 rounded-full text-xs font-extrabold ${known ? 'bg-emerald-100 text-emerald-800' : 'bg-orange-50 text-orange-800'} mb-3">${known ? '✓ Đã thuộc' : 'B1.2 • Lektion 10'}</span>
+            <div class="${cls} text-3xl">${full}</div>
+            <div class="text-xs text-slate-400 font-semibold mt-2">${v.pl}</div>
+            <p class="text-xs text-slate-400 mt-4">👆 Chạm để lật xem nghĩa tiếng Việt</p>
+          </div>
+          <div class="flip-face flip-back absolute inset-0 bg-orange-50 rounded-3xl border-2 border-orange-300 shadow-md flex flex-col items-center justify-center p-6 text-center">
+            <div class="text-2xl font-extrabold text-slate-900 mb-2">${v.vi}</div>
+            <div class="${cls} text-base">${full}</div>
+            <div class="text-xs text-slate-500 mt-1">${v.pl}</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap justify-center gap-2">
+        <button onclick="fcIdx=(fcIdx-1+${list.length})%${list.length};renderFlashcards()" class="px-4 py-2 rounded-xl bg-white border border-slate-200 font-bold text-xs sm:text-sm">← Trước</button>
+        <button onclick="speakDe('${full}')" class="px-4 py-2 rounded-xl bg-slate-900 text-white font-bold text-xs sm:text-sm">🔊 Phát âm</button>
+        <button onclick="toggleKnownVocab('${v.w}')" class="px-4 py-2 rounded-xl ${known ? 'bg-amber-100 text-amber-900' : 'bg-emerald-600 text-white'} font-bold text-xs sm:text-sm">${known ? '↺ Ôn lại' : '✓ Đã thuộc'}</button>
+        <button onclick="fcIdx=(fcIdx+1)%${list.length};renderFlashcards()" class="px-4 py-2 rounded-xl bg-orange-600 text-white font-bold text-xs sm:text-sm">Tiếp →</button>
+      </div>
+    </div>
+  `;
+    }
+
+    function shuffleFC() {
+      for (let i = fcOrder.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [fcOrder[i], fcOrder[j]] = [fcOrder[j], fcOrder[i]];
+      }
+      fcIdx = 0; renderFlashcards(); showToast("Đã trộn ngẫu nhiên 36 thẻ!");
+    }
+
+    function nextVocabQuiz() {
+      const pool = vqMode === "art" ? VOCAB_B1L10.filter(v => v.art !== "—") : VOCAB_B1L10;
+      vqCurr = pool[Math.floor(Math.random() * pool.length)];
+      if (vqMode === "vi2de") {
+        const wrongs = VOCAB_B1L10.filter(x => x.w !== vqCurr.w).sort(() => Math.random() - 0.5).slice(0, 3);
+        vqOpts = [vqCurr, ...wrongs].sort(() => Math.random() - 0.5);
+      }
+    }
+
+    function renderVocabQuiz() {
+      if (!vqCurr) nextVocabQuiz();
+      const full = vqCurr.art === "—" ? vqCurr.w : `${vqCurr.art} ${vqCurr.w}`;
+      document.getElementById("vocab-stage").innerHTML = `
+    <div id="vq-box" class="max-w-lg mx-auto bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-5 text-center">
+      <div class="flex flex-wrap justify-center gap-1.5">
+        <button onclick="vqMode='vi2de';nextVocabQuiz();renderVocabQuiz()" class="px-3 py-1.5 rounded-xl text-xs font-bold ${vqMode === 'vi2de' ? 'bg-orange-600 text-white' : 'bg-slate-100 text-slate-600'}">1. Việt → Đức</button>
+        <button onclick="vqMode='art';nextVocabQuiz();renderVocabQuiz()" class="px-3 py-1.5 rounded-xl text-xs font-bold ${vqMode === 'art' ? 'bg-orange-600 text-white' : 'bg-slate-100 text-slate-600'}">2. Giống der/das/die</button>
+        <button onclick="vqMode='type';nextVocabQuiz();renderVocabQuiz()" class="px-3 py-1.5 rounded-xl text-xs font-bold ${vqMode === 'type' ? 'bg-orange-600 text-white' : 'bg-slate-100 text-slate-600'}">3. Gõ chính tả</button>
+      </div>
+
+      <div class="flex justify-between text-xs font-extrabold">
+        <span class="text-slate-500">Điểm: <b class="text-orange-700">${vqScore}</b></span>
+        <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-900">🔥 Streak: ${vqStreak}</span>
+      </div>
+
+      ${vqMode === "vi2de" ? `
+        <div class="space-y-1">
+          <div class="text-2xl font-extrabold text-slate-900">${vqCurr.vi}</div>
+          <div class="text-xs text-slate-400">Chọn từ tiếng Đức đúng:</div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          ${vqOpts.map(o => `<button onclick="ansVQ('${o.w.replace(/'/g, "\\'")}')" class="px-4 py-3 rounded-xl border-2 border-slate-200 hover:border-orange-400 hover:bg-orange-50 font-bold text-sm transition">${o.art === '—' ? '' : o.art + ' '}${o.w}</button>`).join("")}
+        </div>
+      ` : vqMode === "art" ? `
+        <div class="space-y-1">
+          <div class="text-3xl font-extrabold text-slate-900">${vqCurr.w}</div>
+          <div class="text-sm text-slate-500">(${vqCurr.vi})</div>
+        </div>
+        <div class="grid grid-cols-3 gap-3">
+          <button onclick="ansVQ('der')" class="py-3 rounded-2xl bg-blue-50 hover:bg-blue-600 hover:text-white text-blue-700 font-extrabold text-lg border border-blue-200 transition">der</button>
+          <button onclick="ansVQ('das')" class="py-3 rounded-2xl bg-emerald-50 hover:bg-emerald-600 hover:text-white text-emerald-700 font-extrabold text-lg border border-emerald-200 transition">das</button>
+          <button onclick="ansVQ('die')" class="py-3 rounded-2xl bg-rose-50 hover:bg-rose-600 hover:text-white text-rose-700 font-extrabold text-lg border border-rose-200 transition">die</button>
+        </div>
+      ` : `
+        <div class="space-y-2">
+          <div class="text-2xl font-extrabold text-slate-900">${vqCurr.vi}</div>
+          <button onclick="speakDe('${full}')" class="px-3 py-1 rounded-lg bg-slate-100 hover:bg-orange-100 text-slate-700 text-xs font-bold">🔊 Nghe gợi ý phát âm</button>
+          <div class="flex gap-2 pt-2">
+            <input id="vq-type-inp" type="text" placeholder="Gõ từ tiếng Đức..." onkeydown="if(event.key==='Enter') checkVQType()" class="flex-1 px-3.5 py-2.5 rounded-xl border-2 border-slate-300 focus:border-orange-600 outline-none text-sm font-bold" />
+            <button onclick="checkVQType()" class="px-4 py-2.5 rounded-xl bg-orange-600 text-white font-bold text-xs sm:text-sm">Kiểm tra</button>
+          </div>
+        </div>
+      `}
+      <div id="vq-fb" class="text-sm font-bold min-h-[24px]"></div>
+    </div>
+  `;
+    }
+
+    function ansVQ(choice) {
+      const fb = document.getElementById("vq-fb");
+      const full = vqCurr.art === "—" ? vqCurr.w : `${vqCurr.art} ${vqCurr.w}`;
+      const ok = vqMode === "art" ? choice === vqCurr.art : choice === vqCurr.w;
+      if (ok) {
+        vqScore += 10; vqStreak++;
+        fb.className = "text-sm font-bold text-emerald-600";
+        fb.textContent = `✅ Chính xác! ${full} (${vqCurr.vi})`;
+        setTimeout(() => { nextVocabQuiz(); renderVocabQuiz(); }, 700);
+      } else {
+        vqStreak = 0;
+        fb.className = "text-sm font-bold text-rose-600";
+        fb.textContent = `❌ Sai! Đáp án: ${full}`;
+        addFehler({ id: `vq_${vqCurr.w}`, cat: "Khảo từ vựng L10", prompt: `Từ tiếng Đức cho "${vqCurr.vi}"?`, ans: [full, vqCurr.w], displayAns: full, userAns: choice, exp: vqCurr.pl });
+        setTimeout(() => { nextVocabQuiz(); renderVocabQuiz(); }, 1300);
+      }
+    }
+
+    function checkVQType() {
+      const inp = document.getElementById("vq-type-inp");
+      const fb = document.getElementById("vq-fb");
+      const val = (inp.value || "").trim();
+      if (!val) return;
+      const full = vqCurr.art === "—" ? vqCurr.w : `${vqCurr.art} ${vqCurr.w}`;
+      const ok = norm(val) === norm(full) || norm(val) === norm(vqCurr.w);
+      if (ok) {
+        vqScore += 15; vqStreak++;
+        fb.className = "text-sm font-bold text-emerald-600";
+        fb.textContent = `✅ Chính xác! ${full}`;
+        setTimeout(() => { nextVocabQuiz(); renderVocabQuiz(); }, 750);
+      } else {
+        vqStreak = 0;
+        fb.className = "text-sm font-bold text-rose-600";
+        fb.textContent = `❌ Chưa đúng! Đáp án chuẩn: ${full}`;
+        addFehler({ id: `vqt_${vqCurr.w}`, cat: "Khảo gõ chính tả L10", prompt: `Gõ từ tiếng Đức cho "${vqCurr.vi}":`, ans: [full, vqCurr.w], displayAns: full, userAns: val, exp: vqCurr.pl });
+      }
+    }
+
+    // ============================================================================
+    // 10. TAB 3: ĐỌC HIỂU 3 BÀI GỐC TRONG SÁCH (KOLUMNEN & D1)
+    // ============================================================================
+    function renderReading() {
+      document.getElementById("app-main").innerHTML = `
+    <div class="fade-in space-y-6">
+      ${READING_TEXTS.map(rd => {
+        const graded = !!state.readGraded[rd.id];
+        let txtHtml = rd.text;
+        if (graded) {
+          rd.qs.forEach(q => { txtHtml = txtHtml.replace(q.ev, `<mark class="ev-hl">${q.ev}</mark>`); });
+        }
+        return `
+          <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-xs space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="font-extrabold text-orange-950 text-base">${rd.title}</h3>
+              <button onclick="speakDe(\`${rd.text.replace(/`/g, '')}\`)" class="px-3 py-1.5 rounded-xl bg-orange-50 hover:bg-orange-600 hover:text-white text-orange-800 font-bold text-xs transition">🔊 Nghe bài đọc</button>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm sm:text-base leading-relaxed text-slate-800">${txtHtml}</div>
+            <div class="space-y-3">
+              ${rd.qs.map(q => {
+          const ch = state.readAns[q.id];
+          return `
+                  <div class="p-3.5 rounded-xl border border-slate-200 space-y-2">
+                    <p class="font-bold text-slate-900 text-sm">${q.q}</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                      ${q.opts.map((opt, oi) => {
+            let cls = "text-left px-3.5 py-2 rounded-xl border text-xs sm:text-sm font-semibold transition ";
+            if (graded) {
+              if (oi === q.ans) cls += "bg-emerald-100 border-emerald-500 text-emerald-900";
+              else if (ch === oi) cls += "bg-rose-100 border-rose-500 text-rose-900";
+              else cls += "bg-white border-slate-200 text-slate-400";
+            } else if (ch === oi) cls += "bg-orange-600 border-orange-600 text-white";
+            else cls += "bg-white border-slate-300 text-slate-800 hover:border-orange-400";
+            return `<button onclick="pickRead('${rd.id}','${q.id}',${oi})" class="${cls}">${opt}</button>`;
+          }).join("")}
+                    </div>
+                    ${graded ? `<div class="p-2 rounded-lg text-xs font-semibold ${ch === q.ans ? 'bg-emerald-50 text-emerald-800' : 'bg-rose-50 text-rose-800'}">${ch === q.ans ? '✅ Đúng!' : '❌ Sai.'} ${q.exp}</div>` : ''}
+                  </div>
+                `;
+        }).join("")}
+            </div>
+            <div class="flex gap-2">
+              <button onclick="gradeRead('${rd.id}')" class="px-5 py-2 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs sm:text-sm">Chấm điểm bài đọc</button>
+              ${graded ? `<button onclick="resetRead('${rd.id}')" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs sm:text-sm">Làm lại</button>` : ''}
+            </div>
+          </div>
+        `;
+      }).join("")}
+    </div>
+  `;
+    }
+
+    function pickRead(rdId, qId, oi) {
+      if (state.readGraded[rdId]) return;
+      state.readAns[qId] = oi;
+      saveState();
+      renderReading();
+    }
+
+    function gradeRead(rdId) {
+      const rd = READING_TEXTS.find(x => x.id === rdId);
+      let ok = 0;
+      rd.qs.forEach(q => {
+        if (state.readAns[q.id] === q.ans) { ok++; markDone(q.id); }
+        else addFehler({ id: q.id, cat: `Đọc hiểu (${rd.id.toUpperCase()})`, prompt: q.q, ans: [q.opts[q.ans]], displayAns: q.opts[q.ans], userAns: state.readAns[q.id] !== undefined ? q.opts[state.readAns[q.id]] : "(Bỏ trống)", exp: q.exp });
+      });
+      state.readGraded[rdId] = true;
+      saveState();
+      showToast(`Đúng ${ok}/${rd.qs.length} câu bài đọc!`);
+      renderReading();
+    }
+
+    function resetRead(rdId) {
+      const rd = READING_TEXTS.find(x => x.id === rdId);
+      rd.qs.forEach(q => delete state.readAns[q.id]);
+      state.readGraded[rdId] = false;
+      saveState();
+      renderReading();
+    }
+
+    // ============================================================================
+    // 11. TAB 4 & TAB 5: BÀI TẬP NGỮ PHÁP (MCQ + FILL + SATZBAU)
+    // ============================================================================
+    function renderMCQListHTML(list, prefix, sourceLabel) {
+      return list.map(q => `
+    <div class="bg-white rounded-2xl p-5 border ${state.doneIds[q.id] ? 'border-emerald-300 bg-emerald-50/15' : 'border-slate-200'} shadow-xs space-y-3">
+      <div class="flex items-start justify-between gap-2">
+        <p class="font-bold text-slate-900 text-sm sm:text-base">${q.q}</p>
+        <span class="shrink-0 px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[11px] font-bold">${q.grp}</span>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        ${q.opts.map((opt, oi) => `
+          <button onclick="checkMCQ('${prefix}','${q.id}',${oi},'${sourceLabel}')" class="${prefix}opt-${q.id} text-left px-4 py-2.5 rounded-xl border border-slate-200 hover:border-orange-400 text-sm font-medium transition">
+            <strong class="text-slate-400 mr-1.5">${String.fromCharCode(65 + oi)}.</strong> ${opt}
+          </button>
+        `).join("")}
+      </div>
+      <div id="mfb-${q.id}" class="hidden p-3 rounded-xl text-xs sm:text-sm font-semibold"></div>
+    </div>
+  `).join("");
+    }
+
+    function checkMCQ(prefix, id, oi, sourceLabel) {
+      const pool = prefix === "e1" ? EX1_MCQ : EX2_MCQ;
+      const q = pool.find(x => x.id === id);
+      const fb = document.getElementById(`mfb-${id}`);
+      document.querySelectorAll(`.${prefix}opt-${id}`).forEach((b, i) => {
+        b.className = `${prefix}opt-${id} text-left px-4 py-2.5 rounded-xl border text-sm font-medium transition `;
+        if (i === oi) b.className += (i === q.ans) ? "bg-emerald-100 border-emerald-500 text-emerald-900 font-bold" : "bg-rose-100 border-rose-500 text-rose-900";
+        else b.className += "border-slate-200 hover:border-orange-400";
+      });
+      fb.classList.remove("hidden", "bg-emerald-50", "text-emerald-800", "bg-rose-50", "text-rose-800");
+      if (oi === q.ans) {
+        fb.classList.add("bg-emerald-50", "text-emerald-800");
+        fb.innerHTML = `✅ <strong>Chính xác!</strong> ${q.exp}`;
+        markDone(q.id);
+      } else {
+        fb.classList.add("bg-rose-50", "text-rose-800");
+        fb.innerHTML = `❌ <strong>Chưa đúng.</strong> Đáp án: <b>${q.opts[q.ans]}</b>. ${q.exp} (Đã lưu vào Sổ lỗi sai)`;
+        addFehler({ id: q.id, cat: `${sourceLabel} (${q.grp})`, prompt: q.q, ans: [q.opts[q.ans]], displayAns: q.opts[q.ans], userAns: q.opts[oi], exp: q.exp });
+      }
+    }
+
+    function renderFillCard(f, sourceLabel) {
+      const done = !!state.doneIds[f.id];
+      return `
+    <div class="bg-white rounded-2xl p-5 border ${done ? 'border-emerald-300 bg-emerald-50/15' : 'border-slate-200'} shadow-xs space-y-2.5">
+      <div class="flex justify-between items-center">
+        <span class="px-2 py-0.5 rounded bg-orange-50 text-orange-800 text-[11px] font-bold">${sourceLabel}</span>
+        ${done ? '<span class="text-xs font-bold text-emerald-700">✓ Đã đạt</span>' : ''}
+      </div>
+      <p class="font-semibold text-slate-900 text-sm sm:text-base">${f.prompt}</p>
+      <div class="flex flex-wrap gap-2">
+        <input id="finp-${f.id}" type="text" placeholder="Nhập đáp án..." onkeydown="if(event.key==='Enter') checkFillItem('${f.id}','${sourceLabel}')" class="flex-1 min-w-[200px] max-w-sm px-3.5 py-2 rounded-xl border border-slate-300 focus:border-orange-600 outline-none text-sm font-bold" />
+        <button onclick="checkFillItem('${f.id}','${sourceLabel}')" class="px-4 py-2 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold">Kiểm tra</button>
+        <button onclick="showFillHint('${f.id}')" class="px-3 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">💡 Gợi ý</button>
+        <button onclick="revealFillItem('${f.id}')" class="px-3 py-2 rounded-xl bg-amber-100 text-amber-900 text-xs font-bold">Đáp án</button>
+      </div>
+      <div id="ffb-${f.id}" class="hidden p-2.5 rounded-xl text-xs sm:text-sm font-semibold"></div>
+    </div>
+  `;
+    }
+
+    function findFillItem(id) { return [...EX1_FILL, ...EX2_FILL].find(x => x.id === id); }
+
+    function checkFillItem(id, sourceLabel) {
+      const f = findFillItem(id);
+      const inp = document.getElementById(`finp-${id}`);
+      const fb = document.getElementById(`ffb-${id}`);
+      const val = inp.value.trim();
+      if (!val) return;
+      const ok = f.ans.some(a => norm(a) === norm(val));
+      fb.classList.remove("hidden", "bg-emerald-50", "text-emerald-800", "bg-rose-50", "text-rose-800", "bg-slate-50", "text-slate-700", "bg-amber-50", "text-amber-900");
+      if (ok) {
+        fb.classList.add("bg-emerald-50", "text-emerald-800");
+        fb.innerHTML = `✅ <strong>Chính xác!</strong> Đáp án: <b>${f.ans[0]}</b>`;
+        inp.classList.remove("border-rose-500"); inp.classList.add("border-emerald-500", "bg-emerald-50");
+        markDone(f.id);
+      } else {
+        fb.classList.add("bg-rose-50", "text-rose-800");
+        fb.innerHTML = `❌ <strong>Chưa đúng.</strong> Gợi ý: ${f.hint} (Đã lưu vào Sổ lỗi sai)`;
+        inp.classList.add("border-rose-500");
+        addFehler({ id: f.id, cat: sourceLabel, prompt: f.prompt, ans: f.ans, displayAns: f.ans[0], userAns: val, exp: f.hint });
+      }
+    }
+
+    function showFillHint(id) {
+      const f = findFillItem(id);
+      const fb = document.getElementById(`ffb-${id}`);
+      fb.className = "p-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-50 text-slate-700 border border-slate-200";
+      fb.innerHTML = `💡 ${f.hint}`;
+    }
+
+    function revealFillItem(id) {
+      const f = findFillItem(id);
+      document.getElementById(`finp-${id}`).value = f.ans[0];
+      const fb = document.getElementById(`ffb-${id}`);
+      fb.className = "p-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-amber-50 text-amber-900 border border-amber-200";
+      fb.innerHTML = `👀 Đáp án chuẩn: <b>${f.ans[0]}</b>`;
+    }
+
+    function renderEx1() {
+      document.getElementById("app-main").innerHTML = `
+    <div class="fade-in space-y-4">
+      <div class="bg-white rounded-2xl p-2 border border-slate-200 flex flex-wrap gap-1.5">
+        <button onclick="ex1Sub='mcq';renderEx1()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition ${ex1Sub === 'mcq' ? 'bg-orange-600 text-white' : 'text-slate-600 hover:bg-slate-100'}">A. Trắc nghiệm sowohl/weder &amp; wo/was (12 câu)</button>
+        <button onclick="ex1Sub='fill';renderEx1()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition ${ex1Sub === 'fill' ? 'bg-orange-600 text-white' : 'text-slate-600 hover:bg-slate-100'}">B. Điền từ thực hành A2b &amp; B2b (10 câu)</button>
+      </div>
+      <div id="ex1-stage" class="space-y-3"></div>
+    </div>
+  `;
+      const st = document.getElementById("ex1-stage");
+      st.innerHTML = ex1Sub === "mcq" ? renderMCQListHTML(EX1_MCQ, "e1", "sowohl/weder & wo/was") : EX1_FILL.map(f => renderFillCard(f, "Điền từ L10A/B")).join("");
+      applyCustomTextsAndEditMode();
+    }
+
+    function renderEx2() {
+      document.getElementById("app-main").innerHTML = `
+    <div class="fade-in space-y-4">
+      <div class="bg-white rounded-2xl p-2 border border-slate-200 flex flex-wrap gap-1.5">
+        <button onclick="ex2Sub='mcq';renderEx2()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition ${ex2Sub === 'mcq' ? 'bg-orange-600 text-white' : 'text-slate-600 hover:bg-slate-100'}">A. Trắc nghiệm Partizip I &amp; A3 (12 câu)</button>
+        <button onclick="ex2Sub='fill';renderEx2()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition ${ex2Sub === 'fill' ? 'bg-orange-600 text-white' : 'text-slate-600 hover:bg-slate-100'}">B. Điền Partizip I + đuôi tính từ (10 câu)</button>
+        <button onclick="ex2Sub='sb';renderEx2()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition ${ex2Sub === 'sb' ? 'bg-orange-600 text-white' : 'text-slate-600 hover:bg-slate-100'}">C. Sắp xếp câu Satzbau (6 câu)</button>
+      </div>
+      <div id="ex2-stage" class="space-y-3"></div>
+    </div>
+  `;
+      const st = document.getElementById("ex2-stage");
+      if (ex2Sub === "mcq") st.innerHTML = renderMCQListHTML(EX2_MCQ, "e2", "Partizip I & A3");
+      else if (ex2Sub === "fill") st.innerHTML = EX2_FILL.map(f => renderFillCard(f, "Điền Partizip I")).join("");
+      else {
+        SATZBAU_B1L10.forEach(s => { if (!sbState[s.id]) sbState[s.id] = []; });
+        st.innerHTML = SATZBAU_B1L10.map((s, idx) => `
+      <div class="bg-white rounded-2xl p-5 border ${state.doneIds[s.id] ? 'border-emerald-300' : 'border-slate-200'} shadow-xs space-y-3">
+        <div class="flex justify-between items-center">
+          <span class="px-2.5 py-0.5 rounded-full bg-orange-50 text-orange-800 text-xs font-extrabold">Satzbau ${idx + 1}/6</span>
+          ${state.doneIds[s.id] ? '<span class="text-xs font-bold text-emerald-700">✓ Đã đạt</span>' : ''}
+        </div>
+        <div id="sb-drop-${s.id}" class="min-h-[48px] p-2.5 rounded-xl bg-slate-50 border-2 border-dashed border-slate-300 flex flex-wrap gap-2 items-center"></div>
+        <div id="sb-pool-${s.id}" class="flex flex-wrap gap-2"></div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="checkSB('${s.id}')" class="px-3.5 py-1.5 rounded-lg bg-orange-600 text-white text-xs font-bold hover:bg-orange-700">Kiểm tra</button>
+          <button onclick="sbState['${s.id}'].pop();drawSB('${s.id}')" class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold">↩ Hoàn tác</button>
+          <button onclick="sbState['${s.id}']=[];drawSB('${s.id}');document.getElementById('sbfb-${s.id}').classList.add('hidden')" class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold">Làm lại</button>
+          <button onclick="showSBAns('${s.id}')" class="px-3 py-1.5 rounded-lg bg-amber-100 text-amber-900 text-xs font-bold">Đáp án</button>
+        </div>
+        <div id="sbfb-${s.id}" class="hidden p-3 rounded-xl text-xs sm:text-sm font-semibold"></div>
+      </div>
+    `).join("");
+        SATZBAU_B1L10.forEach(s => drawSB(s.id));
+      }
+      applyCustomTextsAndEditMode();
+    }
+
+    function drawSB(id) {
+      const s = SATZBAU_B1L10.find(x => x.id === id);
+      const p = sbState[id] || [];
+      const drop = document.getElementById(`sb-drop-${id}`);
+      const pool = document.getElementById(`sb-pool-${id}`);
+      if (!drop || !pool) return;
+      drop.innerHTML = p.length === 0 ? `<span class="text-xs text-slate-400">Bấm các thẻ từ bên dưới để ghép câu...</span>` :
+        p.map((wi, pos) => `<button onclick="sbState['${id}'].splice(${pos},1);drawSB('${id}')" class="px-3 py-1.5 rounded-lg bg-orange-600 text-white text-xs sm:text-sm font-bold">${s.words[wi]}</button>`).join("");
+      pool.innerHTML = s.words.map((w, wi) => `<button ${p.includes(wi) ? 'disabled' : ''} onclick="sbState['${id}'].push(${wi});drawSB('${id}')" class="px-3 py-1.5 rounded-lg border text-xs sm:text-sm font-semibold ${p.includes(wi) ? 'bg-slate-100 text-slate-300 border-slate-100' : 'bg-white border-slate-300 hover:border-orange-500'}">${w}</button>`).join("");
+    }
+
+    function checkSB(id) {
+      const s = SATZBAU_B1L10.find(x => x.id === id);
+      const built = sbState[id].map(i => s.words[i]).join(" ");
+      const fb = document.getElementById(`sbfb-${id}`);
+      fb.classList.remove("hidden", "bg-emerald-50", "text-emerald-800", "bg-rose-50", "text-rose-800", "bg-amber-50", "text-amber-900");
+      if (built === s.ans) {
+        fb.classList.add("bg-emerald-50", "text-emerald-800");
+        fb.innerHTML = `✅ <strong>Chính xác!</strong> ${s.ans}`;
+        markDone(s.id);
+      } else {
+        fb.classList.add("bg-rose-50", "text-rose-800");
+        fb.innerHTML = `❌ <strong>Chưa đúng.</strong> Kiểm tra lại trật tự từ với <i>sowohl...als auch / weder...noch / wo / was</i> nhé!`;
+      }
+    }
+
+    function showSBAns(id) {
+      const s = SATZBAU_B1L10.find(x => x.id === id);
+      const fb = document.getElementById(`sbfb-${id}`);
+      fb.className = "p-3 rounded-xl text-xs sm:text-sm font-semibold bg-amber-50 text-amber-900";
+      fb.innerHTML = `👀 Đáp án chuẩn: <b>${s.ans}</b>`;
+    }
+
+    // ============================================================================
+    // 12. TAB 6: PHÒNG LUYỆN NÓI CÙNG TRỢ LÝ AI (CHẤM ĐIỂM & SỬA LỖI B1.2 L10)
+    // ============================================================================
+    const AI_SCENARIOS = [
+      {
+        id: "fotoapparat",
+        icon: "📷",
+        title: "1. Khiếu nại Máy ảnh (A4 – Trang 4)",
+        desc: "Máy ảnh bạn mua không tốt như quảng cáo, nhưng bạn lại làm mất hóa đơn. Người bán đề nghị hoàn tiền nếu có hóa đơn — hãy thương lượng để đổi máy mới!",
+        rolePrompt: "Du bist Verkäufer in einem Elektronikgeschäft (B1.2 Lektion 10 A4). Der Kunde beschwert sich, dass sein Fotoapparat nicht so gut ist wie in der Werbung. Du bietest 'Geld zurück' an, aber nur mit Rechnung; Umtausch ist auch ohne Rechnung möglich. Antworte höflich auf B1-Niveau in 1–2 Sätzen.",
+        firstDe: "Guten Tag! Willkommen im Fotogeschäft. Wie kann ich Ihnen heute helfen?",
+        firstVi: "Xin chào! Chào mừng đến cửa hàng máy ảnh. Hôm nay tôi có thể giúp gì cho quý khách?",
+        hints: [
+          "Guten Tag! Ich bin wirklich sehr enttäuscht. Ich musste leider feststellen, dass der Fotoapparat nicht so gut ist wie in der Werbung versprochen.",
+          "Er macht weder scharfe Bilder noch funktioniert der Blitz richtig.",
+          "Ich bin mit Ihrem Vorschlag einverstanden, aber ich habe leider die Rechnung nicht mehr. Könnten wir das Gerät umtauschen?",
+          "Vielen Dank! Das finde ich sehr kulant von Ihnen."
+        ],
+        offlineReplies: [
+          { de: "Oh, das tut mir sehr leid! Ich kann verstehen, dass Sie enttäuscht sind. Wenn Sie die Rechnung dabei haben, können wir Ihnen selbstverständlich das Geld zurückgeben.", vi: "Ồ tôi rất xin lỗi! Tôi hiểu quý khách đang thất vọng. Nếu quý khách mang theo hóa đơn, tất nhiên chúng tôi sẽ hoàn tiền." },
+          { de: "Ach, Sie haben keine Rechnung mehr? Da sehe ich leider nur eine Möglichkeit: Geld zurück geht ohne Rechnung nicht, aber ein Umtausch ist überhaupt kein Problem!", vi: "À quý khách không còn hóa đơn sao? Tiếc là tôi chỉ thấy một cách: hoàn tiền thì không được, nhưng đổi sang máy khác thì hoàn toàn không vấn đề gì!" },
+          { de: "Selbstverständlich, ich kümmere mich sofort persönlich um den Umtausch. Vielen Dank für Ihr Verständnis!", vi: "Tất nhiên rồi, tôi sẽ trực tiếp xử lý việc đổi hàng ngay lập tức. Cảm ơn quý khách đã thông cảm!" }
+        ]
+      },
+      {
+        id: "fitness",
+        icon: "🏋️",
+        title: "2. Khiếu nại Phòng Gym (A4 – Trang 4)",
+        desc: "Quảng cáo phòng Gym hứa giảm 10kg nhưng bạn không giảm được. Nhân viên chỉ muốn tặng thêm buổi tập miễn phí — hãy yêu cầu hoàn lại tiền!",
+        rolePrompt: "Du bist Mitarbeiter in einem Fitnessstudio (Lektion 10 A4). Der Kunde beschwert sich, weil er im Fitnesskurs nicht wie versprochen 10 Kilo abgenommen hat und sein Geld zurückwill. Du bietest Gratisstunden an und sagst höflich, dass es kein Geld zurück gibt (1–2 Sätze, B1).",
+        firstDe: "Hallo und willkommen im Fitnessstudio FitPlus! Was kann ich für Sie tun?",
+        firstVi: "Xin chào và chào mừng đến phòng tập FitPlus! Tôi có thể giúp gì cho bạn?",
+        hints: [
+          "Guten Tag! Ich bin wirklich sehr verärgert. Es war in der Werbung versprochen, dass man 10 Kilo abnimmt.",
+          "Ich musste nun leider feststellen, dass der Kurs weder gut organisiert war noch geholfen hat.",
+          "Ich möchte keine Gratisstunden, sondern mein Geld zurück! Das geht doch nicht!",
+          "Also, ich muss sagen, das hat mich wirklich sehr enttäuscht."
+        ],
+        offlineReplies: [
+          { de: "Ach, wirklich? Das ist natürlich sehr ärgerlich. Ich kann verstehen, dass Sie enttäuscht sind. Ich kann Ihnen gern fünf Gratisstunden mit einem Trainer anbieten!", vi: "Ồ thật vậy sao? Điều đó tất nhiên rất phiền toái. Tôi hiểu bạn thất vọng. Tôi có thể tặng bạn 5 buổi tập miễn phí với huấn luyện viên!" },
+          { de: "Es tut mir wirklich leid, aber da sehe ich leider nur eine Möglichkeit: Laut Vertrag gibt es kein Geld zurück. Möchten Sie die Gratisstunden nicht doch ausprobieren?", vi: "Tôi thực sự rất tiếc, nhưng tôi chỉ thấy một cách: theo hợp đồng không hoàn lại tiền. Bạn không muốn thử các buổi tập miễn phí sao?" },
+          { de: "Ich bedauere sehr, dass ich in diesem Fall leider nichts anderes für Sie tun kann. Trotzdem wünsche ich Ihnen noch einen schönen Tag.", vi: "Tôi rất lấy làm tiếc là trong trường hợp này không thể làm gì khác cho bạn. Dù sao cũng chúc bạn một ngày tốt lành." }
+        ]
+      },
+      {
+        id: "produkt",
+        icon: "🧊",
+        title: "3. Giới thiệu Sản phẩm độc đáo (C2c & D3)",
+        desc: "Giới thiệu 'Chiếc tủ lạnh biết nấu ăn' (der kochende Kühlschrank) hoặc thanh sô-cô-la sáng tạo (Winterzauber) dùng Partizip I và 'sowohl...als auch'!",
+        rolePrompt: "Du bist ein neugieriger Besucher auf einer Produktmesse (Lektion 10 C2c / D3). Der Lernende stellt dir ein ungewöhnliches Produkt vor (z.B. 'der kochende Kühlschrank', 'das schrumpfende Auto' oder seine Lieblingsschokolade). Reagiere begeistert ('Unglaublich!', 'Wahnsinn!') und stelle kurze B1-Fragen.",
+        firstDe: "Hallo! Ihr Messestand sieht ja spannend aus! Welches besondere Produkt möchten Sie mir heute vorstellen?",
+        firstVi: "Xin chào! Gian hàng của bạn trông thú vị quá! Hôm nay bạn muốn giới thiệu sản phẩm đặc biệt nào cho tôi vậy?",
+        hints: [
+          "Unser kochender Kühlschrank ist einfach super! Er kann sowohl kühlen als auch kochen.",
+          "Stellen Sie sich nur vor, er bestellt selbstständig alles, was er braucht, im Online-Supermarkt!",
+          "Das Beste kommt noch: Er reinigt sich selbstständig und das Essen gelingt immer!",
+          "Oder probieren Sie unsere neue Schokolade Winterzauber: dunkle Schokolade mit Ingwer, Zimt und Honig!"
+        ],
+        offlineReplies: [
+          { de: "Unglaublich! Das ist ja nicht zu glauben! Und was kann Ihr Produkt noch besonders gut?", vi: "Không thể tin nổi! Thật khó tin quá! Thế sản phẩm của bạn còn làm được gì đặc biệt nữa không?" },
+          { de: "Wahnsinn! Das klingt wirklich praktisch für den Alltag. Und wie viel soll dieses tolle Produkt kosten?", vi: "Đỉnh thật! Nghe thực sự tiện lợi cho đời sống hằng ngày. Thế sản phẩm tuyệt vời này có giá bao nhiêu?" },
+          { de: "Vielen Dank für die spannende Vorstellung! Ich glaube, dieses Produkt wird ein großer Erfolg!", vi: "Cảm ơn bạn vì phần giới thiệu hấp dẫn! Tôi tin sản phẩm này sẽ thành công rực rỡ!" }
+        ]
+      }
+    ];
+
+    let aiScenarioId = "fotoapparat";
+    let aiChats = {};
+    let aiAutoSpeak = true;
+    let aiLoading = false;
+    let isListening = false;
+    let speechRec = null;
+
+    function ensureAiChat(scId) {
+      if (!aiChats[scId] || aiChats[scId].length === 0) {
+        const sc = AI_SCENARIOS.find(x => x.id === scId);
+        aiChats[scId] = [{ role: "ai", de: sc.firstDe, vi: sc.firstVi }];
+      }
+    }
+
+    function getAiStats(scId) {
+      const msgs = (aiChats[scId] || []).filter(m => m.role === "user" && m.eval);
+      if (msgs.length === 0) return { turns: 0, avg: "--" };
+      const sum = msgs.reduce((acc, m) => acc + (Number(m.eval.score) || 0), 0);
+      return { turns: msgs.length, avg: (sum / msgs.length).toFixed(1) };
+    }
+
+    function speakAiMsg(idx) {
+      const m = (aiChats[aiScenarioId] || [])[idx];
+      if (m && m.de) speakDe(m.de);
+    }
+
+    function speakAiCorrected(idx) {
+      const m = (aiChats[aiScenarioId] || [])[idx];
+      if (m && m.eval && m.eval.correctedDe) speakDe(m.eval.correctedDe);
+      else if (m && m.de) speakDe(m.de);
+    }
+
+    function fillAiHint(hintIdx) {
+      const sc = AI_SCENARIOS.find(x => x.id === aiScenarioId);
+      const inp = document.getElementById("ai-input");
+      if (sc && sc.hints[hintIdx] && inp) { inp.value = sc.hints[hintIdx]; inp.focus(); }
+    }
+
+    function renderSpeakingAI() {
+      ensureAiChat(aiScenarioId);
+      const sc = AI_SCENARIOS.find(x => x.id === aiScenarioId);
+      const msgs = aiChats[aiScenarioId];
+      const stats = getAiStats(aiScenarioId);
+      const hasSpeechRec = !!(window.SpeechRecognition || window.webkitSpeechRecognition);
+
+      document.getElementById("app-main").innerHTML = `
+    <div id="ai-chat-wrap" class="fade-in space-y-4">
+      <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="font-extrabold text-slate-900 text-base sm:text-lg">🎙️ Phòng Luyện Nói B1.2 Cùng Trợ Lý AI (Chấm điểm &amp; Sửa lỗi)</h2>
+            <p class="text-xs text-slate-500">Nói trực tiếp qua Micro (hoặc gõ câu) — Trợ lý AI chấm điểm 0–10, sửa lỗi ngữ pháp Lektion 10 và đối đáp tự nhiên.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="px-3 py-1 rounded-full bg-orange-50 text-orange-800 border border-orange-200 text-xs font-extrabold">Điểm TB: ${stats.avg}/10 (${stats.turns} lượt)</span>
+            <label class="flex items-center gap-1.5 text-xs font-bold text-slate-600 cursor-pointer bg-slate-100 px-2.5 py-1 rounded-lg">
+              <input type="checkbox" ${aiAutoSpeak ? 'checked' : ''} onchange="aiAutoSpeak=this.checked" />
+              🔊 Tự đọc
+            </label>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+          ${AI_SCENARIOS.map(s => `
+            <button onclick="selectAiScenario('${s.id}')" class="text-left p-3 rounded-2xl border-2 transition ${s.id === aiScenarioId ? 'bg-orange-50 border-orange-500 shadow-2xs' : 'bg-slate-50 border-slate-200 hover:border-orange-300'}">
+              <div class="font-extrabold text-sm text-slate-900">${s.icon} ${s.title}</div>
+              <div class="text-xs text-slate-600 mt-1 leading-snug">${s.desc}</div>
+            </button>
+          `).join("")}
+        </div>
+      </div>
+
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-xs overflow-hidden flex flex-col">
+        <div class="px-5 py-3 bg-slate-900 text-white flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-orange-400"></span>
+            <span class="font-bold text-xs sm:text-sm">Trợ lý tiếng Đức B1.2 • ${sc.title}</span>
+          </div>
+          <button onclick="resetAiScenario()" class="px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-bold transition">↺ Bắt đầu lại</button>
+        </div>
+
+        <div id="ai-messages" class="p-4 sm:p-5 space-y-4 max-h-[52vh] overflow-y-auto bg-slate-50/60">
+          ${msgs.map((m, idx) => {
+        if (m.role === "ai") {
+          return `
+                <div class="flex items-start gap-2.5">
+                  <div class="w-8 h-8 rounded-full bg-orange-600 text-white font-extrabold text-xs flex items-center justify-center shrink-0">AI</div>
+                  <div class="max-w-[85%] bg-white border border-slate-200 rounded-2xl rounded-tl-sm p-3.5 shadow-2xs space-y-1.5">
+                    <div class="flex items-start justify-between gap-2">
+                      <div class="font-bold text-slate-900 text-sm sm:text-base">${m.de}</div>
+                      <button onclick="speakAiMsg(${idx})" class="shrink-0 px-2 py-0.5 rounded-lg bg-orange-50 hover:bg-orange-600 hover:text-white text-orange-700 text-xs font-bold transition">🔊</button>
+                    </div>
+                    <div class="text-xs text-slate-500">${m.vi}</div>
+                  </div>
+                </div>
+              `;
+        } else {
+          const ev = m.eval;
+          const scColor = ev && ev.score >= 8 ? 'bg-emerald-100 text-emerald-800 border-emerald-300' : ev && ev.score >= 5 ? 'bg-amber-100 text-amber-900 border-amber-300' : 'bg-rose-100 text-rose-800 border-rose-300';
+          return `
+                <div class="flex flex-col items-end space-y-2">
+                  <div class="max-w-[85%] bg-orange-600 text-white rounded-2xl rounded-tr-sm px-4 py-2.5 shadow-xs text-sm sm:text-base font-semibold">${m.de}</div>
+                  ${ev ? `
+                    <div class="max-w-[92%] w-full sm:w-[82%] bg-white border-2 ${ev.isCorrect ? 'border-emerald-200' : 'border-amber-200'} rounded-2xl p-3.5 shadow-xs space-y-2 text-xs sm:text-sm">
+                      <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="px-2.5 py-0.5 rounded-full font-extrabold border ${scColor}">⭐ Điểm: ${ev.score}/10 ${ev.isCorrect ? '• Chuẩn B1!' : '• Cần chỉnh nhẹ'}</span>
+                        <button onclick="speakAiCorrected(${idx})" class="px-2.5 py-0.5 rounded-lg bg-slate-100 hover:bg-orange-100 text-slate-700 font-bold text-xs">🔊 Nghe câu chuẩn</button>
+                      </div>
+                      <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-950">
+                        <strong>✅ Câu chuẩn tự nhiên:</strong> ${ev.correctedDe}
+                      </div>
+                      ${ev.errors && ev.errors.length > 0 ? `
+                        <div class="space-y-1.5">
+                          <div class="font-extrabold text-rose-700 text-xs">🔧 Phân tích lỗi sai:</div>
+                          ${ev.errors.map(er => `<div class="p-2 rounded-lg bg-rose-50 border border-rose-200 text-rose-950 text-xs"><span class="line-through text-rose-600 font-bold">${er.wrong}</span> → <strong class="text-emerald-700">${er.right}</strong>: ${er.reasonVi}</div>`).join("")}
+                        </div>
+                      ` : ''}
+                      ${ev.tipVi ? `<div class="text-xs text-slate-600">💡 <strong>Mẹo:</strong> ${ev.tipVi}</div>` : ''}
+                    </div>
+                  ` : ''}
+                </div>
+              `;
+        }
+      }).join("")}
+
+          ${aiLoading ? `<div class="flex items-center gap-2.5"><div class="w-8 h-8 rounded-full bg-orange-600 text-white font-extrabold text-xs flex items-center justify-center shrink-0">AI</div><div class="bg-white border border-slate-200 rounded-2xl px-4 py-2.5 text-xs sm:text-sm font-bold text-slate-500">⏳ Trợ lý đang chấm điểm &amp; phản hồi...</div></div>` : ''}
+        </div>
+
+        <div class="px-4 py-2.5 bg-amber-50/70 border-t border-amber-200/70">
+          <div class="text-[11px] font-extrabold text-amber-900 mb-1.5">💡 Gợi ý câu nói B1.2 (bấm để điền nhanh hoặc đọc theo):</div>
+          <div class="flex flex-wrap gap-1.5">
+            ${sc.hints.map((h, hi) => `<button onclick="fillAiHint(${hi})" class="px-2.5 py-1 rounded-lg bg-white hover:bg-amber-100 border border-amber-200 text-xs font-semibold text-slate-800 transition">${h}</button>`).join("")}
+          </div>
+        </div>
+
+        <div class="p-3.5 bg-white border-t border-slate-200 space-y-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="mic-btn" onclick="toggleVoiceInput()" ${aiLoading ? 'disabled' : ''} class="px-4 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm transition flex items-center gap-1.5 ${isListening ? 'bg-rose-600 text-white pulse-mic' : 'bg-slate-900 hover:bg-orange-600 text-white'}">
+              ${isListening ? '⏹ Đang nghe... (Bấm dừng)' : '🎙️ Bấm để nói (de-DE)'}
+            </button>
+            <input id="ai-input" type="text" ${aiLoading ? 'disabled' : ''} placeholder="${hasSpeechRec ? 'Bấm Micro để nói tiếng Đức, hoặc gõ câu trả lời tại đây...' : 'Gõ câu trả lời tiếng Đức của bạn tại đây...'}" onkeydown="if(event.key==='Enter') sendAiTurn()" class="flex-1 min-w-[200px] px-3.5 py-2.5 rounded-xl border-2 border-slate-300 focus:border-orange-600 outline-none text-sm font-semibold" />
+            <button onclick="sendAiTurn()" ${aiLoading ? 'disabled' : ''} class="px-5 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-700 disabled:opacity-50 text-white font-extrabold text-xs sm:text-sm transition">
+              Gửi &amp; Chấm điểm ➤
+            </button>
+          </div>
+          <div id="mic-status" class="text-xs font-semibold text-slate-500 min-h-[16px]">
+            ${hasSpeechRec ? 'Mẹo: Bấm Micro, nói rõ câu tiếng Đức rồi bấm "Gửi & Chấm điểm".' : '⚠️ Trình duyệt này không hỗ trợ nhận diện giọng nói tự động — bạn có thể gõ câu trả lời để Trợ lý AI chấm điểm nhé!'}
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+
+      const msgBox = document.getElementById("ai-messages");
+      if (msgBox) msgBox.scrollTop = msgBox.scrollHeight;
+    }
+
+    function selectAiScenario(id) {
+      stopVoiceInput(); aiScenarioId = id; ensureAiChat(id); renderSpeakingAI();
+      if (aiAutoSpeak) speakDe(AI_SCENARIOS.find(x => x.id === id).firstDe);
+    }
+    function resetAiScenario() {
+      stopVoiceInput(); delete aiChats[aiScenarioId]; ensureAiChat(aiScenarioId); renderSpeakingAI(); showToast("Đã bắt đầu lại hội thoại!");
+    }
+    function stopVoiceInput() {
+      if (speechRec && isListening) { try { speechRec.stop(); } catch (e) { } }
+      isListening = false;
+    }
+
+    function toggleVoiceInput() {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) { showToast("Trình duyệt không hỗ trợ nhận diện giọng nói. Bạn hãy gõ câu trả lời nhé!"); return; }
+      if (isListening) { stopVoiceInput(); renderSpeakingAI(); return; }
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+
+      speechRec = new SR();
+      speechRec.lang = "de-DE"; speechRec.interimResults = true; speechRec.continuous = false;
+
+      speechRec.onstart = () => {
+        isListening = true;
+        const btn = document.getElementById("mic-btn");
+        const st = document.getElementById("mic-status");
+        if (btn) { btn.textContent = "⏹ Đang nghe... (Bấm dừng)"; btn.className = "px-4 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm transition flex items-center gap-1.5 bg-rose-600 text-white pulse-mic"; }
+        if (st) st.innerHTML = `<span class="text-rose-600 font-bold">🎙️ Đang lắng nghe tiếng Đức (de-DE)... Hãy nói câu của bạn!</span>`;
+      };
+      speechRec.onresult = (event) => {
+        let tr = "";
+        for (let i = 0; i < event.results.length; i++) tr += event.results[i][0].transcript;
+        const inp = document.getElementById("ai-input");
+        if (inp) inp.value = tr.trim();
+      };
+      speechRec.onerror = (e) => {
+        isListening = false;
+        const st = document.getElementById("mic-status");
+        if (st) st.innerHTML = `<span class="text-rose-600">⚠️ Không thu được giọng nói (${e.error}). Hãy kiểm tra quyền Micro hoặc gõ trực tiếp!</span>`;
+        const btn = document.getElementById("mic-btn");
+        if (btn) { btn.textContent = "🎙️ Bấm để nói (de-DE)"; btn.className = "px-4 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm transition flex items-center gap-1.5 bg-slate-900 hover:bg-orange-600 text-white"; }
+      };
+      speechRec.onend = () => {
+        isListening = false;
+        const btn = document.getElementById("mic-btn");
+        if (btn) { btn.textContent = "🎙️ Bấm để nói (de-DE)"; btn.className = "px-4 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm transition flex items-center gap-1.5 bg-slate-900 hover:bg-orange-600 text-white"; }
+        const inp = document.getElementById("ai-input");
+        if (inp && inp.value.trim()) {
+          const st = document.getElementById("mic-status");
+          if (st) st.innerHTML = `<span class="text-emerald-700 font-bold">✓ Đã nhận diện giọng nói! Bấm "Gửi &amp; Chấm điểm".</span>`;
+        }
+      };
+      try { speechRec.start(); } catch (err) { showToast("Không thể bật Micro. Vui lòng thử lại hoặc gõ chữ."); }
+    }
+
+    // Offline B1.2 Lektion 10 evaluator fallback
+    function evaluateLocallyB1L10(userText, sc) {
+      let corrected = userText.trim();
+      const errors = [];
+      let score = 10;
+
+      const rules = [
+        { re: /\bweder\b[^,.!?]*\b(nicht|kein|keine|keinen)\b/i, rep: (m) => m.replace(/\b(nicht|kein|keine|keinen)\s+/gi, ""), wrong: "weder ... nicht/kein", right: "Bỏ nicht/kein sau weder...noch", reason: "Bản thân 'weder ... noch' đã mang nghĩa phủ định, không dùng phủ định kép!" },
+        { re: /\bsowohl\b[^,.!?]*\bnoch\b/i, rep: (m) => m.replace(/\bnoch\b/i, "als auch"), wrong: "sowohl ... noch", right: "sowohl ... als auch", reason: "Cặp liên từ đúng là 'sowohl ... als auch' (không ghép với 'noch')." },
+        { re: /\b(alles|nichts|etwas)\s*,\s*das\b/i, rep: (m, p) => `${p}, was`, wrong: "alles/nichts/etwas, das", right: "alles/nichts/etwas, was", reason: "Sau đại từ bất định 'alles, nichts, etwas' bắt buộc dùng 'was'." }
+      ];
+
+      rules.forEach(r => {
+        if (r.re.test(corrected)) {
+          corrected = corrected.replace(r.re, r.rep);
+          errors.push({ wrong: r.wrong, right: r.right, reasonVi: r.reason });
+          score -= 2;
+        }
+      });
+
+      if (corrected.length > 0 && corrected[0] !== corrected[0].toUpperCase()) {
+        errors.push({ wrong: corrected[0] + "...", right: corrected[0].toUpperCase() + "...", reasonVi: "Đầu câu tiếng Đức cần viết hoa." });
+        corrected = corrected[0].toUpperCase() + corrected.slice(1);
+        score -= 1;
+      }
+
+      if (corrected.split(/\s+/).length < 4) {
+        score = Math.min(score, 6);
+        errors.push({ wrong: "Câu hơi ngắn cho trình độ B1", right: "Mở rộng câu với sowohl...als auch / weder...noch / dass", reasonVi: "Ở B1.2, bạn nên nói câu đầy đủ ý và áp dụng cấu trúc của Lektion 10." });
+      }
+
+      const userTurns = (aiChats[aiScenarioId] || []).filter(m => m.role === "user").length;
+      const reply = sc.offlineReplies[(userTurns - 1) % sc.offlineReplies.length];
+      score = Math.max(2, Math.min(10, score));
+
+      return {
+        score,
+        isCorrect: errors.length === 0,
+        correctedDe: corrected,
+        errors,
+        tipVi: errors.length === 0 ? "Rất tốt! Câu nói tự nhiên và đạt chuẩn B1.2 Lektion 10." : "Xem kỹ các lỗi nhỏ bên trên và thử áp dụng cấu trúc Lektion 10 ở lượt tiếp theo nhé!",
+        replyDe: reply.de,
+        replyVi: reply.vi
+      };
+    }
+
+    async function fetchGeminiWithBackoff(payload) {
+      const apiKey = "";
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+      const delays = [800, 1600];
+      for (let attempt = 0; attempt <= delays.length; attempt++) {
+        try {
+          const resp = await fetch(apiUrl, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+          if (resp.ok) return await resp.json();
+          if (attempt < delays.length && (resp.status === 429 || resp.status >= 500)) { await new Promise(r => setTimeout(r, delays[attempt])); continue; }
+          throw new Error(`HTTP ${resp.status}`);
+        } catch (err) {
+          if (attempt < delays.length) await new Promise(r => setTimeout(r, delays[attempt]));
+          else throw err;
+        }
+      }
+    }
+
+    async function sendAiTurn() {
+      stopVoiceInput();
+      const inp = document.getElementById("ai-input");
+      if (!inp || aiLoading) return;
+      const userText = inp.value.trim();
+      if (!userText) { showToast("Hãy nói hoặc nhập câu tiếng Đức trước khi gửi!"); return; }
+
+      ensureAiChat(aiScenarioId);
+      const sc = AI_SCENARIOS.find(x => x.id === aiScenarioId);
+      const userMsg = { role: "user", de: userText, eval: null };
+      aiChats[aiScenarioId].push(userMsg);
+      aiLoading = true;
+      renderSpeakingAI();
+
+      const recentHistory = aiChats[aiScenarioId].slice(-8).map(m => `${m.role === 'ai' ? 'Tutor' : 'Student'}: ${m.de}`).join("\n");
+      const systemPrompt = `You are a supportive, accurate German B1.2 speaking tutor for Vietnamese students studying Schritte plus Neu B1.2 Lektion 10 (Werbung und Konsum, sowohl...als auch, weder...noch, Relativsatz mit wo/was, Partizip I als Adjektiv, sich beschweren, Produkte vorstellen).
+Scenario role: ${sc.rolePrompt}
+Evaluate the student's latest German utterance strictly for B1 grammar and continue the conversation naturally in 1–2 clear B1 sentences. All explanations and translations MUST be in Vietnamese.`;
+
+      const payload = {
+        contents: [{ role: "user", parts: [{ text: `Conversation:\n${recentHistory}\n\nEvaluate the student's last message ("${userText}") and reply in character.` }] }],
+        systemInstruction: { parts: [{ text: systemPrompt }] },
+        generationConfig: {
+          responseMimeType: "application/json",
+          responseSchema: {
+            type: "OBJECT",
+            properties: {
+              score: { type: "INTEGER" },
+              isCorrect: { type: "BOOLEAN" },
+              correctedDe: { type: "STRING" },
+              errors: {
+                type: "ARRAY",
+                items: {
+                  type: "OBJECT",
+                  properties: { wrong: { type: "STRING" }, right: { type: "STRING" }, reasonVi: { type: "STRING" } },
+                  required: ["wrong", "right", "reasonVi"]
+                }
+              },
+              tipVi: { type: "STRING" },
+              replyDe: { type: "STRING" },
+              replyVi: { type: "STRING" }
+            },
+            required: ["score", "isCorrect", "correctedDe", "errors", "tipVi", "replyDe", "replyVi"]
+          }
+        }
+      };
+
+      let data = null;
+      try {
+        const result = await fetchGeminiWithBackoff(payload);
+        const rawJson = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (rawJson) data = JSON.parse(rawJson);
+      } catch (err) {
+        data = evaluateLocallyB1L10(userText, sc);
+      }
+      if (!data) data = evaluateLocallyB1L10(userText, sc);
+
+      userMsg.eval = {
+        score: Math.min(10, Math.max(0, Number(data.score) || 0)),
+        isCorrect: !!data.isCorrect,
+        correctedDe: data.correctedDe || userText,
+        errors: Array.isArray(data.errors) ? data.errors : [],
+        tipVi: data.tipVi || ""
+      };
+
+      if (!userMsg.eval.isCorrect && userMsg.eval.correctedDe) {
+        addFehler({
+          id: `ai_${Date.now()}`,
+          cat: `Luyện nói AI (${sc.title.split(".")[0]})`,
+          prompt: `Sửa câu nói của bạn: "${userText}"`,
+          ans: [userMsg.eval.correctedDe],
+          displayAns: userMsg.eval.correctedDe,
+          userAns: userText,
+          exp: userMsg.eval.errors.map(e => `${e.wrong} → ${e.right} (${e.reasonVi})`).join("; ") || userMsg.eval.tipVi
+        });
+      }
+
+      aiChats[aiScenarioId].push({ role: "ai", de: data.replyDe, vi: data.replyVi });
+      aiLoading = false;
+      renderSpeakingAI();
+      if (aiAutoSpeak && data.replyDe) speakDe(data.replyDe);
+    }
+
+    // ============================================================================
+    // 13. TAB 7: SỔ LỖI SAI (FEHLERBUCH)
+    // ============================================================================
+    function renderFehler() {
+      const main = document.getElementById("app-main");
+      if (state.fehlerbuch.length === 0) {
+        main.innerHTML = `
+      <div class="fade-in max-w-lg mx-auto bg-white rounded-3xl p-10 border border-slate-200 text-center space-y-2">
+        <div class="text-4xl">🎉</div>
+        <h3 class="font-extrabold text-slate-900 text-lg">Sổ lỗi sai đang trống!</h3>
+        <p class="text-sm text-slate-500">Mọi câu làm sai từ Khảo từ, Đọc hiểu, Bài tập ngữ pháp hoặc Luyện nói AI sẽ tự động lưu tại đây để bạn ôn lại.</p>
+      </div>
+    `;
+        return;
+      }
+
+      main.innerHTML = `
+    <div class="fade-in max-w-3xl mx-auto space-y-3">
+      <div class="flex items-center justify-between">
+        <span class="text-sm font-bold text-slate-600">Có <strong class="text-rose-600">${state.fehlerbuch.length}</strong> câu cần ôn lại:</span>
+        <button onclick="state.fehlerbuch=[];saveState();renderFehler();showToast('Đã xóa sổ lỗi sai!');" class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-600 hover:bg-rose-50 hover:text-rose-700">🗑️ Xóa tất cả</button>
+      </div>
+      ${state.fehlerbuch.map(f => `
+        <div class="bg-white rounded-2xl p-5 border border-rose-200 shadow-xs space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 text-xs font-bold">${f.cat}</span>
+            <button onclick="removeFehler('${f.id}');renderFehler()" class="text-xs font-bold text-slate-400 hover:text-slate-700">✕ Bỏ qua</button>
+          </div>
+          <p class="font-bold text-slate-900 text-sm sm:text-base">${f.prompt}</p>
+          <p class="text-xs text-rose-600 font-semibold">Lần trước bạn chọn/nhập: <strong>${f.userAns}</strong></p>
+          <div class="flex flex-wrap gap-2">
+            <input id="fbinp-${f.id}" type="text" placeholder="Nhập lại đáp án đúng..." onkeydown="if(event.key==='Enter') retryFehler('${f.id}')" class="flex-1 min-w-[200px] px-3.5 py-2 rounded-xl border border-slate-300 focus:border-orange-600 outline-none text-sm font-semibold" />
+            <button onclick="retryFehler('${f.id}')" class="px-4 py-2 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs sm:text-sm">Kiểm tra</button>
+          </div>
+          <div id="fbmsg-${f.id}" class="hidden text-xs font-semibold"></div>
+        </div>
+      `).join("")}
+    </div>
+  `;
+    }
+
+    function retryFehler(id) {
+      const f = state.fehlerbuch.find(x => x.id === id);
+      const val = document.getElementById(`fbinp-${id}`).value.trim();
+      const msg = document.getElementById(`fbmsg-${id}`);
+      const ok = f.ans.some(a => normNoPunct(a) === normNoPunct(val));
+      if (ok) {
+        showToast("🎉 Chính xác! Đã gỡ khỏi Sổ lỗi sai.");
+        removeFehler(id);
+        renderFehler();
+      } else {
+        msg.className = "text-xs font-semibold text-rose-700";
+        msg.innerHTML = `❌ Chưa đúng. Đáp án chuẩn: <b>${f.displayAns}</b> (${f.exp})`;
+      }
+    }
+
+    // ============================================================================
+    // 14. INIT
+    // ============================================================================
+    loadState();
+    applyFontSize();
+    updateHeaderStats();
+    switchTab("grammar");
+  </script>
+</body>
+
+</html>

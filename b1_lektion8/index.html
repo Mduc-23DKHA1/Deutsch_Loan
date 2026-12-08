@@ -44,7 +44,12 @@
     @keyframes alarmShake { 0%,100%{transform:translate(0,0)} 20%{transform:translate(-10px,-3px)} 40%{transform:translate(10px,3px)} 60%{transform:translate(-8px,2px)} 80%{transform:translate(8px,-2px)} }
     .alarm-flash { animation: alarmFlash 0.35s ease-in-out 5; }
     @keyframes alarmFlash { 0%,100%{background-color:rgba(136,19,55,0.92)} 50%{background-color:rgba(220,38,38,0.96)} }
-  </style>
+  
+#focus-pill{display:none!important} #exam-root[hidden]{display:none!important}
+#exam-root{position:fixed;inset:0;z-index:200;background:#f1f5f9;overflow:auto;overscroll-behavior:contain;color:#0f172a;line-height:1.5;font-size:16px}
+.exam-shell{max-width:950px;margin:auto;padding:0 12px 40px}.exam-top{position:sticky;top:0;z-index:2;background:#fff;padding:12px;display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid #cbd5e1;box-shadow:0 2px 6px #0001}.exam-top #exam-clock{font-size:25px;font-variant-numeric:tabular-nums;color:#4338ca;white-space:nowrap}.exam-top #exam-clock.urgent{color:#b91c1c}.exam-muted{font-size:13px;color:#475569}.exam-card{background:white;border:1px solid #cbd5e1;border-radius:14px;padding:16px;margin:12px 0;overflow-wrap:anywhere}.exam-card h2{font-size:24px;font-weight:800}.exam-card h3,.exam-prompt{font-weight:700}.exam-card p{margin:8px 0}.exam-passage{white-space:pre-wrap}.exam-controls,.exam-char{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.exam-options{display:grid;gap:8px}.exam-shell button{background:#e2e8f0;border:1px solid #94a3b8;border-radius:9px;padding:9px 12px;font-weight:600;cursor:pointer}.exam-shell button.chosen{background:#dbeafe;border:2px solid #2563eb;color:#1e3a8a}.exam-shell button:disabled{cursor:default;opacity:.75}.exam-shell button[data-start],.exam-shell button[data-resume],.exam-shell button[data-finish]{background:#4338ca;color:white}.exam-shell .exam-option{text-align:left}.exam-shell input{border:1px solid #94a3b8;border-radius:8px;padding:10px;width:100%;max-width:480px;background:white;color:#0f172a;margin:8px 0}.exam-order{border:1px dashed #64748b;padding:10px;min-height:44px}.exam-score{font-size:26px;font-weight:800;color:#4338ca}.exam-shell table{width:100%;border-collapse:collapse;font-size:14px;margin:12px 0}.exam-shell td,.exam-shell th{padding:7px;border-bottom:1px solid #cbd5e1;text-align:left}.exam-shell details p{border-top:1px solid #cbd5e1;padding-top:8px}.exam-shell summary{cursor:pointer;font-weight:700}.exam-shell #exam-error{color:#b91c1c}.exam-shell hr{margin:16px 0}
+
+</style>
 </head>
 <body class="bg-slate-100 text-slate-900 min-h-screen antialiased pb-24">
 
@@ -89,26 +94,6 @@
         </div>
         <div id="stat-pill" class="px-3 py-1.5 rounded-xl bg-sky-50 text-sky-900 border border-sky-200 font-bold text-xs sm:text-sm">
           Đã đạt: 0/62
-        </div>
-        <div>
-          <h1 class="font-extrabold text-slate-900 text-sm sm:text-base leading-tight">Schritte plus Neu B1.2 – Lektion 8 Master</h1>
-          <p class="text-xs text-slate-500 font-medium">falls · je...desto · Relativsatz mit Präp. · Adjektiv als Nomen · n-Deklination (Trang 96–102)</p>
-        </div>
-      </div>
-
-      <div class="flex items-center gap-2 flex-wrap">
-        <!-- Chỉnh cỡ chữ -->
-        <div class="flex items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200" title="Điều chỉnh cỡ chữ">
-          <button onclick="changeFontSize(-1)" class="px-2 py-1 rounded-lg bg-white hover:bg-sky-600 hover:text-white text-slate-700 font-extrabold text-xs transition">A-</button>
-          <span id="fs-label" class="text-[11px] font-bold text-slate-600 px-1">16px</span>
-          <button onclick="changeFontSize(1)" class="px-2 py-1 rounded-lg bg-white hover:bg-sky-600 hover:text-white text-slate-700 font-extrabold text-xs transition">A+</button>
-        </div>
-        <!-- Sửa chữ trực tiếp -->
-        <button id="edit-mode-btn" onclick="toggleEditMode()" class="px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 font-bold text-xs sm:text-sm transition">
-          ✏️ Sửa chữ
-        </button>
-        <div id="stat-pill" class="px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200 font-bold text-xs sm:text-sm">
-          Đã đạt: 0/56
         </div>
         <button onclick="openResetModal()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-rose-50 hover:text-rose-700 text-slate-600 font-bold text-xs transition">
           ↺ Reset
@@ -1400,7 +1385,6 @@ function renderFillCard(f, sourceLabel) {
       <div class="flex flex-wrap gap-2">
         <input id="finp-${f.id}" type="text" placeholder="Nhập đáp án..." onkeydown="if(event.key==='Enter') checkFillItem('${f.id}','${sourceLabel}')" class="flex-1 min-w-[200px] max-w-sm px-3.5 py-2 rounded-xl border border-slate-300 focus:border-sky-600 outline-none text-sm font-bold" />
         <button onclick="checkFillItem('${f.id}','${sourceLabel}')" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold">Kiểm tra</button>
-        <button onclick="showFillHint('${f.id}')" class="px-3 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">💡 Gợi ý</button>
         <button onclick="revealFillItem('${f.id}')" class="px-3 py-2 rounded-xl bg-amber-100 text-amber-900 text-xs font-bold">Đáp án</button>
       </div>
       <div id="ffb-${f.id}" class="hidden p-2.5 rounded-xl text-xs sm:text-sm font-semibold"></div>
@@ -1425,7 +1409,7 @@ function checkFillItem(id, sourceLabel) {
     markDone(f.id);
   } else {
     fb.classList.add("bg-rose-50", "text-rose-800");
-    fb.innerHTML = `❌ <strong>Chưa đúng.</strong> Gợi ý: ${f.hint} (Đã lưu vào Sổ lỗi sai)`;
+    fb.innerHTML = `❌ <strong>Chưa đúng.</strong> (Đã lưu vào Sổ lỗi sai)`;
     inp.classList.add("border-rose-500");
     addFehler({ id: f.id, cat: sourceLabel, prompt: f.prompt, ans: f.ans, displayAns: f.ans[0], userAns: val, exp: f.hint });
   }
@@ -1435,7 +1419,7 @@ function showFillHint(id) {
   const f = findFillItem(id);
   const fb = document.getElementById(`ffb-${id}`);
   fb.className = "p-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-50 text-slate-700 border border-slate-200";
-  fb.innerHTML = `💡 ${f.hint}`;
+  fb.innerHTML = `Hãy tự hoàn thành câu trước khi xem đáp án.`;
 }
 
 function revealFillItem(id) {
@@ -1499,6 +1483,21 @@ function renderEx2() {
   applyCustomTextsAndEditMode();
 }
 
+function shuffledSentenceIndices(words, answer) {
+  const ids = words.map((_, i) => i);
+  const norm = v => String(v).trim().replace(/\s+/g, ' ').toLowerCase();
+  const target = norm(answer);
+  const valid = a => norm(a.map(i => words[i]).join(' ')) !== target && a.some((v,i) => v !== i);
+  for(let attempt=0; attempt<32; attempt++) {
+    for(let i=ids.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]];}
+    if(valid(ids)) return ids.slice();
+  }
+  for(let i=0;i<words.length;i++) for(let j=i+1;j<words.length;j++){
+    const a=words.map((_,k)=>k);[a[i],a[j]]=[a[j],a[i]];if(valid(a))return a;
+  }
+  return ids;
+}
+const practiceWordPools = Object.create(null);
 function drawSB(id) {
   const s = SATZBAU_B1L8.find(x => x.id === id);
   const p = sbState[id] || [];
@@ -1507,7 +1506,8 @@ function drawSB(id) {
   if (!drop || !pool) return;
   drop.innerHTML = p.length === 0 ? `<span class="text-xs text-slate-400">Bấm các thẻ từ bên dưới để ghép câu...</span>` :
     p.map((wi, pos) => `<button onclick="sbState['${id}'].splice(${pos},1);drawSB('${id}')" class="px-3 py-1.5 rounded-lg bg-sky-600 text-white text-xs sm:text-sm font-bold">${s.words[wi]}</button>`).join("");
-  pool.innerHTML = s.words.map((w, wi) => `<button ${p.includes(wi)?'disabled':''} onclick="sbState['${id}'].push(${wi});drawSB('${id}')" class="px-3 py-1.5 rounded-lg border text-xs sm:text-sm font-semibold ${p.includes(wi)?'bg-slate-100 text-slate-300 border-slate-100':'bg-white border-slate-300 hover:border-sky-500'}">${w}</button>`).join("");
+  const poolIndices = practiceWordPools[id] || (practiceWordPools[id] = shuffledSentenceIndices(s.words,s.ans));
+  pool.innerHTML = poolIndices.map(wi => { const w=s.words[wi]; return `<button ${p.includes(wi)?'disabled':''} onclick="sbState['${id}'].push(${wi});drawSB('${id}')" class="px-3 py-1.5 rounded-lg border text-xs sm:text-sm font-semibold ${p.includes(wi)?'bg-slate-100 text-slate-300 border-slate-100':'bg-white border-slate-300 hover:border-sky-500'}">${w}</button>`; }).join("");
 }
 
 function checkSB(id) {
@@ -2020,11 +2020,90 @@ function retryFehler(id) {
 // 14. INIT
 // ============================================================================
 loadState();
+state.focusLocked = false; state.focusViolations = 0; state.focusLog = [];
 applyFontSize();
 updateHeaderStats();
 updateFocusUI();
-initFocusGuard();
+
 switchTab("grammar");
+</script>
+<script>
+(() => {
+const PIN = '2026', DURATION = 30*60*1000;
+const key = STORAGE_KEY + ':exam:v1:' + location.pathname;
+const groups = [
+ {name:'3. Đọc hiểu', items: READING_TEXTS.flatMap(r=>r.qs.map((q,i)=>({...q,kind:'choice',passage:i===0?r:null})))},
+ {name:'4. Bài tập ngữ pháp', items:[...EX1_MCQ.map(q=>({...q,kind:'choice'})),...EX1_FILL.map(q=>({...q,kind:'fill'}))]},
+ {name:'5. Bài tập vận dụng', items:[...EX2_MCQ.map(q=>({...q,kind:'choice'})),...EX2_FILL.map(q=>({...q,kind:'fill'})),...SATZBAU_B1L8.map(q=>({...q,kind:'order'}))]}
+];
+const all=groups.flatMap(g=>g.items), fresh=()=>({status:'ready',answers:{},drafts:{},wordPools:{},section:0,remaining:DURATION,deadline:0,violations:0,log:[],notice:false});
+let exam=fresh(); try {const saved=JSON.parse(localStorage.getItem(key));if(saved) exam={...fresh(),...saved};}catch(e){}
+let storageOK=true, opened=false;
+const save=()=>{try{localStorage.setItem(key,JSON.stringify(exam));}catch(e){storageOK=false;}};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const has=q=>Object.prototype.hasOwnProperty.call(exam.answers,q.id);
+const count=()=>all.filter(has).length;
+const left=()=>exam.status==='running'?Math.max(0,exam.deadline-Date.now()):exam.remaining;
+const fmt=ms=>{const s=Math.ceil(ms/1000);return `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;};
+const correct=q=>{if(!has(q))return false;const a=exam.answers[q.id];return q.kind==='choice'?a===q.ans:(q.kind==='order'?[q.ans]:q.ans).some(v=>normNoPunct(v)===normNoPunct(a));};
+const root=document.createElement('section');root.id='exam-root';root.hidden=true;document.body.append(root);
+const nav=document.createElement('button');nav.className='nav-tab px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-indigo-700 text-white';nav.textContent='📝 8. Thi 30 phút / Tổng điểm';document.querySelector('[data-tab="fehler"]').parentElement.append(nav);nav.onclick=()=>open();
+function open(){if(opened)return;opened=true;try{if(editMode)toggleEditMode();stopVoiceInput();if('speechSynthesis' in window)speechSynthesis.cancel();}catch(e){};Array.from(document.body.children).forEach(el=>{if(el!==root&&el.tagName!=='SCRIPT')el.inert=true;});root.hidden=false;document.body.style.overflow='hidden';render();}
+function close(){if(!['ready','finished'].includes(exam.status))return;opened=false;root.hidden=true;Array.from(document.body.children).forEach(el=>{if(el!==root)el.inert=false;});document.body.style.overflow='';}
+function finish(reason){if(!['running','paused','locked'].includes(exam.status))return;exam.remaining=left();exam.status='finished';exam.reason=reason;exam.notice=false;save();render();}
+function live(){if(exam.status==='running'&&left()<=0){finish('Hết giờ');return false;}return exam.status==='running'&&!exam.notice;}
+function pause(status='paused'){if(exam.status!=='running')return;if(left()<=0){finish('Hết giờ');return;}exam.remaining=left();exam.status=status;exam.notice=false;save();render();}
+function start(){exam=fresh();exam.status='running';exam.deadline=Date.now()+DURATION;save();render();}
+function resume(){const pin=root.querySelector('#exam-pin');if(pin.value.trim()!==PIN){root.querySelector('#exam-error').textContent='PIN không đúng.';return;}if(exam.status==='locked')exam.violations=0;exam.status='running';exam.deadline=Date.now()+exam.remaining;exam.notice=false;save();render();}
+function lockAnswer(q,value){if(!live()||has(q))return;if(q.kind!=='choice'&&!String(value).trim())return;exam.answers[q.id]=value;delete exam.drafts[q.id];save();renderQuestion(q);update();}
+function examPrompt(q){
+  let text=q.q||q.prompt||'';
+  if(q.kind==='order')return 'Sắp xếp các từ thành câu hoàn chỉnh.';
+  if(q.id==='e1_f5' && 8===8) return '5. Je länger man ___ (warten), desto schlechter wird die Stimmung.';
+  if(q.id==='e2_f8' && 8===12) return '8. Er bezahlte die Rechnung, ohne ___ (một) Blick darauf zu werfen.';
+  if(q.id==='e1_f8' && 8===8) return '8. Je kälter das Betriebsklima ist, ___ häufiger sind die Mitarbeiter krank.';
+  if(q.kind==='choice') {
+    // Drop trailing instructional hints in cloze questions, but keep standalone question wording.
+    if(text.includes('___')) text=text.replace(/\s*\([^()]*\)\s*$/u,'');
+    return text;
+  }
+  const answers=q.ans.map(a=>String(a).toLowerCase().trim());
+  text=text.replace(/\(([^()]*)\)/gu,(whole,inner)=>{
+    // Source/page labels and Vietnamese semantic cues are part of the question.
+    if(/^(?:[A-E]\d|Trang |Übersicht|Kolumne|Willi )/iu.test(inner))return whole;
+    let chunks=inner.split(/\s*(?: - |→|\/)\s*/u);
+    chunks=chunks.filter(c=>!answers.includes(c.trim().toLowerCase()) && !answers.some(a=>a&&c.trim().toLowerCase()===a+' + zu'));
+    // Remove German answer words embedded in longer hints, leaving useful Vietnamese cues.
+    chunks=chunks.filter(c=>!answers.some(a=>a && c.toLowerCase().split(/[\s,;:]+/u).includes(a)));
+    return chunks.length?'('+chunks.join(' / ')+')':'';
+  });
+  return text.replace(/ {2,}/g,' ').trim();
+}
+function renderQuestion(q){const el=root.querySelector(`[data-question="${q.id}"]`);if(!el)return;const locked=has(q), a=exam.answers[q.id], draft=exam.drafts[q.id]??(q.kind==='order'?[]:'');
+let body='';if(q.kind==='choice')body=q.opts.map((o,i)=>`<button type="button" data-choice="${i}" ${locked?'disabled':''} class="exam-option ${locked&&a===i?'chosen':''}">${esc(o)}</button>`).join('');
+else if(q.kind==='fill')body=`<input data-fill autocomplete="off" value="${esc(locked?a:draft)}" ${locked?'disabled':''} placeholder="Nhập đáp án"><div class="exam-char">${['ä','ö','ü','ß','Ä','Ö','Ü'].map(c=>`<button type="button" data-char="${c}" ${locked?'disabled':''}>${c}</button>`).join('')}</div><button type="button" data-commit ${locked?'disabled':''}>Chốt đáp án</button>`;
+else {const order=Array.isArray(draft)?draft:[];const indices=exam.wordPools[q.id] || (exam.wordPools[q.id]=shuffledSentenceIndices(q.words,q.ans));save();body=`<div class="exam-order">${locked?esc(a):order.map(i=>`<span>${esc(q.words[i])}</span>`).join(' ')||'Chọn từ để tạo câu'}</div>${locked?'':`<div class="exam-char">${indices.map(i=>`<button type="button" data-word="${i}" ${order.includes(i)?'disabled':''}>${esc(q.words[i])}</button>`).join('')}</div><button type="button" data-undo ${order.length?'':'disabled'}>Lùi một từ</button> <button type="button" data-commit ${order.length===q.words.length?'':'disabled'}>Chốt câu</button>`}`;}
+el.innerHTML=`<p class="exam-prompt">${esc(examPrompt(q))}</p><div class="exam-options">${body}</div>${locked?'<p class="exam-muted">🔒 Đã chốt, không thể sửa.</p>':''}`;
+el.querySelectorAll('[data-choice]').forEach(b=>b.onclick=()=>lockAnswer(q,Number(b.dataset.choice)));
+const input=el.querySelector('[data-fill]');if(input&&!locked){input.oninput=()=>{if(live()){exam.drafts[q.id]=input.value;save();}};input.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();lockAnswer(q,input.value);}};el.querySelectorAll('[data-char]').forEach(b=>b.onclick=()=>{if(!live())return;const s=input.selectionStart??input.value.length,e=input.selectionEnd??s;input.setRangeText(b.dataset.char,s,e,'end');input.focus();exam.drafts[q.id]=input.value;save();});}
+el.querySelectorAll('[data-word]').forEach(b=>b.onclick=()=>{if(!live()||has(q))return;exam.drafts[q.id]=[...(exam.drafts[q.id]||[]),Number(b.dataset.word)];save();renderQuestion(q);});
+const undo=el.querySelector('[data-undo]');if(undo)undo.onclick=()=>{if(!live())return;exam.drafts[q.id].pop();save();renderQuestion(q);};const commit=el.querySelector('[data-commit]');if(commit)commit.onclick=()=>{if(q.kind==='order'){const d=exam.drafts[q.id]||[];if(d.length===q.words.length)lockAnswer(q,d.map(i=>q.words[i]).join(' '));}else lockAnswer(q,input.value);};}
+function update(){const t=root.querySelector('#exam-clock');if(t){t.textContent=fmt(left());t.classList.toggle('urgent',left()<5*60000);}const p=root.querySelector('#exam-progress');if(p)p.textContent=`Đã chốt ${count()}/${all.length} · Vi phạm ${exam.violations}/2`;root.querySelectorAll('[data-section]').forEach(b=>{const g=groups[Number(b.dataset.section)];b.textContent=`${g.name} (${g.items.filter(has).length}/${g.items.length})`;});}
+function render(){if(!opened)return;const st=exam.status;root.innerHTML=`<div class="exam-shell"><div class="exam-top"><div><strong>Prüfungsmodus · Lektion 8</strong><div id="exam-progress" class="exam-muted"></div></div><strong id="exam-clock">${fmt(left())}</strong></div><div id="exam-content"></div></div>`;const c=root.querySelector('#exam-content');
+if(st==='ready'){c.innerHTML=`<div class="exam-card"><h2>Kiểm tra 30 phút</h2><p>${all.length} câu · 1 điểm/câu · chỉ phần 3, 4, 5.</p><p>Trắc nghiệm chốt ngay khi chọn; điền từ và sắp xếp câu chốt bằng nút xác nhận. Không hiện đáp án trước khi nộp. Tạm dừng trước khi tắt màn hình; cần PIN giáo viên để tiếp tục. Rời trang 2 lần sẽ khóa.</p><button data-start>Bắt đầu thi</button> <button data-close>Quay về ôn tập</button></div>`;c.querySelector('[data-start]').onclick=start;c.querySelector('[data-close]').onclick=close;}
+else if(st==='paused'||st==='locked'){c.innerHTML=`<div class="exam-card"><h2>${st==='paused'?'⏸ Đã tạm dừng':'🔒 Đã khóa do rời trang 2 lần'}</h2><p>Đề thi đã được che và đồng hồ đã dừng. Nhập PIN giáo viên để tiếp tục.</p><input id="exam-pin" type="password" inputmode="numeric" autocomplete="off" placeholder="PIN giáo viên"><button data-resume>Tiếp tục</button><p id="exam-error" role="alert"></p></div>`;c.querySelector('[data-resume]').onclick=resume;c.querySelector('#exam-pin').onkeydown=e=>{if(e.key==='Enter')resume();};}
+else if(st==='finished'){const total=all.filter(correct).length;c.innerHTML=`<div class="exam-card"><h2>Kết quả bài thi</h2><p>${esc(exam.reason)} · Thời gian làm: ${fmt(DURATION-exam.remaining)}</p><div class="exam-score">${total}/${all.length} điểm · ${(100*total/all.length).toFixed(1)}%</div><p>Quy đổi thang 10: ${(10*total/all.length).toFixed(2)}</p><table><thead><tr><th>Phần</th><th>Đúng</th><th>Sai</th><th>Chưa làm</th></tr></thead><tbody>${groups.map(g=>`<tr><td>${esc(g.name)}</td><td>${g.items.filter(correct).length}/${g.items.length}</td><td>${g.items.filter(has).length-g.items.filter(correct).length}</td><td>${g.items.filter(q=>!has(q)).length}</td></tr>`).join('')}</tbody></table><p>Vi phạm: ${exam.log.length} lần</p>${exam.log.map(x=>`<p class="exam-muted">${esc(x)}</p>`).join('')}<details><summary>Xem chi tiết đáp án</summary>${all.map(q=>`<p>${correct(q)?'✓':has(q)?'✗':'○'} ${esc(q.q||q.prompt||'Sắp xếp câu')}<br>Đã chọn: ${esc(has(q)?q.kind==='choice'?q.opts[exam.answers[q.id]]:exam.answers[q.id]:'Chưa làm')}<br>Đáp án: ${esc(q.kind==='choice'?q.opts[q.ans]:Array.isArray(q.ans)?q.ans.join(' / '):q.ans)}</p>`).join('')}</details><button data-close>Quay về ôn tập</button><hr><input id="exam-pin" type="password" inputmode="numeric" placeholder="PIN giáo viên"><button data-reset>Tạo lượt thi mới</button><p id="exam-error"></p></div>`;c.querySelector('[data-close]').onclick=close;c.querySelector('[data-reset]').onclick=()=>{if(c.querySelector('#exam-pin').value.trim()!==PIN){c.querySelector('#exam-error').textContent='PIN không đúng.';return;}exam=fresh();save();render();};}
+else if(exam.notice){c.innerHTML=`<div class="exam-card"><h2>⚠️ Cảnh báo rời trang (1/2)</h2><p>Lần tiếp theo sẽ khóa bài thi. Đồng hồ vẫn chạy.</p><button data-ack>Tiếp tục làm bài</button> <button data-pause>Tạm dừng</button></div>`;c.querySelector('[data-ack]').onclick=()=>{exam.notice=false;save();render();};c.querySelector('[data-pause]').onclick=()=>pause();}
+else {const g=groups[exam.section];c.innerHTML=`<div class="exam-controls"><button data-pause>⏸ Tạm dừng</button><button data-finish>Nộp bài</button></div><div class="exam-controls">${groups.map((g,i)=>`<button data-section="${i}" class="${i===exam.section?'chosen':''}">${esc(g.name)}</button>`).join('')}</div><div>${g.items.map(q=>`${q.passage?`<article class="exam-card"><h3>${esc(q.passage.title)}</h3><p class="exam-passage">${esc(q.passage.text)}</p></article>`:''}<article class="exam-card" data-question="${q.id}"></article>`).join('')}</div>`;g.items.forEach(renderQuestion);c.querySelector('[data-pause]').onclick=()=>pause();c.querySelector('[data-finish]').onclick=()=>{if(confirm(`Nộp bài? Đã chốt ${count()}/${all.length} câu. Không thể sửa sau khi nộp.`))finish('Nộp bài');};c.querySelectorAll('[data-section]').forEach(b=>b.onclick=()=>{if(!live())return;exam.section=Number(b.dataset.section);save();render();root.scrollTop=0;});}
+if(!storageOK)c.insertAdjacentHTML('afterbegin','<p role="alert">Không thể lưu dữ liệu trên trình duyệt này. Không tải lại trang.</p>');update();}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden||exam.status!=='running')return;if(left()<=0){finish('Hết giờ');return;}exam.violations++;exam.log.push(new Date().toLocaleString('vi-VN')+' – Trang bị ẩn');if(exam.violations>=2)pause('locked');else{exam.notice=true;save();render();}});
+// After a teacher unlocks a violation lock, allow a new two-violation cycle while retaining the log.
+
+// Resume handler above retains count; reset count only on explicit teacher unlock of a locked session.
+setInterval(()=>{if(exam.status==='running'&&left()<=0)finish('Hết giờ');else if(opened)update();},250);
+if(['running','paused','locked'].includes(exam.status)){if(exam.status==='running'&&left()<=0){exam.remaining=0;exam.status='finished';exam.reason='Hết giờ';save();}open();}
+})();
+
 </script>
 </body>
 </html>

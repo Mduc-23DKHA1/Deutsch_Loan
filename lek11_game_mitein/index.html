@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lektion 11: Miteinander – Deutsch B1 Game Arcade</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --bg-soft: #1e293b;
+      --card: #1e293b;
+      --card-light: #273449;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --amber: #f59e0b;
+      --amber-dark: #d97706;
+      --orange: #f97316;
+      --blue: #3b82f6;
+      --green: #10b981;
+      --red: #f43f5e;
+      --purple: #a855f7;
+      --cyan: #06b6d4;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: radial-gradient(circle at top right, #1e1b4b 0%, #0f172a 55%, #090d16 100%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    /* Header HUD */
+    .hud {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(15, 23, 42, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+      padding: 12px 20px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .hud-brand {
+      display: flex; align-items: center; gap: 12px; cursor: pointer;
+    }
+    .hud-logo {
+      width: 44px; height: 44px; border-radius: 13px;
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 18px; color: #fff;
+      box-shadow: 0 4px 16px rgba(245, 158, 11, 0.35);
+    }
+    .hud-title { font-weight: 800; font-size: 16px; color: #fff; }
+    .hud-sub { font-size: 11.5px; color: #fbbf24; font-weight: 700; }
+
+    .hud-stats {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+    }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(30, 41, 59, 0.95);
+      border: 1px solid var(--border);
+      padding: 6px 12px; border-radius: 99px;
+      font-size: 13px; font-weight: 700;
+    }
+    .pill-xp { border-color: rgba(245, 158, 11, 0.5); color: #fde68a; }
+    .pill-lvl { border-color: rgba(168, 85, 247, 0.5); color: #e9d5ff; }
+    .hud-btn {
+      background: var(--card-light); color: #fff; border: 1px solid var(--border);
+      padding: 7px 13px; border-radius: 11px; font-size: 12.5px; font-weight: 700;
+      cursor: pointer; transition: all 0.15s;
+    }
+    .hud-btn:hover { background: var(--blue); border-color: var(--blue); }
+
+    /* Container */
+    .container {
+      max-width: 1020px; margin: 0 auto; padding: 22px 16px 60px;
+    }
+    .fade-in { animation: fadeIn 0.25s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Hero Hub */
+    .hero {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.16), rgba(59, 130, 246, 0.14));
+      border: 1px solid rgba(251, 191, 36, 0.28);
+      border-radius: 22px; padding: 24px; margin-bottom: 22px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px;
+    }
+    .hero h1 { font-size: 24px; font-weight: 900; margin-bottom: 6px; }
+    .hero p { color: #cbd5e1; font-size: 14px; max-width: 600px; }
+    .xp-wrap { min-width: 220px; flex: 1; max-width: 300px; }
+    .xp-track { height: 11px; background: rgba(15,23,42,0.7); border-radius: 99px; overflow: hidden; margin-top: 6px; border: 1px solid var(--border); }
+    .xp-fill { height: 100%; background: linear-gradient(90deg, #f59e0b, #f97316, #ec4899); border-radius: 99px; transition: width 0.4s ease; }
+
+    /* Game Cards Grid */
+    .game-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px;
+    }
+    .game-card {
+      background: linear-gradient(180deg, #1e293b 0%, #172033 100%);
+      border: 1.5px solid var(--border);
+      border-radius: 20px; padding: 20px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+      cursor: pointer; position: relative; overflow: hidden;
+    }
+    .game-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--amber);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+    .gc-icon {
+      width: 52px; height: 52px; border-radius: 15px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 26px; margin-bottom: 10px;
+    }
+    .gc-title { font-size: 17px; font-weight: 800; color: #fff; margin-bottom: 5px; }
+    .gc-desc { font-size: 13px; color: var(--muted); }
+    .gc-foot {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-top: 10px; border-top: 1px solid rgba(148,163,184,0.12);
+      font-size: 12px; font-weight: 700;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      padding: 11px 18px; border-radius: 12px; border: none;
+      font-size: 14px; font-weight: 800; cursor: pointer;
+      transition: transform 0.12s, filter 0.15s, background 0.15s;
+      box-shadow: 0 4px 0 rgba(0,0,0,0.25);
+    }
+    .btn:active { transform: translateY(2px); box-shadow: 0 2px 0 rgba(0,0,0,0.25); }
+    .btn-amber { background: linear-gradient(135deg, #f59e0b, #ea580c); color: #fff; }
+    .btn-blue { background: linear-gradient(135deg, #3b82f6, #2563eb); color: #fff; }
+    .btn-green { background: linear-gradient(135deg, #10b981, #059669); color: #fff; }
+    .btn-red { background: linear-gradient(135deg, #f43f5e, #e11d48); color: #fff; }
+    .btn-purple { background: linear-gradient(135deg, #a855f7, #7c3aed); color: #fff; }
+    .btn-ghost { background: var(--card-light); color: #e2e8f0; border: 1px solid var(--border); box-shadow: none; }
+    .btn-ghost:hover { background: #334155; }
+    .btn-sm { padding: 7px 12px; font-size: 12.5px; }
+
+    /* Panel */
+    .panel {
+      background: var(--card); border: 1.5px solid var(--border);
+      border-radius: 20px; padding: 22px; margin-bottom: 18px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    }
+    .game-topbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    /* Speaker Button */
+    .spk {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 32px; height: 32px; border-radius: 50%;
+      border: 1.5px solid rgba(59, 130, 246, 0.5);
+      background: rgba(59, 130, 246, 0.15); color: #93c5fd;
+      font-size: 14px; cursor: pointer; transition: all 0.15s; flex-shrink: 0;
+    }
+    .spk:hover { background: var(--blue); color: #fff; transform: scale(1.08); }
+
+    /* Game 1: Memory Match */
+    .mem-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
+    }
+    .mem-card {
+      aspect-ratio: 4 / 3; min-height: 92px;
+      perspective: 800px; cursor: pointer;
+    }
+    .mem-inner {
+      position: relative; width: 100%; height: 100%;
+      transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+      transform-style: preserve-3d;
+    }
+    .mem-card.flipped .mem-inner, .mem-card.matched .mem-inner { transform: rotateY(180deg); }
+    .mem-face {
+      position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+      border-radius: 14px; padding: 8px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+      font-weight: 700; user-select: none;
+    }
+    .mem-front {
+      background: linear-gradient(135deg, #273449, #1e293b);
+      border: 2px solid #475569; font-size: 24px; color: #fbbf24;
+    }
+    .mem-front:hover { border-color: var(--amber); }
+    .mem-back {
+      transform: rotateY(180deg);
+      background: #0f172a; border: 2px solid var(--blue);
+      font-size: 13px; color: #fff;
+    }
+    .mem-back.vi { border-color: var(--purple); background: #1e1b4b; }
+    .mem-card.matched .mem-back {
+      border-color: var(--green); background: rgba(16, 185, 129, 0.2); color: #a7f3d0;
+    }
+
+    /* Game 2 & 4: Quiz / Roleplay Options */
+    .timer-bar {
+      width: 100%; height: 10px; background: #0f172a; border-radius: 99px;
+      overflow: hidden; margin-bottom: 16px; border: 1px solid var(--border);
+    }
+    .timer-fill {
+      height: 100%; background: linear-gradient(90deg, #10b981, #f59e0b, #f43f5e);
+      transition: width 0.1s linear;
+    }
+    .opt-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 11px; margin-top: 14px;
+    }
+    .opt-btn {
+      text-align: left; padding: 14px 16px; border-radius: 14px;
+      background: var(--card-light); border: 2px solid var(--border);
+      color: #f8fafc; font-size: 14.5px; font-weight: 600; cursor: pointer;
+      transition: all 0.15s;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--amber); background: #334155; transform: translateY(-2px); }
+    .opt-btn.ok { border-color: var(--green); background: rgba(16, 185, 129, 0.22); color: #6ee7b7; }
+    .opt-btn.err { border-color: var(--red); background: rgba(244, 63, 94, 0.22); color: #fda4af; }
+
+    /* Game 3: Satz-Baumeister */
+    .drop-zone {
+      min-height: 62px; padding: 12px; border-radius: 14px;
+      background: rgba(15, 23, 42, 0.7); border: 2px dashed #475569;
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 14px 0;
+    }
+    .word-pool { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .wchip {
+      padding: 9px 14px; border-radius: 11px; font-size: 14.5px; font-weight: 700;
+      cursor: pointer; border: 1.5px solid #475569; background: var(--card-light); color: #fff;
+      transition: all 0.14s;
+    }
+    .wchip:hover:not(:disabled) { border-color: var(--amber); background: #334155; transform: translateY(-2px); }
+    .wchip.picked { background: var(--blue); border-color: #60a5fa; color: #fff; }
+    .wchip:disabled { opacity: 0.25; cursor: not-allowed; }
+
+    /* Feedback Box */
+    .fb-box {
+      margin-top: 14px; padding: 13px 16px; border-radius: 13px;
+      font-size: 14px; font-weight: 600; display: none;
+    }
+    .fb-box.show { display: block; }
+    .fb-box.ok { background: rgba(16, 185, 129, 0.18); border: 1px solid var(--green); color: #a7f3d0; }
+    .fb-box.err { background: rgba(244, 63, 94, 0.18); border: 1px solid var(--red); color: #fecdd3; }
+
+    /* Roleplay Chat Bubble */
+    .chat-box {
+      background: #0f172a; border: 1px solid var(--border); border-radius: 16px;
+      padding: 16px; margin-bottom: 14px;
+    }
+    .bubble {
+      display: inline-block; padding: 11px 15px; border-radius: 15px;
+      font-size: 14.5px; max-width: 92%; margin-bottom: 8px;
+    }
+    .bubble-npc { background: #1e293b; border: 1px solid #475569; color: #f8fafc; }
+    .bubble-tag { font-size: 11px; font-weight: 800; color: #fbbf24; text-transform: uppercase; margin-bottom: 3px; }
+
+    /* Modal Cheat Sheet */
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(2, 6, 23, 0.78);
+      z-index: 80; display: none; align-items: center; justify-content: center; padding: 14px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-card {
+      background: #1e293b; border: 1.5px solid #475569; border-radius: 20px;
+      max-width: 720px; width: 100%; max-height: 86vh; overflow-y: auto;
+      padding: 22px; color: #f8fafc;
+    }
+    .cs-block {
+      background: #0f172a; border: 1px solid var(--border); border-radius: 13px;
+      padding: 13px 15px; margin-bottom: 12px; font-size: 13.5px;
+    }
+    .cs-block h4 { color: #fbbf24; margin-bottom: 5px; font-size: 14.5px; }
+
+    /* Toast */
+    .toast {
+      position: fixed; bottom: 20px; right: 20px; z-index: 100;
+      background: #f59e0b; color: #0f172a; padding: 11px 18px; border-radius: 12px;
+      font-size: 13.5px; font-weight: 800; box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+      transform: translateY(90px); opacity: 0; transition: all 0.25s ease; pointer-events: none;
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+
+    /* Badges */
+    .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .ach-badge {
+      padding: 6px 12px; border-radius: 10px; font-size: 12px; font-weight: 700;
+      background: rgba(15,23,42,0.7); border: 1px solid var(--border); color: var(--muted);
+    }
+    .ach-badge.unlocked {
+      background: rgba(245, 158, 11, 0.18); border-color: var(--amber); color: #fde68a;
+    }
+
+    @media (max-width: 680px) {
+      .mem-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+      .mem-back { font-size: 11.5px; }
+      .hero h1 { font-size: 20px; }
+      .hud { padding: 10px 12px; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="hud">
+  <div class="hud-brand" onclick="showHub()">
+    <div class="hud-logo">11</div>
+    <div>
+      <div class="hud-title">Lektion 11: Miteinander</div>
+      <div class="hud-sub">🎮 Wiederholen & Spielen (B1)</div>
+    </div>
+  </div>
+
+  <div class="hud-stats">
+    <div class="pill pill-lvl">🏆 <span id="hud-lvl">Lv. 1</span></div>
+    <div class="pill pill-xp">⭐ <span id="hud-xp">0</span> XP</div>
+    <button class="hud-btn" onclick="openCheatSheet()">📖 Tóm tắt L11</button>
+    <button id="sound-btn" class="hud-btn" onclick="toggleSound()">🔊 SFX: Bật</button>
+    <button class="hud-btn" onclick="showHub()">🏠 Menu</button>
+  </div>
+</header>
+
+<main id="app" class="container"></main>
+
+<div id="toast" class="toast"></div>
+
+<!-- Quick Cheat Sheet Modal -->
+<div id="cs-modal" class="modal-bg" onclick="if(event.target===this) closeCheatSheet()">
+  <div class="modal-card fade-in">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+      <h3 style="font-size:18px;font-weight:900;color:#fbbf24">📖 Tóm tắt nhanh Lektion 11: Miteinander</h3>
+      <button class="btn btn-ghost btn-sm" onclick="closeCheatSheet()">✕ Đóng</button>
+    </div>
+
+    <div class="cs-block">
+      <h4>1. Thì tương lai Futur I: werden (chia) + ... + Infinitiv</h4>
+      <p><b>Chia werden:</b> ich <b>werde</b> | du <b>wirst</b> | er/es/sie <b>wird</b> | wir <b>werden</b> | ihr <b>werdet</b> | sie/Sie <b>werden</b>.</p>
+      <p style="margin-top:4px;color:#cbd5e1">
+        • <b>Vorhersage / Vermutung (Dự đoán):</b> <i>Es <b>wird</b> voraussichtlich lange Staus <b>geben</b>.</i><br/>
+        • <b>Aufforderung (Yêu cầu nghiêm khắc):</b> <i>Sie <b>werden</b> jetzt sofort hier <b>weggehen</b>!</i><br/>
+        • <b>Versprechen (Lời hứa):</b> <i>Ich <b>werde</b> keinen einzigen Tropfen Alkohol <b>trinken</b>.</i><br/>
+        • <b>Vorsatz / Plan (Quyết tâm):</b> <i>Wir <b>werden</b> versuchen, eine Wohnung zu <b>finden</b>.</i><br/>
+        • <i>Lưu ý:</i> Kế hoạch chắc chắn có mốc thời gian thường dùng Präsens: <i>Anfang Juni <b>fange</b> ich eine Ausbildung <b>an</b>.</i>
+      </p>
+    </div>
+
+    <div class="cs-block">
+      <h4>2. Mệnh đề chỉ nguyên nhân với "da" (= weil)</h4>
+      <p><b>da</b> = <b>weil</b> (bởi vì) → Tạo <b>Nebensatz</b>, đẩy động từ chia xuống <b>CUỐI CÂU</b>.</p>
+      <p style="margin-top:4px;color:#cbd5e1">• <i>Ich wollte einfach nur schnell los, <b>da</b> ich schon viel zu spät dran <b>bin</b>.</i></p>
+    </div>
+
+    <div class="cs-block">
+      <h4>3. Giới từ Genitiv trong giao thông: innerhalb / außerhalb</h4>
+      <p>• <b>außerhalb + Genitiv</b> (bên ngoài): <i><b>außerhalb einer Ortschaft</b></i> (= nicht in einer Ortschaft).<br/>
+         • <b>innerhalb + Genitiv</b> (bên trong): <i><b>innerhalb einer Ortschaft</b></i> (= in einer Ortschaft).</p>
+    </div>
+
+    <div class="cs-block">
+      <h4>4. Redemittel giao tiếp Lektion 11</h4>
+      <p style="color:#cbd5e1">
+        • <b>Xin lỗi & nài nỉ cảnh sát:</b> <i>Tut mir leid, das ist mir wirklich unangenehm. / Da haben Sie ja vollkommen recht. / Es war doch keine Absicht. / Ach, seien Sie doch bitte so nett! / Können Sie nicht mal ein Auge zudrücken?</i><br/>
+        • <b>Từ chối kiên quyết:</b> <i>Aber das geht doch nicht. / Das ist nicht in Ordnung. / Das kommt überhaupt nicht infrage!</i><br/>
+        • <b>Thành ngữ:</b> <i>Alles hat seinen Preis</i> (Cái gì cũng có giá của nó) • <i>Andere Länder, andere Sitten</i> (Nhập gia tùy tục).
+      </p>
+    </div>
+  </div>
+</div>
+
+<script>
+// ============================================================================
+// 1. LEKTION 11 DATA (FROM USER IMAGES: MITEINANDER)
+// ============================================================================
+
+// 32 Core Vocab Pairs for Memory & Speed Artikel/Meaning Games
+const L11_VOCAB = [
+  // Deck 1: Kürbisstation, Vertrauen & Futur (A)
+  { id: "w1", deck: "d1", art: "das", de: "Vertrauen", vi: "sự tin tưởng / lòng tin" },
+  { id: "w2", deck: "d1", art: "der", de: "Dieb", vi: "kẻ trộm" },
+  { id: "w3", deck: "d1", art: "der", de: "Bauer", vi: "người nông dân" },
+  { id: "w4", deck: "d1", art: "der", de: "Vorsatz", vi: "quyết tâm / dự định tốt" },
+  { id: "w5", deck: "d1", art: "die", de: "Zukunft", vi: "tương lai" },
+  { id: "w6", deck: "d1", art: "—", de: "betrügen", vi: "lừa đảo / gian lận" },
+  { id: "w7", deck: "d1", art: "—", de: "stehlen", vi: "ăn trộm / lấy cắp" },
+  { id: "w8", deck: "d1", art: "—", de: "umsonst", vi: "miễn phí / không mất tiền" },
+  { id: "w9", deck: "d1", art: "—", de: "zerstören", vi: "phá hủy" },
+  { id: "w10", deck: "d1", art: "—", de: "versprechen", vi: "hứa hẹn" },
+
+  // Deck 2: Gutes Benehmen & Straßenverkehr (B & C)
+  { id: "w11", deck: "d2", art: "das", de: "Benehmen", vi: "cách cư xử / phép lịch sự" },
+  { id: "w12", deck: "die", art: "die", de: "Höflichkeit", vi: "sự lịch sự" },
+  { id: "w13", deck: "d2", art: "die", de: "Rücksicht", vi: "sự quan tâm, để ý đến người khác" },
+  { id: "w14", deck: "d2", art: "die", de: "Erziehung", vi: "sự giáo dục (từ gia đình)" },
+  { id: "w15", deck: "d2", art: "der", de: "Respekt", vi: "sự tôn trọng" },
+  { id: "w16", deck: "d2", art: "das", de: "Bußgeld", vi: "tiền phạt (vi phạm giao thông)" },
+  { id: "w17", deck: "d2", art: "die", de: "Strafe", vi: "hình phạt" },
+  { id: "w18", deck: "d2", art: "die", de: "Ortschaft", vi: "khu dân cư / thị trấn" },
+  { id: "w19", deck: "d2", art: "die", de: "Absicht", vi: "chủ ý / cố tình" },
+  { id: "w20", deck: "d2", art: "—", de: "überreden", vi: "thuyết phục / nài nỉ" },
+
+  // Deck 3: In der Fremde & Andere Sitten (D & E)
+  { id: "w21", deck: "d3", art: "die", de: "Fremdheit", vi: "cảm giác xa lạ" },
+  { id: "w22", deck: "d3", art: "das", de: "Heimweh", vi: "nỗi nhớ nhà" },
+  { id: "w23", deck: "d3", art: "die", de: "Heimat", vi: "quê hương" },
+  { id: "w24", deck: "d3", art: "der", de: "Gastgeber", vi: "chủ nhà (người mời)" },
+  { id: "w25", deck: "d3", art: "das", de: "Mitbringsel", vi: "quà mang theo khi đến chơi" },
+  { id: "w26", deck: "d3", art: "die", de: "Ausrede", vi: "lời biện minh / cái cớ" },
+  { id: "w27", deck: "d3", art: "die", de: "Gewohnheit", vi: "thói quen / tập quán" },
+  { id: "w28", deck: "d3", art: "die", de: "Überraschung", vi: "sự bất ngờ" },
+  { id: "w29", deck: "d3", art: "—", de: "beleidigt", vi: "bị xúc phạm / tự ái" },
+  { id: "w30", deck: "d3", art: "—", de: "pünktlich", vi: "đúng giờ" }
+];
+
+// Game 2: Blitz-Quiz (22 questions covering Futur I, da, außerhalb/innerhalb, Redemittel & Culture)
+const BLITZ_QS = [
+  { q: "Sie ___ jetzt sofort hier weggehen, damit ich losfahren kann!", opts: ["wirst", "werden", "werdet", "wird"], ans: 1, exp: "Futur I ngôi lịch sự 'Sie': werden + Infinitiv (Aufforderung)." },
+  { q: "Mach dir keine Sorgen, Mama. Ich ___ keinen einzigen Tropfen Alkohol trinken.", opts: ["werde", "wirst", "wird", "werden"], ans: 0, exp: "Futur I ngôi 'ich' (Versprechen — lời hứa): ich werde ... trinken." },
+  { q: "Câu 'Ich werde keinen einzigen Tropfen Alkohol trinken' diễn đạt ý nghĩa nào của Futur I?", opts: ["Vorhersage (Dự đoán)", "Aufforderung (Mệnh lệnh)", "Versprechen (Lời hứa)", "Vergangenheit (Quá khứ)"], ans: 2, exp: "Lời hứa với mẹ → Versprechen." },
+  { q: "Câu 'Sie werden auf der Stelle hier wegfahren! Sie behindern die Fußgänger.' là:", opts: ["Versprechen (Lời hứa)", "Aufforderung (Yêu cầu kiên quyết)", "Vermutung (Phỏng đoán)", "Wunsch (Ước muốn)"], ans: 1, exp: "Cảnh sát giao thông yêu cầu tài xế lái xe đi ngay → Aufforderung." },
+  { q: "Auch im benachbarten Ausland ___ es voraussichtlich lange Staus geben.", opts: ["werde", "wirst", "wird", "werden"], ans: 2, exp: "Chủ ngữ 'es' → wird (Vorhersage — dự báo giao thông)." },
+  { q: "Wenn jeder einfach Kürbisse nimmt, dann ___ es im nächsten Sommer keine billigen Kürbisse mehr geben.", opts: ["werden", "wird", "wirst", "werdet"], ans: 1, exp: "es wird ... geben (Futur I dự đoán hệ quả)." },
+  { q: "Anfang Juni ___ ich eine Ausbildung zum Hotelfachmann an.", opts: ["werde fange", "fange", "fängst", "angefangen"], ans: 1, exp: "Kế hoạch chắc chắn có mốc thời gian (Anfang Juni) dùng Präsens: fange ... an." },
+  { q: "Ich wollte einfach nur schnell los, ___ ich schon viel zu spät dran bin.", opts: ["obwohl", "da", "aber", "deshalb"], ans: 1, exp: "Chỉ nguyên nhân với động từ 'bin' ở cuối câu → 'da' (= weil)." },
+  { q: "Liên từ 'da' trong Lektion 11 có nghĩa giống hệt liên từ nào?", opts: ["obwohl", "trotzdem", "weil", "damit"], ans: 2, exp: "da = weil (bởi vì), đều tạo Nebensatz đẩy động từ xuống cuối câu." },
+  { q: "Da das Telefonieren im Zug heute normal ___, finde ich es nicht schlimm.", opts: ["bin", "ist", "sind", "warst"], ans: 1, exp: "Trong mệnh đề 'da', động từ chia đứng ở cuối câu → ist." },
+  { q: "Bạn chạy quá tốc độ BÊN NGOÀI khu dân cư: ___ einer Ortschaft 35 km/h zu schnell gefahren.", opts: ["innerhalb", "außerhalb", "trotz", "während"], ans: 1, exp: "außerhalb einer Ortschaft = nicht in einer Ortschaft (ngoài khu dân cư)." },
+  { q: "'innerhalb einer Ortschaft' có nghĩa là gì?", opts: ["ở bên ngoài thị trấn", "ở bên trong khu dân cư/thị trấn", "trên đường cao tốc", "ở nước ngoài"], ans: 1, exp: "innerhalb einer Ortschaft = in einer Ortschaft." },
+  { q: "Thành ngữ 'Können Sie nicht mal ein Auge zudrücken?' có nghĩa là gì?", opts: ["Bạn bị đau mắt phải không?", "Bạn có thể nhắm mắt bỏ qua lần này không?", "Hãy nhìn kỹ đường đi!", "Bạn đang rất buồn ngủ."], ans: 1, exp: "ein Auge zudrücken = mắt nhắm mắt mở, châm chước bỏ qua lỗi." },
+  { q: "Câu nào thể hiện sự TỪ CHỐI KIÊN QUYẾT của cảnh sát?", opts: ["Es war doch keine Absicht.", "Das ist mir wirklich unangenehm.", "Das kommt überhaupt nicht infrage!", "Da haben Sie ja vollkommen recht."], ans: 2, exp: "Das kommt überhaupt nicht infrage! = Tuyệt đối không đời nào / Không thể chấp nhận!" },
+  { q: "Trong bài báo 'Alles hat seinen Preis', Ella nói những kẻ lấy đồ không trả tiền đang phá hủy điều gì?", opts: ["die Kürbisse", "das Vertrauen", "das Auto", "die Zeitung"], ans: 1, exp: "'Ihr zerstört Vertrauen! Ohne Vertrauen werden wir aber keine gute Zukunft haben.'" },
+  { q: "Trong bài 'Gutes Benehmen', tình huống ngồi trong toa ăn tàu ICE mà gọi điện công việc ầm ĩ ứng với tiêu đề nào?", opts: ["Augenkontakt – ja oder nein?", "Die Bahn als Büro", "Wie pünktlich ist pünktlich?", "Eine Frage der Erziehung?!"], ans: 1, exp: "Tình huống D: ngồi trong toa ăn tàu ICE gọi điện công việc → 'Die Bahn als Büro'." },
+  { q: "Trong bài 'Gutes Benehmen', người ăn Döner đầy hành trên tàu điện ngầm U-Bahn ứng với tiêu đề nào?", opts: ["Rücksicht in öffentlichen Verkehrsmitteln", "Das Smartphone allzeit bereit", "Wie pünktlich ist pünktlich?", "Augenkontakt – ja oder nein?"], ans: 0, exp: "Tình huống F: ăn đồ nặng mùi trên U-Bahn → Rücksicht in öffentlichen Verkehrsmitteln." },
+  { q: "Câu danh ngôn 'Fremde sind vielleicht Freunde, die wir heut' noch nicht kennen' là của ai?", opts: ["Karl Valentin", "Rafik Schami", "Friedrich Nietzsche", "Ella Wegmann"], ans: 2, exp: "Trích dẫn nổi tiếng của triết gia Đức Friedrich Nietzsche (1844–1900)." },
+  { q: "Theo bài đọc 'Andere Sitten' của Rafik Schami, ở Damascus chủ nhà cảm thấy thế nào nếu khách mang đồ ăn đến?", opts: ["sehr glücklich", "beleidigt (bị xúc phạm)", "müde", "überrascht und dankbar"], ans: 1, exp: "'In Damascus fühlt sich jeder Gastgeber beleidigt, wenn seine Gäste etwas zu essen mitbringen.'" },
+  { q: "Theo Rafik Schami, khách Đức thường mang theo món gì mà sau 22 năm ông vẫn thấy 'schrecklich'?", opts: ["Wein", "Blumen", "Nudelsalat", "Schokolade"], ans: 2, exp: "'Wein kann ich inzwischen annehmen, aber Nudelsalat – niemals.'" },
+  { q: "Động từ 'aufgeben' trong cụm 'endgültig das Rauchen aufgeben' nghĩa là gì?", opts: ["bắt đầu hút thuốc", "từ bỏ hẳn việc hút thuốc", "mua thêm thuốc lá", "giảm giá thuốc lá"], ans: 1, exp: "etwas aufgeben = từ bỏ (một thói quen xấu)." },
+  { q: "Ghi 'einen Punkt in Flensburg' trong giao thông Đức có nghĩa là gì?", opts: ["Được tặng thưởng điểm lái xe tốt", "Bị ghi điểm phạt vi phạm giao thông", "Đi du lịch đến thành phố Flensburg", "Đỗ bằng lái xe"], ans: 1, exp: "Tại Đức, Flensburg là nơi lưu hồ sơ điểm phạt vi phạm giao thông." }
+];
+
+// Game 3: Satz-Baumeister (10 authentic L11 sentences)
+const SB_SENTENCES = [
+  { id: "s1", hint: "Futur I (Yêu cầu nghiêm khắc): Ông hãy rời khỏi đây ngay lập tức!", words: ["Sie", "werden", "jetzt", "sofort", "hier", "weggehen!"], ans: "Sie werden jetzt sofort hier weggehen!" },
+  { id: "s2", hint: "Futur I (Lời hứa): Con sẽ không uống một giọt rượu nào.", words: ["Ich", "werde", "keinen", "einzigen", "Tropfen", "Alkohol", "trinken."], ans: "Ich werde keinen einzigen Tropfen Alkohol trinken." },
+  { id: "s3", hint: "Mệnh đề 'da': Tôi chỉ muốn đi nhanh vì đã quá muộn rồi.", words: ["Ich", "wollte", "schnell", "los,", "da", "ich", "zu", "spät", "bin."], ans: "Ich wollte schnell los, da ich zu spät bin." },
+  { id: "s4", hint: "Futur I (Bài báo Ella): Không có niềm tin, ta sẽ không có tương lai tốt.", words: ["Ohne", "Vertrauen", "werden", "wir", "keine", "gute", "Zukunft", "haben."], ans: "Ohne Vertrauen werden wir keine gute Zukunft haben." },
+  { id: "s5", hint: "Redemittel xin lỗi: Thành thật xin lỗi, chuyện này làm tôi rất ngại.", words: ["Tut", "mir", "leid,", "das", "ist", "mir", "wirklich", "unangenehm."], ans: "Tut mir leid, das ist mir wirklich unangenehm." },
+  { id: "s6", hint: "Redemittel nài nỉ: Ông không thể nhắm mắt bỏ qua một lần sao?", words: ["Können", "Sie", "nicht", "mal", "ein", "Auge", "zudrücken?"], ans: "Können Sie nicht mal ein Auge zudrücken?" },
+  { id: "s7", hint: "Redemittel từ chối: Chuyện đó tuyệt đối không đời nào!", words: ["Das", "kommt", "überhaupt", "nicht", "infrage!"], ans: "Das kommt überhaupt nicht infrage!" },
+  { id: "s8", hint: "Gute Vorsätze: Từ ngày mai tôi sẽ tập thể thao đều đặn.", words: ["Ab", "morgen", "werde", "ich", "regelmäßig", "Sport", "machen."], ans: "Ab morgen werde ich regelmäßig Sport machen." },
+  { id: "s9", hint: "Gutes Benehmen: Ở quê tôi việc ăn trên tàu điện ngầm là bất lịch sự.", words: ["In", "meiner", "Heimat", "wäre", "es", "eindeutig", "unhöflich."], ans: "In meiner Heimat wäre es eindeutig unhöflich." },
+  { id: "s10", hint: "Andere Sitten: Ở đất nước chúng tôi người ta nên mang theo một món quà nhỏ.", words: ["Bei", "uns", "sollte", "man", "immer", "etwas", "mitbringen."], ans: "Bei uns sollte man immer etwas mitbringen." }
+];
+
+// Game 4: Roleplay & Culture Simulator (10 scenarios)
+const ROLEPLAY_SCENES = [
+  {
+    tag: "🚔 Straßenverkehr — Tình huống 1",
+    npc: "Polizist: „Guten Tag! Sie sind außerhalb einer Ortschaft 35 km/h zu schnell gefahren. Das kostet 120 Euro Bußgeld und einen Punkt in Flensburg.“",
+    prompt: "Bạn muốn xin lỗi chân thành và nhận lỗi một cách lịch sự nhất:",
+    opts: [
+      { t: "Tut mir leid, das ist mir wirklich unangenehm. Da haben Sie ja vollkommen recht.", ok: true, fb: "Tuyệt vời! Bạn đã dùng đúng 2 câu Redemittel chuẩn B1 khi xin lỗi cảnh sát." },
+      { t: "Das kommt überhaupt nicht infrage! Sie werden jetzt sofort weggehen!", ok: false, fb: "Ôi không! Nói thế với cảnh sát là bị phạt nặng thêm đấy — đó là câu cảnh sát nói!" },
+      { t: "Wein kann ich annehmen, aber Nudelsalat niemals!", ok: false, fb: "Lạc đề sang bài đọc ẩm thực của Rafik Schami rồi bạn ơi!" }
+    ]
+  },
+  {
+    tag: "🚔 Straßenverkehr — Tình huống 2",
+    npc: "Polizistin: „Sie haben mit dem Fahrrad bei Rot die Straße überquert. Das ist sehr gefährlich! Strafe: 60 Euro Bußgeld.“",
+    prompt: "Bạn muốn giải thích rằng mình không cố ý và nài nỉ cô cảnh sát bỏ qua:",
+    opts: [
+      { t: "Aber hören Sie, es war doch keine Absicht. Können Sie nicht mal ein Auge zudrücken?", ok: true, fb: "Chuẩn không cần chỉnh! 'keine Absicht' + 'ein Auge zudrücken'." },
+      { t: "Ihr zerstört Vertrauen! Alles hat seinen Preis!", ok: false, fb: "Câu này dùng để phê phán kẻ trộm bí ngô của Ella nhé!" },
+      { t: "Anfang Juni fange ich eine Ausbildung an.", ok: false, fb: "Câu này nói về kế hoạch học nghề ở Phần A." }
+    ]
+  },
+  {
+    tag: "🚔 Straßenverkehr — Tình huống 3",
+    npc: "Fahrer: „Ach, seien Sie doch bitte so nett! So schlimm war das doch gar nicht. Es wird bestimmt nie wieder vorkommen!“",
+    prompt: "Bây giờ BẠN đóng vai Cảnh sát kiên quyết không chấp nhận lời xin xỏ:",
+    opts: [
+      { t: "Aber das geht doch nicht. Das ist nicht in Ordnung. Das kommt überhaupt nicht infrage!", ok: true, fb: "Quá chuẩn vai cảnh sát Đức! Rõ ràng, nghiêm khắc và đúng Redemittel C2." },
+      { t: "Mach dir keine Sorgen, Mama!", ok: false, fb: "Sai ngữ cảnh rồi, đây là cuộc đối thoại giao thông." },
+      { t: "Eine tolle Idee! Wirklich? Das ist ja super!", ok: false, fb: "Đây là câu khen ngợi kế hoạch tốt (Gute Vorsätze) ở Phần A3." }
+    ]
+  },
+  {
+    tag: "🎃 Kürbisstation — Tình huống 4",
+    npc: "Der Mann am Kürbisstand: „Ich wollte einfach nur schnell los, da ich schon viel zu spät dran bin. Ich zahle später!“",
+    prompt: "Ella muốn dùng Futur I để cảnh báo hệ quả nếu ai cũng lấy bí ngô mà không trả tiền:",
+    opts: [
+      { t: "Wenn jeder einfach Kürbisse nimmt, dann wird es im nächsten Sommer keine billigen Kürbisse mehr geben!", ok: true, fb: "Chính xác! Futur I (wird ... geben) dùng để dự đoán hệ quả." },
+      { t: "Ich habe Heimweh und fühle mich fremd.", ok: false, fb: "Đây là chủ đề Phần D (In der Fremde)." },
+      { t: "Ich werde endgültig das Rauchen aufgeben.", ok: false, fb: "Đây là quyết tâm bỏ thuốc lá ở Phần A3." }
+    ]
+  },
+  {
+    tag: "🍽️ Andere Länder, andere Sitten — Tình huống 5",
+    npc: "Một người bạn Ả Rập ở Damascus mời bạn đến nhà ăn tối. Bạn đang băn khoăn có nên tự nấu một tô Nudelsalat mang đến không?",
+    prompt: "Theo bài đọc của Rafik Schami, bạn nên làm gì?",
+    opts: [
+      { t: "Không mang đồ ăn tự nấu đến và để bụng đói vì chủ nhà sẽ đãi rất nhiều món — mang đồ ăn đến sẽ làm chủ nhà tự ái (beleidigt)!", ok: true, fb: "Chuẩn 100%! Trong bài E1: 'In Damaskus fühlt sich jeder Gastgeber beleidigt, wenn seine Gäste etwas zu essen mitbringen.'" },
+      { t: "Mang thật nhiều Nudelsalat với đậu Hà Lan và xúc xích, chủ nhà sẽ thích mê.", ok: false, fb: "Ngược lại! Rafik Schami viết sau 22 năm ông vẫn thấy Nudelsalat thật 'schrecklich'!" },
+      { t: "Đến ăn thật ít rồi hỏi xin công thức chi tiết từng phút một.", ok: false, fb: "Đó là thói quen của khách Đức, không phải khách Ả Rập!" }
+    ]
+  },
+  {
+    tag: "🍽️ Andere Länder, andere Sitten — Tình huống 6",
+    npc: "Bạn được một gia đình người Đức mời đến nhà ăn tối lúc 19:00 và bạn đã báo sẽ đi 2 người.",
+    prompt: "Theo bài đọc E1, cách cư xử chuẩn mực nhất với chủ nhà Đức là gì?",
+    opts: [
+      { t: "Đến đúng giờ (pünktlich), đi đúng 2 người đã báo và mang theo một món quà nhỏ (Mitbringsel) như chai rượu vang hoặc hoa.", ok: true, fb: "Xuất sắc! Người Đức rất coi trọng sự đúng giờ, chính xác số khách và thích Mitbringsel." },
+      { t: "Đến muộn 3 tiếng và dẫn thêm 5 người hàng xóm cho bất ngờ!", ok: false, fb: "Chủ nhà Đức sẽ 'sốc nặng' đấy — đây là chi tiết hài hước về khách ở Damascus trong bài." },
+      { t: "Không báo trước và cũng không nói lời cảm ơn khi nhận quà.", ok: false, fb: "Điều này bị coi là cực kỳ bất lịch sự (unhöflich)." }
+    ]
+  },
+  {
+    tag: "🚆 Gutes Benehmen — Tình huống 7",
+    npc: "Bạn đang nói chuyện với một nhóm đồng nghiệp về chủ đề quan trọng, bỗng một người rút điện thoại ra nhắn tin liên tục.",
+    prompt: "Trong bài B2 'Gute Umgangsformen im Alltag', tình huống này có tiêu đề là gì?",
+    opts: [
+      { t: "Das Smartphone allzeit bereit", ok: true, fb: "Chính xác! Tình huống B = tiêu đề 5: Das Smartphone allzeit bereit." },
+      { t: "Die Bahn als Büro", ok: false, fb: "Tiêu đề này dành cho tình huống D (gọi điện công việc trên tàu ICE)." },
+      { t: "Eine Frage der Erziehung?!", ok: false, fb: "Tiêu đề này dành cho tình huống E (bé gái không chịu nói 'Danke')." }
+    ]
+  },
+  {
+    tag: "🌍 Gute Tipps — Tình huống 8",
+    npc: "Một đồng nghiệp người Đức sắp sang thăm quê hương bạn lần đầu tiên. Bạn muốn khuyên họ cách cư xử lịch sự.",
+    prompt: "Câu mở đầu nào dùng đúng Redemittel trong mục E3b?",
+    opts: [
+      { t: "Bei uns sollte man immer pünktlich sein. Es ist üblich, ein kleines Mitbringsel mitzubringen.", ok: true, fb: "Tuyệt vời! Bạn đã dùng chuẩn 2 cấu trúc 'Bei uns sollte man...' và 'Es ist üblich...'." },
+      { t: "Du wirst jetzt sofort hier wegfahren!", ok: false, fb: "Nghe như đang đuổi đồng nghiệp đi vậy!" },
+      { t: "Das ist doch nicht realistisch!", ok: false, fb: "Câu này dùng để nghi ngờ quyết tâm (Gute Vorsätze) ở mục A3." }
+    ]
+  }
+];
+
+// ============================================================================
+// 2. PERSISTENT STATE, XP, LEVEL & SOUND EFFECTS (WEB AUDIO API)
+// ============================================================================
+const STORE_KEY = "lektion11_miteinander_arcade_v1";
+let gState = {
+  xp: 0,
+  sound: true,
+  best: { mem: 0, blitz: 0, sb: 0, rp: 0, speed: 0 },
+  badges: {}
+};
+
+function loadGame() {
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (raw) gState = { ...gState, ...JSON.parse(raw) };
+  } catch (e) {}
+  updateHUD();
+}
+
+function saveGame() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(gState)); } catch (e) {}
+  updateHUD();
+}
+
+function addXP(pts, badgeKey = null) {
+  gState.xp += pts;
+  if (badgeKey && !gState.badges[badgeKey]) {
+    gState.badges[badgeKey] = true;
+    showToast(`🏅 Mở khóa huy hiệu mới! (+${pts} XP)`);
+  }
+  saveGame();
+}
+
+function getLevel(xp) { return Math.floor(xp / 150) + 1; }
+
+function updateHUD() {
+  const lvl = getLevel(gState.xp);
+  document.getElementById("hud-lvl").textContent = `Lv. ${lvl}`;
+  document.getElementById("hud-xp").textContent = gState.xp;
+  document.getElementById("sound-btn").textContent = gState.sound ? "🔊 SFX: Bật" : "🔇 SFX: Tắt";
+}
+
+function toggleSound() {
+  gState.sound = !gState.sound;
+  saveGame();
+  if (gState.sound) playTone("ok");
+}
+
+// Synthesized Sound Effects (No external URLs needed!)
+let audioCtx = null;
+function playTone(type) {
+  if (!gState.sound) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+
+    if (type === "ok") {
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(523.25, now);
+      osc.frequency.exponentialRampToValueAtTime(783.99, now + 0.12);
+      gain.gain.setValueAtTime(0.14, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+      osc.start(now); osc.stop(now + 0.22);
+    } else if (type === "err") {
+      osc.type = "sawtooth";
+      osc.frequency.setValueAtTime(220, now);
+      osc.frequency.exponentialRampToValueAtTime(130, now + 0.2);
+      gain.gain.setValueAtTime(0.11, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+      osc.start(now); osc.stop(now + 0.24);
+    } else if (type === "win") {
+      [523, 659, 784, 1046].forEach((freq, i) => {
+        const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+        o.connect(g); g.connect(audioCtx.destination);
+        o.type = "triangle";
+        o.frequency.setValueAtTime(freq, now + i * 0.09);
+        g.gain.setValueAtTime(0.14, now + i * 0.09);
+        g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.09 + 0.25);
+        o.start(now + i * 0.09); o.stop(now + i * 0.09 + 0.25);
+      });
+    } else if (type === "flip") {
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(380, now);
+      gain.gain.setValueAtTime(0.07, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+      osc.start(now); osc.stop(now + 0.08);
+    }
+  } catch (e) {}
+}
+
+// German TTS (de-DE)
+let deVoice = null;
+function pickDeVoice() {
+  if (!("speechSynthesis" in window)) return null;
+  const vs = window.speechSynthesis.getVoices();
+  return vs.find(v => /de-DE/i.test(v.lang) && /Google|Katja|Anna|Hedda/i.test(v.name)) || vs.find(v => /^de/i.test(v.lang)) || null;
+}
+if ("speechSynthesis" in window) window.speechSynthesis.onvoiceschanged = () => { deVoice = pickDeVoice(); };
+function speakDe(text) {
+  if (!("speechSynthesis" in window)) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = "de-DE"; u.rate = 0.92;
+  const v = deVoice || pickDeVoice();
+  if (v) { deVoice = v; u.voice = v; }
+  window.speechSynthesis.speak(u);
+}
+
+let toastT = null;
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg; el.classList.add("show");
+  clearTimeout(toastT);
+  toastT = setTimeout(() => el.classList.remove("show"), 2300);
+}
+function openCheatSheet() { document.getElementById("cs-modal").classList.add("open"); }
+function closeCheatSheet() { document.getElementById("cs-modal").classList.remove("open"); }
+function shuffle(a) {
+  const r = [...a];
+  for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; }
+  return r;
+}
+
+// Stop any running game timers when switching views
+let activeTimers = [];
+function clearAllTimers() { activeTimers.forEach(t => clearInterval(t)); activeTimers = []; }
+
+// ============================================================================
+// 3. MAIN HUB
+// ============================================================================
+function showHub() {
+  clearAllTimers();
+  const lvl = getLevel(gState.xp);
+  const progressInLvl = gState.xp % 150;
+  const pct = Math.round((progressInLvl / 150) * 100);
+
+  document.getElementById("app").innerHTML = `
+    <div class="fade-in">
+      <div class="hero">
+        <div>
+          <h1>🎃 Lektion 11: Miteinander – Game Arcade</h1>
+          <p>Ôn tập trọn bộ <strong>Futur I, liên từ <i>da</i>, <i>innerhalb/außerhalb</i>, Giao tiếp cảnh sát & Văn hóa ứng xử</strong> qua 5 mini-game gây nghiện có loa đọc tiếng Đức!</p>
+          <div class="badge-row">
+            <span class="ach-badge ${gState.badges.mem?'unlocked':''}">🃏 Vua trí nhớ</span>
+            <span class="ach-badge ${gState.badges.blitz?'unlocked':''}">⚡ Thần tốc B1</span>
+            <span class="ach-badge ${gState.badges.sb?'unlocked':''}">🧩 Kiến trúc sư câu</span>
+            <span class="ach-badge ${gState.badges.rp?'unlocked':''}">🚔 Bậc thầy ứng xử</span>
+            <span class="ach-badge ${gState.badges.speed?'unlocked':''}">🎯 Xạ thủ der/das/die</span>
+          </div>
+        </div>
+        <div class="xp-wrap">
+          <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:800">
+            <span style="color:#fde68a">Level ${lvl}</span>
+            <span style="color:#cbd5e1">${progressInLvl} / 150 XP</span>
+          </div>
+          <div class="xp-track"><div class="xp-fill" style="width:${pct}%"></div></div>
+          <div style="font-size:11.5px;color:#94a3b8;margin-top:6px">Chơi mini-game để tích XP & mở khóa cả 5 huy hiệu!</div>
+        </div>
+      </div>
+
+      <div class="game-grid">
+        <div class="game-card" onclick="startMemory('d1')">
+          <div>
+            <div class="gc-icon" style="background:rgba(245,158,11,0.18)">🃏</div>
+            <div class="gc-title">1. Memory Match (Lật thẻ từ vựng)</div>
+            <div class="gc-desc">Lật ghép cặp từ tiếng Đức – Việt của Lektion 11 kèm phát âm chuẩn Đức. Có 3 bộ chủ đề: Kürbisstation, Giao thông & Văn hóa!</div>
+          </div>
+          <div class="gc-foot">
+            <span style="color:#fbbf24">30 từ vựng trọng tâm</span>
+            <span style="color:#10b981">Kỷ lục: ${gState.best.mem} điểm →</span>
+          </div>
+        </div>
+
+        <div class="game-card" onclick="startBlitz()">
+          <div>
+            <div class="gc-icon" style="background:rgba(59,130,246,0.18)">⚡</div>
+            <div class="gc-title">2. Blitz-Quiz (Đấu trường tốc độ)</div>
+            <div class="gc-desc">12 câu hỏi ngẫu nhiên từ kho 22 câu về Futur I, <i>da</i>, <i>außerhalb/innerhalb</i> & bài đọc. 3 mạng tim ❤️❤️❤️, nhân điểm Combo!</div>
+          </div>
+          <div class="gc-foot">
+            <span style="color:#60a5fa">Ngữ pháp + Đọc hiểu</span>
+            <span style="color:#10b981">Kỷ lục: ${gState.best.blitz} điểm →</span>
+          </div>
+        </div>
+
+        <div class="game-card" onclick="startSatzbau()">
+          <div>
+            <div class="gc-icon" style="background:rgba(168,85,247,0.18)">🧩</div>
+            <div class="gc-title">3. Satz-Baumeister (Ghép câu B1)</div>
+            <div class="gc-desc">Sắp xếp các mảnh từ xáo trộn thành câu hoàn chỉnh chuẩn Futur I, mệnh đề <i>da</i> và Redemittel Lektion 11.</div>
+          </div>
+          <div class="gc-foot">
+            <span style="color:#c084fc">10 câu mẫu kinh điển</span>
+            <span style="color:#10b981">Kỷ lục: ${gState.best.sb}/10 câu →</span>
+          </div>
+        </div>
+
+        <div class="game-card" onclick="startRoleplay()">
+          <div>
+            <div class="gc-icon" style="background:rgba(16,185,129,0.18)">🚔</div>
+            <div class="gc-title">4. Polizei & Benimm-Simulator</div>
+            <div class="gc-desc">Nhập vai xử lý 8 tình huống thực tế: bị cảnh sát thổi phạt, tranh luận ở quầy bí ngô và ứng xử văn hóa Đức – Ả Rập!</div>
+          </div>
+          <div class="gc-foot">
+            <span style="color:#34d399">8 tình huống nhập vai</span>
+            <span style="color:#10b981">Kỷ lục: ${gState.best.rp}/8 đúng →</span>
+          </div>
+        </div>
+
+        <div class="game-card" onclick="startSpeedArtikel()">
+          <div>
+            <div class="gc-icon" style="background:rgba(244,63,94,0.18)">🎯</div>
+            <div class="gc-title">5. Xạ thủ der / das / die (60 giây)</div>
+            <div class="gc-desc">Chạy đua 60 giây bắn chuẩn mạo từ <b>der / das / die</b> của các danh từ khó Lektion 11 (<i>Vertrauen, Bußgeld, Heimweh, Mitbringsel...</i>)!</div>
+          </div>
+          <div class="gc-foot">
+            <span style="color:#fb7185">Phản xạ mạo từ 60s</span>
+            <span style="color:#10b981">Kỷ lục: ${gState.best.speed} điểm →</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+// ============================================================================
+// 4. GAME 1: MEMORY MATCH (LẬT THẺ TỪ VỰNG + TTS)
+// ============================================================================
+let memDeck = "d1", memCards = [], memFlipped = [], memMatched = 0, memMoves = 0, memLock = false;
+
+function startMemory(deck = "d1") {
+  clearAllTimers();
+  memDeck = deck;
+  const pool = shuffle(L11_VOCAB.filter(w => w.deck === deck)).slice(0, 6);
+  memCards = shuffle([
+    ...pool.map(w => ({ key: w.id, side: "de", text: (w.art !== "—" ? w.art + " " : "") + w.de })),
+    ...pool.map(w => ({ key: w.id, side: "vi", text: w.vi }))
+  ]);
+  memFlipped = []; memMatched = 0; memMoves = 0; memLock = false;
+  renderMemory();
+}
+
+function renderMemory() {
+  document.getElementById("app").innerHTML = `
+    <div class="fade-in">
+      <div class="game-topbar">
+        <div>
+          <h2 style="font-size:20px;font-weight:900">🃏 Memory Match — Ghép cặp Từ vựng L11</h2>
+          <p style="font-size:13px;color:var(--muted)">Lật 2 thẻ để ghép từ tiếng Đức và nghĩa tiếng Việt (tự động đọc phát âm Đức!)</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn btn-sm ${memDeck==='d1'?'btn-amber':'btn-ghost'}" onclick="startMemory('d1')">🎃 Phần A (Kürbis)</button>
+          <button class="btn btn-sm ${memDeck==='d2'?'btn-amber':'btn-ghost'}" onclick="startMemory('d2')">🚔 Phần B & C (Giao thông)</button>
+          <button class="btn btn-sm ${memDeck==='d3'?'btn-amber':'btn-ghost'}" onclick="startMemory('d3')">🌍 Phần D & E (Văn hóa)</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px">
+          <div style="display:flex;gap:10px">
+            <span class="pill">🎯 Đã ghép: <b id="mem-pair" style="color:#34d399">${memMatched}/6</b></span>
+            <span class="pill">👆 Lượt lật: <b id="mem-moves" style="color:#fbbf24">${memMoves}</b></span>
+          </div>
+          <button class="btn btn-ghost btn-sm" onclick="startMemory('${memDeck}')">↺ Chơi lại bộ này</button>
+        </div>
+        <div class="mem-grid">
+          ${memCards.map((c, idx) => `
+            <div id="mc-${idx}" class="mem-card" onclick="flipMem(${idx})">
+              <div class="mem-inner">
+                <div class="mem-face mem-front">?</div>
+                <div class="mem-face mem-back ${c.side}">${c.text}</div>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+        <div id="mem-win" class="fb-box ok" style="text-align:center"></div>
+      </div>
+    </div>
+  `;
+}
+
+function flipMem(idx) {
+  if (memLock) return;
+  const el = document.getElementById(`mc-${idx}`);
+  if (!el || el.classList.contains("flipped") || el.classList.contains("matched")) return;
+
+  el.classList.add("flipped");
+  playTone("flip");
+  if (memCards[idx].side === "de") speakDe(memCards[idx].text);
+  memFlipped.push(idx);
+
+  if (memFlipped.length === 2) {
+    memMoves++;
+    document.getElementById("mem-moves").textContent = memMoves;
+    const [a, b] = memFlipped;
+    if (memCards[a].key === memCards[b].key && memCards[a].side !== memCards[b].side) {
+      document.getElementById(`mc-${a}`).classList.add("matched");
+      document.getElementById(`mc-${b}`).classList.add("matched");
+      memMatched++;
+      document.getElementById("mem-pair").textContent = `${memMatched}/6`;
+      memFlipped = [];
+      playTone("ok");
+      if (memMatched === 6) {
+        const score = Math.max(50, 200 - (memMoves - 6) * 10);
+        if (score > gState.best.mem) gState.best.mem = score;
+        addXP(45, "mem");
+        playTone("win");
+        const w = document.getElementById("mem-win");
+        w.classList.add("show");
+        w.innerHTML = `🎉 <strong>Xuất sắc!</strong> Bạn hoàn thành trong ${memMoves} lượt và nhận <b>+${score} điểm (+45 XP)</b>!
+          <div style="margin-top:10px;display:flex;justify-content:center;gap:8px;flex-wrap:wrap">
+            <button class="btn btn-amber btn-sm" onclick="startMemory('${memDeck==='d1'?'d2':memDeck==='d2'?'d3':'d1'}')">Chơi bộ chủ đề tiếp theo →</button>
+            <button class="btn btn-ghost btn-sm" onclick="showHub()">Về Menu</button>
+          </div>`;
+      }
+    } else {
+      memLock = true;
+      setTimeout(() => {
+        document.getElementById(`mc-${a}`)?.classList.remove("flipped");
+        document.getElementById(`mc-${b}`)?.classList.remove("flipped");
+        memFlipped = [];
+        memLock = false;
+      }, 850);
+    }
+  }
+}
+
+// ============================================================================
+// 5. GAME 2: BLITZ-QUIZ (ĐẤU TRƯỜNG TỐC ĐỘ 12 CÂU)
+// ============================================================================
+let bQs = [], bIdx = 0, bScore = 0, bLives = 3, bCombo = 0, bTimeLeft = 20, bLocked = false;
+
+function startBlitz() {
+  clearAllTimers();
+  bQs = shuffle(BLITZ_QS).slice(0, 12);
+  bIdx = 0; bScore = 0; bLives = 3; bCombo = 0; bLocked = false;
+  renderBlitzQ();
+}
+
+function renderBlitzQ() {
+  clearAllTimers();
+  if (bLives <= 0 || bIdx >= bQs.length) { renderBlitzEnd(); return; }
+  const q = bQs[bIdx];
+  bTimeLeft = 20; bLocked = false;
+
+  document.getElementById("app").innerHTML = `
+    <div class="fade-in">
+      <div class="game-topbar">
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <span class="pill">⚡ Câu ${bIdx + 1}/${bQs.length}</span>
+          <span class="pill" style="color:#fb7185">${"❤️".repeat(bLives)}${"🖤".repeat(3 - bLives)}</span>
+          <span class="pill" style="color:#fbbf24">🔥 Combo x${bCombo + 1}</span>
+          <span class="pill" style="color:#34d399">Điểm: ${bScore}</span>
+        </div>
+        <button class="btn btn-ghost btn-sm" onclick="showHub()">← Thoát</button>
+      </div>
+
+      <div class="panel">
+        <div class="timer-bar"><div id="b-tfill" class="timer-fill" style="width:100%"></div></div>
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px">
+          <h3 style="font-size:18px;font-weight:800;line-height:1.45">${q.q}</h3>
+          <button class="spk" title="Nghe câu hỏi" onclick="speakDe(bQs[bIdx].q.replace(/___/g,'...'))">🔊</button>
+        </div>
+
+        <div class="opt-grid">
+          ${q.opts.map((opt, oi) => `
+            <button id="bo-${oi}" class="opt-btn" onclick="answerBlitz(${oi})">
+              <span style="color:#fbbf24;margin-right:8px">${String.fromCharCode(65 + oi)}.</span> ${opt}
+            </button>
+          `).join("")}
+        </div>
+
+        <div id="b-fb" class="fb-box"></div>
+        <div id="b-next-wrap" style="margin-top:14px;text-align:right;display:none">
+          <button class="btn btn-amber" onclick="bIdx++;renderBlitzQ()">Câu tiếp theo →</button>
+        </div>
+      </div>
+    </div>
+  `;
+
+  const t = setInterval(() => {
+    bTimeLeft -= 0.1;
+    const bar = document.getElementById("b-tfill");
+    if (bar) bar.style.width = Math.max(0, (bTimeLeft / 20) * 100) + "%";
+    if (bTimeLeft <= 0) {
+      clearAllTimers();
+      answerBlitz(-1);
+    }
+  }, 100);
+  activeTimers.push(t);
+}
+
+function answerBlitz(oi) {
+  if (bLocked) return;
+  bLocked = true;
+  clearAllTimers();
+  const q = bQs[bIdx];
+  const fb = document.getElementById("b-fb");
+
+  document.querySelectorAll(".opt-btn").forEach(b => b.disabled = true);
+  document.getElementById(`bo-${q.ans}`)?.classList.add("ok");
+
+  if (oi === q.ans) {
+    bCombo++;
+    const gained = 10 + Math.min(20, bCombo * 3) + Math.round(bTimeLeft);
+    bScore += gained;
+    playTone("ok");
+    fb.className = "fb-box show ok";
+    fb.innerHTML = `✅ <strong>Chính xác! (+${gained} điểm)</strong> — ${q.exp}`;
+  } else {
+    if (oi >= 0) document.getElementById(`bo-${oi}`)?.classList.add("err");
+    bCombo = 0;
+    bLives--;
+    playTone("err");
+    fb.className = "fb-box show err";
+    fb.innerHTML = `${oi === -1 ? "⏰ <strong>Hết giờ!</strong>" : "❌ <strong>Chưa đúng!</strong>"} Đáp án: <b>${q.opts[q.ans]}</b> — ${q.exp}`;
+  }
+  document.getElementById("b-next-wrap").style.display = "block";
+}
+
+function renderBlitzEnd() {
+  const won = bLives > 0;
+  if (bScore > gState.best.blitz) gState.best.blitz = bScore;
+  const xpGain = Math.max(20, Math.round(bScore / 4));
+  addXP(xpGain, won ? "blitz" : null);
+  playTone(won ? "win" : "err");
+
+  document.getElementById("app").innerHTML = `
+    <div class="panel fade-in" style="text-align:center;max-width:540px;margin:20px auto;padding:34px 24px">
+      <div style="font-size:52px;margin-bottom:8px">${won ? "🏆" : "💥"}</div>
+      <h2 style="font-size:24px;font-weight:900;margin-bottom:8px">${won ? "Chinh phục Blitz-Quiz!" : "Hết mạng tim rồi!"}</h2>
+      <p style="color:var(--muted);margin-bottom:18px">Bạn vượt qua <b>${bIdx}/${bQs.length}</b> câu và đạt <b style="color:#fbbf24;font-size:20px">${bScore} điểm</b> (+${xpGain} XP).</p>
+      <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap">
+        <button class="btn btn-amber" onclick="startBlitz()">⚡ Chơi ván mới</button>
+        <button class="btn btn-ghost" onclick="showHub()">🏠 Về Menu</button>
+      </div>
+    </div>
+  `;
+}
+
+// ============================================================================
+// 6. GAME 3: SATZ-BAUMEISTER (GHÉP CÂU L11 — XÁO TRỘN CHUẨN)
+// ============================================================================
+let sbList = [], sbIdx = 0, sbPicked = [], sbOrder = [], sbRight = 0;
+
+function shuffleDifferent(len) {
+  const arr = Array.from({ length: len }, (_, i) => i);
+  if (len <= 1) return arr;
+  for (let t = 0; t < 10; t++) {
+    for (let i = len - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; }
+    if (arr.some((v, k) => v !== k)) break;
+  }
+  return arr;
+}
+
+function startSatzbau() {
+  clearAllTimers();
+  sbList = shuffle(SB_SENTENCES);
+  sbIdx = 0; sbRight = 0;
+  setupSBQuestion();
+}
+
+function setupSBQuestion() {
+  if (sbIdx >= sbList.length) {
+    if (sbRight > gState.best.sb) gState.best.sb = sbRight;
+    addXP(sbRight * 8 + 15, sbRight >= 7 ? "sb" : null);
+    playTone("win");
+    document.getElementById("app").innerHTML = `
+      <div class="panel fade-in" style="text-align:center;max-width:540px;margin:20px auto;padding:34px 24px">
+        <div style="font-size:52px;margin-bottom:8px">🧩</div>
+        <h2 style="font-size:24px;font-weight:900;margin-bottom:8px">Hoàn thành Satz-Baumeister!</h2>
+        <p style="color:var(--muted);margin-bottom:18px">Bạn ghép đúng <b style="color:#34d399;font-size:20px">${sbRight}/${sbList.length}</b> câu chuẩn B1 (+${sbRight * 8 + 15} XP).</p>
+        <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap">
+          <button class="btn btn-purple" onclick="startSatzbau()">↺ Chơi lại</button>
+          <button class="btn btn-ghost" onclick="showHub()">🏠 Về Menu</button>
+        </div>
+      </div>
+    `;
+    return;
+  }
+  sbPicked = [];
+  sbOrder = shuffleDifferent(sbList[sbIdx].words.length);
+  renderSB();
+}
+
+function renderSB() {
+  const s = sbList[sbIdx];
+  document.getElementById("app").innerHTML = `
+    <div class="fade-in">
+      <div class="game-topbar">
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <span class="pill">🧩 Câu ${sbIdx + 1}/${sbList.length}</span>
+          <span class="pill" style="color:#34d399">✅ Đúng: ${sbRight}</span>
+        </div>
+        <button class="btn btn-ghost btn-sm" onclick="showHub()">← Thoát</button>
+      </div>
+
+      <div class="panel">
+        <div style="font-size:13px;color:#fbbf24;font-weight:800;margin-bottom:6px">Gợi ý nghĩa câu:</div>
+        <h3 style="font-size:17px;font-weight:700;margin-bottom:10px">${s.hint}</h3>
+
+        <div id="sb-drop" class="drop-zone"></div>
+        <div id="sb-pool" class="word-pool"></div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          <button class="btn btn-green btn-sm" onclick="checkSBGame()">✓ Kiểm tra</button>
+          <button class="btn btn-ghost btn-sm" onclick="sbPicked.pop();drawSBChips()">↩ Hoàn tác</button>
+          <button class="btn btn-ghost btn-sm" onclick="sbPicked=[];sbOrder=shuffleDifferent(sbList[sbIdx].words.length);drawSBChips()">🔀 Xáo lại</button>
+          <button class="btn btn-amber btn-sm" onclick="revealSBGame()">👀 Xem đáp án</button>
+        </div>
+
+        <div id="sb-fb" class="fb-box"></div>
+        <div id="sb-next" style="margin-top:12px;text-align:right;display:none">
+          <button class="btn btn-purple" onclick="sbIdx++;setupSBQuestion()">Câu tiếp theo →</button>
+        </div>
+      </div>
+    </div>
+  `;
+  drawSBChips();
+}
+
+function drawSBChips() {
+  const s = sbList[sbIdx];
+  const drop = document.getElementById("sb-drop");
+  const pool = document.getElementById("sb-pool");
+  if (!drop || !pool) return;
+  drop.innerHTML = sbPicked.length === 0
+    ? `<span style="font-size:13.5px;color:#64748b">Bấm vào các mảnh từ bên dưới để lắp ghép câu...</span>`
+    : sbPicked.map((wi, pos) => `<button class="wchip picked" onclick="sbPicked.splice(${pos},1);playTone('flip');drawSBChips()">${s.words[wi]}</button>`).join("");
+  pool.innerHTML = sbOrder.map(wi => `
+    <button class="wchip" ${sbPicked.includes(wi) ? 'disabled' : ''} onclick="sbPicked.push(${wi});playTone('flip');drawSBChips()">${s.words[wi]}</button>
+  `).join("");
+}
+
+function checkSBGame() {
+  const s = sbList[sbIdx];
+  const built = sbPicked.map(i => s.words[i]).join(" ");
+  const fb = document.getElementById("sb-fb");
+  if (built === s.ans) {
+    sbRight++;
+    playTone("ok");
+    speakDe(s.ans);
+    fb.className = "fb-box show ok";
+    fb.innerHTML = `✅ <strong>Chính xác tuyệt đối!</strong> <i>${s.ans}</i>`;
+    document.getElementById("sb-next").style.display = "block";
+  } else {
+    playTone("err");
+    fb.className = "fb-box show err";
+    fb.innerHTML = `❌ <strong>Chưa khớp!</strong> Kiểm tra lại vị trí động từ (Futur I / mệnh đề <i>da</i>) rồi thử lại nhé.`;
+  }
+}
+
+function revealSBGame() {
+  const s = sbList[sbIdx];
+  speakDe(s.ans);
+  const fb = document.getElementById("sb-fb");
+  fb.className = "fb-box show ok";
+  fb.innerHTML = `👀 Đáp án chuẩn: <b>${s.ans}</b>`;
+  document.getElementById("sb-next").style.display = "block";
+}
+
+// ============================================================================
+// 7. GAME 4: POLIZEI & BENIMM-SIMULATOR (NHẬP VAI TÌNH HUỐNG)
+// ============================================================================
+let rpIdx = 0, rpScore = 0, rpDone = false;
+
+function startRoleplay() {
+  clearAllTimers();
+  rpIdx = 0; rpScore = 0; rpDone = false;
+  renderRoleplay();
+}
+
+function renderRoleplay() {
+  if (rpIdx >= ROLEPLAY_SCENES.length) {
+    if (rpScore > gState.best.rp) gState.best.rp = rpScore;
+    addXP(rpScore * 10 + 15, rpScore >= 6 ? "rp" : null);
+    playTone("win");
+    document.getElementById("app").innerHTML = `
+      <div class="panel fade-in" style="text-align:center;max-width:540px;margin:20px auto;padding:34px 24px">
+        <div style="font-size:52px;margin-bottom:8px">🚔</div>
+        <h2 style="font-size:24px;font-weight:900;margin-bottom:8px">Kết thúc Nhập vai Lektion 11!</h2>
+        <p style="color:var(--muted);margin-bottom:18px">Bạn xử lý khéo léo <b style="color:#34d399;font-size:20px">${rpScore}/${ROLEPLAY_SCENES.length}</b> tình huống (+${rpScore * 10 + 15} XP).</p>
+        <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap">
+          <button class="btn btn-green" onclick="startRoleplay()">↺ Nhập vai lại</button>
+          <button class="btn btn-ghost" onclick="showHub()">🏠 Về Menu</button>
+        </div>
+      </div>
+    `;
+    return;
+  }
+
+  const sc = ROLEPLAY_SCENES[rpIdx];
+  const opts = shuffle(sc.opts);
+  window._rpOpts = opts;
+  rpDone = false;
+
+  document.getElementById("app").innerHTML = `
+    <div class="fade-in">
+      <div class="game-topbar">
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <span class="pill">🎭 Tình huống ${rpIdx + 1}/${ROLEPLAY_SCENES.length}</span>
+          <span class="pill" style="color:#34d399">✅ Xử lý tốt: ${rpScore}</span>
+        </div>
+        <button class="btn btn-ghost btn-sm" onclick="showHub()">← Thoát</button>
+      </div>
+
+      <div class="panel">
+        <div class="chat-box">
+          <div class="bubble-tag">${sc.tag}</div>
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px">
+            <div class="bubble bubble-npc">${sc.npc}</div>
+            <button class="spk" title="Nghe lời thoại" onclick="speakDe(ROLEPLAY_SCENES[rpIdx].npc)">🔊</button>
+          </div>
+          <div style="font-size:14px;color:#93c5fd;font-weight:700;margin-top:6px">👉 ${sc.prompt}</div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:10px">
+          ${opts.map((o, i) => `
+            <button id="rpo-${i}" class="opt-btn" onclick="pickRP(${i})">${o.t}</button>
+          `).join("")}
+        </div>
+
+        <div id="rp-fb" class="fb-box"></div>
+        <div id="rp-next" style="margin-top:14px;text-align:right;display:none">
+          <button class="btn btn-green" onclick="rpIdx++;renderRoleplay()">Tình huống tiếp theo →</button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function pickRP(i) {
+  if (rpDone) return;
+  rpDone = true;
+  const chosen = window._rpOpts[i];
+  document.querySelectorAll(".opt-btn").forEach((b, idx) => {
+    b.disabled = true;
+    if (window._rpOpts[idx].ok) b.classList.add("ok");
+  });
+  const fb = document.getElementById("rp-fb");
+  if (chosen.ok) {
+    rpScore++;
+    playTone("ok");
+    speakDe(chosen.t);
+    fb.className = "fb-box show ok";
+    fb.innerHTML = `✅ <strong>Chuẩn ứng xử!</strong> ${chosen.fb}`;
+  } else {
+    document.getElementById(`rpo-${i}`)?.classList.add("err");
+    playTone("err");
+    fb.className = "fb-box show err";
+    fb.innerHTML = `❌ <strong>Chưa ổn rồi!</strong> ${chosen.fb}`;
+  }
+  document.getElementById("rp-next").style.display = "block";
+}
+
+// ============================================================================
+// 8. GAME 5: XẠ THỦ DER / DAS / DIE (60 GIÂY PHẢN XẠ)
+// ============================================================================
+let spSec = 60, spScore = 0, spStreak = 0, spWord = null;
+const NOUN_POOL = L11_VOCAB.filter(w => w.art === "der" || w.art === "das" || w.art === "die");
+
+function startSpeedArtikel() {
+  clearAllTimers();
+  spSec = 60; spScore = 0; spStreak = 0;
+  nextSpeedWord();
+  renderSpeedUI();
+
+  const t = setInterval(() => {
+    spSec--;
+    const el = document.getElementById("sp-time");
+    if (el) el.textContent = spSec + "s";
+    if (spSec <= 0) {
+      clearAllTimers();
+      if (spScore > gState.best.speed) gState.best.speed = spScore;
+      const xpGain = Math.max(15, Math.round(spScore / 5));
+      addXP(xpGain, spScore >= 120 ? "speed" : null);
+      playTone("win");
+      document.getElementById("app").innerHTML = `
+        <div class="panel fade-in" style="text-align:center;max-width:520px;margin:20px auto;padding:34px 24px">
+          <div style="font-size:52px;margin-bottom:8px">🎯</div>
+          <h2 style="font-size:24px;font-weight:900;margin-bottom:8px">Hết giờ 60 giây!</h2>
+          <p style="color:var(--muted);margin-bottom:18px">Điểm phản xạ der/das/die của bạn: <b style="color:#fbbf24;font-size:22px">${spScore} điểm</b> (+${xpGain} XP).</p>
+          <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap">
+            <button class="btn btn-red" onclick="startSpeedArtikel()">🎯 Bắn lại 60s</button>
+            <button class="btn btn-ghost" onclick="showHub()">🏠 Về Menu</button>
+          </div>
+        </div>
+      `;
+    }
+  }, 1000);
+  activeTimers.push(t);
+}
+
+function nextSpeedWord() {
+  spWord = NOUN_POOL[Math.floor(Math.random() * NOUN_POOL.length)];
+}
+
+function renderSpeedUI() {
+  document.getElementById("app").innerHTML = `
+    <div class="fade-in">
+      <div class="game-topbar">
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <span class="pill" style="color:#fb7185">⏱️ <b id="sp-time">${spSec}s</b></span>
+          <span class="pill" style="color:#34d399">🎯 Điểm: <b id="sp-score">${spScore}</b></span>
+          <span class="pill" style="color:#fbbf24">🔥 Streak: <b id="sp-streak">${spStreak}</b></span>
+        </div>
+        <button class="btn btn-ghost btn-sm" onclick="showHub()">← Thoát</button>
+      </div>
+
+      <div class="panel" style="max-width:520px;margin:0 auto;text-align:center;padding:34px 22px">
+        <div style="font-size:12.5px;color:var(--muted);font-weight:700;margin-bottom:8px">CHỌN ĐÚNG MẠO TỪ CHO DANH TỪ LEKTION 11</div>
+        <div style="display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:6px">
+          <div id="sp-word" style="font-size:34px;font-weight:900;color:#fff">${spWord.de}</div>
+          <button class="spk" title="Nghe từ" onclick="speakDe(spWord.de)">🔊</button>
+        </div>
+        <div id="sp-vi" style="font-size:15px;color:#93c5fd;margin-bottom:26px">(${spWord.vi})</div>
+
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px">
+          <button class="btn btn-blue" style="font-size:20px;padding:16px" onclick="shootArt('der')">der</button>
+          <button class="btn btn-green" style="font-size:20px;padding:16px" onclick="shootArt('das')">das</button>
+          <button class="btn btn-red" style="font-size:20px;padding:16px" onclick="shootArt('die')">die</button>
+        </div>
+
+        <div id="sp-fb" style="margin-top:18px;font-size:15px;font-weight:800;min-height:24px"></div>
+      </div>
+    </div>
+  `;
+}
+
+function shootArt(choice) {
+  const fb = document.getElementById("sp-fb");
+  if (choice === spWord.art) {
+    spStreak++;
+    const gain = 10 + Math.min(15, spStreak * 2);
+    spScore += gain;
+    playTone("ok");
+    fb.style.color = "#34d399";
+    fb.textContent = `✅ Chuẩn! ${spWord.art} ${spWord.de} (+${gain})`;
+  } else {
+    spStreak = 0;
+    playTone("err");
+    fb.style.color = "#fb7185";
+    fb.textContent = `❌ Sai! Phải là: ${spWord.art} ${spWord.de}`;
+  }
+  document.getElementById("sp-score").textContent = spScore;
+  document.getElementById("sp-streak").textContent = spStreak;
+  nextSpeedWord();
+  document.getElementById("sp-word").textContent = spWord.de;
+  document.getElementById("sp-vi").textContent = `(${spWord.vi})`;
+}
+
+// ============================================================================
+// 9. INIT
+// ============================================================================
+loadGame();
+showHub();
+</script>
+</body>
+</html>

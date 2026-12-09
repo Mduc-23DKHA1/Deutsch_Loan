@@ -1,0 +1,2936 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lektion 12: Soziales Engagement – Monster Adventure</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --teal: #0ea5a4;
+      --teal-dk: #0f766e;
+      --blue: #38a1ff;
+      --blue-dk: #1976d2;
+      --green: #2ecc71;
+      --green-dk: #1f9d55;
+      --orange: #ff9800;
+      --orange-dk: #d97706;
+      --pink: #ff5ca8;
+      --pink-dk: #d63384;
+      --purple: #7c4dff;
+      --purple-dk: #5b21b6;
+      --red: #ff5252;
+      --red-dk: #c92a2a;
+      --yellow: #ffd43b;
+      --ink: #24213d;
+      --muted: #646080;
+      --card: #ffffff;
+      --border: #d6e6fa;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink);
+      min-height: 100vh;
+      overflow-x: hidden;
+      background: linear-gradient(180deg, #62c8ff 0%, #a9e4ff 48%, #d9f7ff 78%, #9be57a 78%, #63c95b 100%);
+      background-attachment: fixed;
+    }
+
+    h1, h2, h3, h4, .fredoka { font-family: 'Fredoka', 'Nunito', sans-serif; }
+
+    /* Animated Cartoon Sky Decor */
+    .sky-decor {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden;
+    }
+    .sun {
+      position: absolute; top: 24px; right: 6%;
+      width: 76px; height: 76px; border-radius: 50%;
+      background: radial-gradient(circle, #fff3a1 20%, #ffd43b 70%, #ffad1f 100%);
+      box-shadow: 0 0 40px rgba(255, 212, 59, 0.85);
+      animation: sunPulse 3.6s ease-in-out infinite;
+    }
+    @keyframes sunPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+    .cloud {
+      position: absolute; background: rgba(255, 255, 255, 0.92);
+      border-radius: 99px; height: 36px;
+      box-shadow: 0 6px 0 rgba(160, 215, 245, 0.35);
+      animation: drift linear infinite;
+    }
+    .cloud::before, .cloud::after {
+      content: ""; position: absolute; background: inherit; border-radius: 50%;
+    }
+    .c1 { width: 115px; top: 52px; left: -130px; animation-duration: 38s; }
+    .c1::before { width: 48px; height: 48px; top: -20px; left: 18px; }
+    .c1::after  { width: 38px; height: 38px; top: -14px; right: 18px; }
+    .c2 { width: 145px; top: 120px; left: -170px; animation-duration: 52s; animation-delay: -18s; opacity: 0.86; }
+    .c2::before { width: 58px; height: 58px; top: -24px; left: 26px; }
+    .c2::after  { width: 44px; height: 44px; top: -16px; right: 24px; }
+    .c3 { width: 98px; top: 82px; left: -110px; animation-duration: 44s; animation-delay: -30s; opacity: 0.78; }
+    .c3::before { width: 40px; height: 40px; top: -18px; left: 16px; }
+    @keyframes drift {
+      from { transform: translateX(0); }
+      to   { transform: translateX(calc(100vw + 220px)); }
+    }
+
+    /* Sticky Cartoon HUD */
+    .hud {
+      position: sticky; top: 0; z-index: 40;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 18px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 4px solid #b6e0fe;
+      box-shadow: 0 6px 20px rgba(14, 165, 164, 0.14);
+    }
+    .hud-brand {
+      display: flex; align-items: center; gap: 10px; cursor: pointer;
+    }
+    .hud-avatar-wrap {
+      width: 46px; height: 46px; border-radius: 15px;
+      background: linear-gradient(135deg, #d8f8f7, #fff4cc);
+      border: 3px solid var(--teal);
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden; flex-shrink: 0;
+    }
+    .hud-title { font-family: 'Fredoka', sans-serif; font-size: 17px; color: var(--teal-dk); line-height: 1.1; }
+    .hud-sub { font-size: 11.5px; color: var(--muted); font-weight: 800; }
+    .hud-right { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+
+    .stat-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 5px 11px; border-radius: 99px; font-weight: 900; font-size: 13px;
+      border: 2.5px solid transparent;
+    }
+    .pill-user { background: #eef7ff; color: var(--blue-dk); border-color: #90cdf4; cursor: pointer; }
+    .pill-coin { background: #fff8db; color: #b45309; border-color: #ffd43b; }
+    .pill-xp   { background: #f3eeff; color: var(--purple-dk); border-color: #c4b5fd; }
+    .pill-star { background: #e3fcef; color: #047857; border-color: #6ee7b7; }
+    .pill-exit { background: #fff1f2; color: #be123c; border-color: #fda4af; }
+
+    /* Chunky 3D Cartoon Buttons */
+    .btn {
+      font-family: 'Fredoka', 'Nunito', sans-serif;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 10px 18px; border-radius: 16px; border: none;
+      font-size: 15px; font-weight: 600; cursor: pointer;
+      transition: transform 0.1s, box-shadow 0.1s, filter 0.15s;
+      user-select: none;
+    }
+    .btn:hover:not(:disabled) { filter: brightness(1.04); }
+    .btn:active:not(:disabled) { transform: translateY(3px); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-sm { padding: 7px 12px; font-size: 13px; border-radius: 13px; }
+
+    .btn-teal   { background: var(--teal); color: #fff; box-shadow: 0 4px 0 var(--teal-dk); }
+    .btn-teal:active:not(:disabled) { box-shadow: 0 1px 0 var(--teal-dk); }
+    .btn-blue   { background: var(--blue); color: #fff; box-shadow: 0 4px 0 var(--blue-dk); }
+    .btn-blue:active:not(:disabled) { box-shadow: 0 1px 0 var(--blue-dk); }
+    .btn-green  { background: var(--green); color: #fff; box-shadow: 0 4px 0 var(--green-dk); }
+    .btn-green:active:not(:disabled) { box-shadow: 0 1px 0 var(--green-dk); }
+    .btn-orange { background: var(--orange); color: #fff; box-shadow: 0 4px 0 var(--orange-dk); }
+    .btn-orange:active:not(:disabled) { box-shadow: 0 1px 0 var(--orange-dk); }
+    .btn-pink   { background: var(--pink); color: #fff; box-shadow: 0 4px 0 var(--pink-dk); }
+    .btn-pink:active:not(:disabled) { box-shadow: 0 1px 0 var(--pink-dk); }
+    .btn-purple { background: var(--purple); color: #fff; box-shadow: 0 4px 0 var(--purple-dk); }
+    .btn-purple:active:not(:disabled) { box-shadow: 0 1px 0 var(--purple-dk); }
+    .btn-red    { background: var(--red); color: #fff; box-shadow: 0 4px 0 var(--red-dk); }
+    .btn-red:active:not(:disabled) { box-shadow: 0 1px 0 var(--red-dk); }
+    .btn-white  { background: #fff; color: var(--ink); border: 2.5px solid #cbd5e1; box-shadow: 0 4px 0 #cbd5e1; }
+    .btn-white:active:not(:disabled) { box-shadow: 0 1px 0 #cbd5e1; }
+
+    /* Main Stage */
+    #app {
+      position: relative; z-index: 5;
+      max-width: 1060px; margin: 0 auto; padding: 18px 16px 46px;
+    }
+
+    .panel {
+      background: rgba(255, 255, 255, 0.96);
+      border: 4px solid #ffffff;
+      border-radius: 28px;
+      padding: 22px;
+      box-shadow: 0 12px 30px rgba(24, 58, 92, 0.14);
+      margin-bottom: 18px;
+    }
+
+    /* Monster Mascot Animations */
+    .monster-svg { width: 100%; height: 100%; display: block; overflow: visible; }
+    .anim-idle  { animation: mBob 2.4s ease-in-out infinite; }
+    .anim-happy { animation: mJump 0.6s ease-in-out infinite; }
+    .anim-sad   { animation: mShake 0.45s ease-in-out; }
+    @keyframes mBob   { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+    @keyframes mJump  { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-13px) scale(1.05); } }
+    @keyframes mShake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+    @keyframes popIn  { from { opacity: 0; transform: scale(0.92) translateY(8px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+    .pop-in { animation: popIn 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
+
+    /* Hub Hero & Top 3 Banner */
+    .hero-card {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 18px;
+      background: linear-gradient(135deg, #ffffff 0%, #e6fcf5 55%, #fff9db 100%);
+      border: 4px solid #fff; border-radius: 30px; padding: 20px 24px;
+      box-shadow: 0 12px 28px rgba(14, 165, 164, 0.18);
+      margin-bottom: 18px;
+    }
+    .hero-mascot {
+      width: 124px; height: 124px; flex-shrink: 0;
+      background: radial-gradient(circle, #fff 40%, #d3f9d8 100%);
+      border-radius: 28px; border: 4px solid #ffd43b;
+      padding: 6px; cursor: pointer;
+    }
+    .top3-strip {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      background: rgba(255, 255, 255, 0.94); border: 3px solid #ffd43b;
+      border-radius: 22px; padding: 10px 16px; margin-bottom: 18px;
+      box-shadow: 0 6px 16px rgba(217, 119, 6, 0.12);
+    }
+    .podium-chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: #fffbe6; border: 2px solid #ffe066; border-radius: 99px;
+      padding: 4px 12px; font-size: 13px; font-weight: 800; color: var(--ink);
+    }
+
+    /* Island Map Grid */
+    .island-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 18px;
+    }
+    .island-card {
+      position: relative; background: #fff; border-radius: 26px; padding: 18px;
+      border: 4px solid #fff; cursor: pointer;
+      box-shadow: 0 10px 0 rgba(36, 33, 61, 0.1), 0 14px 26px rgba(15, 23, 42, 0.12);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .island-card:hover { transform: translateY(-5px); }
+    .isl-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .isl-badge {
+      display: inline-block; padding: 4px 11px; border-radius: 99px;
+      font-size: 11.5px; font-weight: 900; color: #fff; letter-spacing: 0.3px;
+    }
+    .isl-icon {
+      width: 56px; height: 56px; border-radius: 18px;
+      display: flex; align-items: center; justify-content: center; font-size: 30px;
+      flex-shrink: 0; border: 3px solid rgba(255,255,255,0.8);
+    }
+    .isl-name { font-family: 'Fredoka', sans-serif; font-size: 19px; color: var(--ink); margin-top: 10px; }
+    .isl-desc { font-size: 13.5px; color: var(--muted); font-weight: 700; margin: 6px 0 12px; line-height: 1.45; }
+    .isl-reward-tag {
+      font-size: 12px; font-weight: 800; padding: 6px 10px; border-radius: 12px;
+      background: #fff4e6; color: #9a5200; border: 2px dashed #ffc078;
+    }
+    .isl-reward-tag.done { background: #e3fcef; color: #065f46; border-color: #6ee7b7; border-style: solid; }
+
+    /* Game Topbar inside an Island */
+    .game-top {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      background: rgba(255,255,255,0.94); border: 3px solid #fff;
+      border-radius: 22px; padding: 10px 16px; margin-bottom: 16px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.1);
+    }
+
+    /* Speaker Button */
+    .spk {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 34px; height: 34px; border-radius: 50%; border: 2.5px solid #99f6e4;
+      background: #f0fdfa; color: var(--teal-dk); font-size: 15px; cursor: pointer;
+      transition: transform 0.12s, background 0.12s; flex-shrink: 0;
+    }
+    .spk:hover { background: var(--teal); color: #fff; border-color: var(--teal); transform: scale(1.08); }
+
+    /* Memory Cards */
+    .mem-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: 12px;
+    }
+    .mem-card {
+      min-height: 98px; border-radius: 18px; padding: 10px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+      cursor: pointer; font-weight: 800; font-size: 14px;
+      border: 3px solid #99f6e4; background: linear-gradient(135deg, #0ea5a4, #0f766e); color: #fff;
+      box-shadow: 0 5px 0 #115e59; transition: transform 0.16s, background 0.16s;
+      user-select: none;
+    }
+    .mem-card:hover:not(.open):not(.matched) { transform: translateY(-3px); }
+    .mem-card.open {
+      background: #fff; color: var(--ink); border-color: var(--blue); box-shadow: 0 5px 0 #93c5fd;
+    }
+    .mem-card.matched {
+      background: #e3fcef; color: #065f46; border-color: var(--green); box-shadow: 0 3px 0 #86efac;
+      cursor: default; opacity: 0.92;
+    }
+    .mem-card.wrong {
+      background: #ffe4e6; color: #be123c; border-color: var(--red); animation: mShake 0.35s;
+    }
+
+    /* Quiz / Roleplay Options */
+    .opt-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 11px; margin-top: 14px; }
+    .opt-btn {
+      text-align: left; padding: 13px 16px; border-radius: 18px;
+      border: 3px solid #d6e6fa; background: #fff; color: var(--ink);
+      font-family: 'Nunito', sans-serif; font-size: 15px; font-weight: 800;
+      cursor: pointer; box-shadow: 0 4px 0 #d6e6fa; transition: all 0.14s;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--teal); background: #f0fdfa; transform: translateY(-2px); }
+    .opt-btn.ok  { border-color: var(--green); background: #e3fcef; color: #065f46; box-shadow: 0 4px 0 #86efac; }
+    .opt-btn.err { border-color: var(--red); background: #ffe4e6; color: #be123c; box-shadow: 0 4px 0 #fda4af; }
+
+    /* Satzbau */
+    .sb-zone {
+      min-height: 64px; padding: 12px; border-radius: 20px;
+      background: #f0fdfa; border: 3px dashed #5eead4;
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 14px 0;
+    }
+    .sb-pool { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 16px; }
+    .w-chip {
+      font-family: 'Fredoka', 'Nunito', sans-serif; font-size: 15.5px;
+      padding: 8px 15px; border-radius: 14px; border: 2.5px solid #cbd5e1;
+      background: #fff; color: var(--ink); cursor: pointer;
+      box-shadow: 0 4px 0 #cbd5e1; transition: all 0.12s;
+    }
+    .w-chip:hover:not(:disabled) { border-color: var(--purple); background: #f3eeff; transform: translateY(-2px); }
+    .w-chip.picked { background: var(--purple); color: #fff; border-color: var(--purple-dk); box-shadow: 0 4px 0 var(--purple-dk); }
+    .w-chip:disabled { opacity: 0.25; cursor: not-allowed; box-shadow: none; }
+
+    /* Timer Bar */
+    .t-track { width: 100%; height: 12px; background: #e2e8f0; border-radius: 99px; overflow: hidden; margin-bottom: 14px; }
+    .t-fill  { height: 100%; background: linear-gradient(90deg, var(--green), var(--yellow), var(--red)); transition: width 0.2s linear; }
+
+    /* AI Speak Chat */
+    .chat-box {
+      max-height: 360px; overflow-y: auto; padding: 14px;
+      background: #f0fdfa; border: 3px solid #99f6e4; border-radius: 22px;
+      display: flex; flex-direction: column; gap: 11px; margin-bottom: 12px;
+    }
+    .msg-row { display: flex; gap: 10px; align-items: flex-end; }
+    .msg-row.user { flex-direction: row-reverse; }
+    .bubble {
+      max-width: 78%; padding: 11px 15px; border-radius: 18px;
+      font-size: 14.5px; font-weight: 700; line-height: 1.5;
+    }
+    .bubble.ai   { background: #fff; border: 2.5px solid #99f6e4; border-bottom-left-radius: 5px; }
+    .bubble.user { background: var(--teal); color: #fff; border-bottom-right-radius: 5px; }
+    .mic-btn {
+      width: 52px; height: 52px; border-radius: 50%; border: none;
+      background: var(--pink); color: #fff; font-size: 22px; cursor: pointer;
+      box-shadow: 0 4px 0 var(--pink-dk); flex-shrink: 0;
+    }
+    .mic-btn.recording {
+      background: var(--red); box-shadow: 0 0 0 6px rgba(255, 82, 82, 0.35);
+      animation: micPulse 1.1s infinite;
+    }
+    @keyframes micPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.09); } }
+
+    .crit-bar-wrap { margin-bottom: 10px; text-align: left; }
+    .crit-head { display: flex; justify-content: space-between; font-size: 13px; font-weight: 800; margin-bottom: 4px; }
+    .crit-track { width: 100%; height: 10px; background: #e2e8f0; border-radius: 99px; overflow: hidden; }
+    .crit-fill  { height: 100%; border-radius: 99px; transition: width 0.5s ease; }
+
+    /* Shop / Wardrobe / Unlock Roadmap */
+    .shop-tabs { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0; }
+    .shop-tab {
+      font-family: 'Fredoka', sans-serif; padding: 7px 14px; border-radius: 14px;
+      border: 2.5px solid #d6e6fa; background: #f8fbff; color: var(--muted);
+      font-size: 13.5px; cursor: pointer;
+    }
+    .shop-tab.active { background: var(--teal); color: #fff; border-color: var(--teal-dk); }
+    .shop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 11px; }
+    .shop-item {
+      background: #f8fbff; border: 2.5px solid #d6e6fa; border-radius: 18px;
+      padding: 12px 10px; text-align: center; display: flex; flex-direction: column; justify-content: space-between; gap: 6px;
+    }
+    .shop-item.equipped { background: #e3fcef; border-color: var(--green); }
+    .shop-item.locked { background: #f1f5f9; border-style: dashed; opacity: 0.92; }
+    .unlock-prog-track { width: 100%; height: 8px; background: #e2e8f0; border-radius: 99px; overflow: hidden; margin-top: 6px; }
+    .unlock-prog-fill  { height: 100%; background: linear-gradient(90deg, var(--teal), var(--green)); border-radius: 99px; transition: width 0.35s; }
+    .unlock-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      flex-wrap: wrap; padding: 12px 14px; border-radius: 18px;
+      background: #f8fbff; border: 2.5px solid #d6e6fa; margin-bottom: 10px;
+    }
+    .unlock-row.done { background: #e3fcef; border-color: #8ee5b3; }
+    .new-dot {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 20px; height: 20px; padding: 0 5px; border-radius: 99px;
+      background: var(--red); color: #fff; font-size: 11px; font-weight: 900;
+      border: 2px solid #fff; margin-left: 3px;
+      animation: micPulse 1.3s infinite;
+    }
+    .roadmap-filters { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .rf-btn {
+      font-family: 'Fredoka', 'Nunito', sans-serif;
+      padding: 5px 12px; border-radius: 99px; border: 2px solid #d6e6fa;
+      background: #fff; color: var(--muted); font-size: 12.5px; font-weight: 700;
+      cursor: pointer; transition: all 0.14s;
+    }
+    .rf-btn.active { background: var(--teal); color: #fff; border-color: var(--teal-dk); }
+    .win-unlock-box {
+      background: linear-gradient(135deg, #f0fdfa 0%, #fffbe6 100%);
+      border: 3px solid #99f6e4; border-radius: 20px;
+      padding: 13px 16px; margin: 14px auto 18px; text-align: left;
+    }
+    .unlock-summary-banner {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      flex-wrap: wrap; padding: 12px 15px; border-radius: 18px;
+      background: linear-gradient(135deg, #fffbe6 0%, #f0fdfa 100%);
+      border: 2.5px solid #ffd43b; margin-bottom: 12px;
+    }
+
+    /* Cheat Sheet */
+    .cs-block {
+      background: #f0fdfa; border: 2.5px solid #99f6e4; border-radius: 18px;
+      padding: 13px 15px; margin-bottom: 11px; font-size: 13.8px; line-height: 1.6;
+    }
+    .cs-title { font-family: 'Fredoka', sans-serif; font-size: 16px; color: var(--teal-dk); margin-bottom: 5px; }
+
+    /* Modals & Toast */
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(20, 26, 46, 0.62);
+      z-index: 80; display: none; align-items: center; justify-content: center; padding: 14px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-card {
+      background: #fff; border-radius: 28px; border: 4px solid #fff;
+      max-width: 720px; width: 100%; max-height: 90vh; overflow-y: auto;
+      padding: 22px; box-shadow: 0 22px 50px rgba(0,0,0,0.28);
+    }
+    .modal-sm { max-width: 460px; text-align: center; }
+
+    .text-inp {
+      width: 100%; padding: 11px 15px; border-radius: 15px;
+      border: 3px solid #cbd5e1; font-family: 'Nunito', sans-serif;
+      font-size: 15px; font-weight: 700; outline: none;
+    }
+    .text-inp:focus { border-color: var(--teal); }
+
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(90px);
+      z-index: 120; background: #1e293b; color: #fff; padding: 11px 20px;
+      border-radius: 99px; font-weight: 800; font-size: 14px; opacity: 0;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.25); transition: all 0.28s ease; pointer-events: none;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+    /* Confetti */
+    .confetti-piece {
+      position: fixed; top: -12px; width: 11px; height: 11px; border-radius: 3px;
+      z-index: 130; pointer-events: none; animation: fallConf 1.4s ease-out forwards;
+    }
+    @keyframes fallConf {
+      0%   { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(100vh) rotate(540deg); opacity: 0; }
+    }
+
+    @media (max-width: 700px) {
+      .hud { padding: 8px 12px; }
+      .hud-title { font-size: 15px; }
+      .panel { padding: 16px; border-radius: 22px; }
+      .hero-card { padding: 16px; justify-content: center; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="sky-decor">
+  <div class="sun"></div>
+  <div class="cloud c1"></div>
+  <div class="cloud c2"></div>
+  <div class="cloud c3"></div>
+</div>
+
+<!-- Top Cartoon HUD -->
+<header class="hud">
+  <div class="hud-brand" onclick="requestBackToHub()">
+    <div id="hud-mini-avatar" class="hud-avatar-wrap"></div>
+    <div>
+      <div class="hud-title">Lektion 12: Soziales Engagement</div>
+      <div class="hud-sub">Monster Adventure B1 • 6 Hòn Đảo</div>
+    </div>
+  </div>
+
+  <div class="hud-right">
+    <button class="stat-pill pill-user" onclick="openLoginModal(true)" title="Đổi tên học sinh">👤 <span id="hud-name">Nhập tên</span></button>
+    <div class="stat-pill pill-coin">🪙 <span id="hud-coins">0</span></div>
+    <div class="stat-pill pill-xp">⚡ <span id="hud-xp">0</span> XP</div>
+    <div class="stat-pill pill-star">⭐ <span id="hud-stars">0</span>/18</div>
+    <button class="btn btn-green btn-sm" onclick="openLeaderboard()">🏆 Xếp hạng</button>
+    <button class="btn btn-orange btn-sm" onclick="openShop('roadmap')">🎁 Mốc Quà</button>
+    <button id="hud-shop-btn" class="btn btn-pink btn-sm" onclick="openShop()">🛍️ Tủ Đồ & Quà<span id="shop-new-badge" class="new-dot" style="display:none">0</span></button>
+    <button class="btn btn-blue btn-sm" onclick="openCheatSheet()">📖 Sổ tay L12</button>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<div id="toast" class="toast"></div>
+
+<!-- 1. Login / Player Name Modal -->
+<div id="login-modal" class="modal-bg">
+  <div class="modal-card modal-sm pop-in">
+    <div id="login-avatar-preview" style="width:110px;height:110px;margin:0 auto 10px"></div>
+    <h2 style="color:var(--teal-dk);margin-bottom:6px">Chào mừng đến Lektion 12!</h2>
+    <p style="font-size:13.5px;color:var(--muted);font-weight:700;margin-bottom:14px">
+      Nhập tên đăng nhập để ghi danh lên <b>Bảng xếp hạng chung</b> và mở khóa trang phục siêu cute cho Quái vật của bạn!
+    </p>
+    <input id="login-name-inp" class="text-inp" maxlength="24" placeholder="Nhập tên của bạn (VD: Minh Anh, Khoa B1)..." onkeydown="if(event.key==='Enter') submitLogin()" />
+    <div style="display:flex;justify-content:center;gap:8px;margin:14px 0;flex-wrap:wrap" id="login-color-row"></div>
+    <div style="display:flex;justify-content:center;gap:10px;margin-top:8px">
+      <button id="login-cancel-btn" class="btn btn-white btn-sm" style="display:none" onclick="closeLoginModal()">Hủy</button>
+      <button class="btn btn-teal" onclick="submitLogin()">🚀 Vào Phiêu Lưu!</button>
+    </div>
+  </div>
+</div>
+
+<!-- 2. Leaderboard Modal -->
+<div id="lb-modal" class="modal-bg">
+  <div class="modal-card pop-in">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:10px">
+      <div>
+        <h2 style="color:var(--teal-dk)">🏆 Bảng Xếp Hạng Trực Tuyến L12</h2>
+        <div id="lb-status-text" style="font-size:12.5px;color:var(--muted);font-weight:700">Đang đồng bộ điểm theo thời gian thực...</div>
+      </div>
+      <button class="btn btn-white btn-sm" onclick="closeLeaderboard()">✕ Đóng</button>
+    </div>
+    <div id="lb-body"></div>
+  </div>
+</div>
+
+<!-- 3. Pre-Game Rule Warning & Exit Warning Modal -->
+<div id="warn-modal" class="modal-bg">
+  <div class="modal-card modal-sm pop-in">
+    <div id="warn-icon" style="font-size:52px;margin-bottom:6px">⚠️</div>
+    <h2 id="warn-title" style="color:var(--red-dk);margin-bottom:8px">Cảnh báo quy định trò chơi!</h2>
+    <div id="warn-body" style="font-size:14px;color:var(--ink);font-weight:700;line-height:1.55;margin-bottom:18px"></div>
+    <div id="warn-actions" style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap"></div>
+  </div>
+</div>
+
+<!-- 4. Shop & Unlockable Wardrobe Modal -->
+<div id="shop-modal" class="modal-bg">
+  <div class="modal-card pop-in">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px">
+      <div style="display:flex;align-items:center;gap:12px">
+        <div id="shop-preview" style="width:94px;height:94px;background:#f0fdfa;border:3px solid #99f6e4;border-radius:22px;padding:4px"></div>
+        <div>
+          <h2 style="color:var(--teal-dk)">🛍️ Tủ Đồ & Mốc Mở Khóa L12</h2>
+          <div style="font-size:13px;color:var(--muted);font-weight:700">Mở khóa trang phục, mũ & vật phẩm khi qua màn hoặc đạt mốc XP!</div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end">
+        <div class="stat-pill pill-coin" style="font-size:14.5px">🪙 <span id="shop-coins">0</span> Xu</div>
+        <div class="stat-pill pill-xp" style="font-size:13.5px">⚡ <span id="shop-xp">0</span> XP • ⭐ <span id="shop-stars">0</span>/18</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:2px">
+          <button class="btn btn-purple btn-sm" style="padding:5px 10px;font-size:12px" onclick="randomizeWardrobe()">🎲 Phối ngẫu nhiên</button>
+          <button class="btn btn-white btn-sm" style="padding:5px 10px;font-size:12px" onclick="resetWardrobe()">↺ Gỡ phụ kiện</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="shop-tabs" class="shop-tabs"></div>
+    <div id="shop-body"></div>
+
+    <div style="text-align:right;margin-top:16px">
+      <button class="btn btn-teal btn-sm" onclick="closeShop()">✓ Đóng Tủ Đồ</button>
+    </div>
+  </div>
+</div>
+
+<!-- 5. Unlock Celebration Modal -->
+<div id="unlock-modal" class="modal-bg">
+  <div class="modal-card modal-sm pop-in">
+    <div style="font-size:48px;margin-bottom:4px">🎉</div>
+    <h2 style="color:var(--teal-dk);margin-bottom:6px">Mở Khóa Quà Mới!</h2>
+    <p style="font-size:13.5px;color:var(--muted);font-weight:700;margin-bottom:12px">Bạn vừa mở khóa vật phẩm mới nhờ thành tích xuất sắc:</p>
+    <div id="unlock-modal-list" style="display:flex;flex-direction:column;gap:10px;margin-bottom:16px"></div>
+    <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap">
+      <button class="btn btn-pink btn-sm" onclick="closeUnlockModal();openShop(lastUnlockedTab);">🛍️ Vào Tủ Đồ</button>
+      <button class="btn btn-teal btn-sm" onclick="closeUnlockModal()">Tuyệt vời!</button>
+    </div>
+  </div>
+</div>
+
+<!-- 6. Cheat Sheet Modal (Sổ tay L12) -->
+<div id="cs-modal" class="modal-bg">
+  <div class="modal-card pop-in">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+      <h2 style="color:var(--teal-dk)">📖 Sổ tay Ngữ pháp & Redemittel – Lektion 12</h2>
+      <button class="btn btn-white btn-sm" onclick="closeCheatSheet()">✕ Đóng</button>
+    </div>
+
+    <div class="cs-block">
+      <div class="cs-title">1. Thời gian với <i>seit / seitdem</i> (từ khi) và <i>bis</i> (cho đến khi)</div>
+      • <b>seit / seitdem</b> (+ Nebensatz, động từ cuối): hành động bắt đầu trong quá khứ và kéo dài tới hiện tại.<br/>
+      <i>Ví dụ: <b>Seit(dem)</b> ich im Verein aktiv <b>bin</b>, <b>habe</b> ich viele neue Freunde.</i><br/>
+      • <b>bis</b> (+ Nebensatz): hành động diễn ra cho đến một mốc thời gian kết thúc.<br/>
+      <i>Ví dụ: Wir warten, <b>bis</b> alle Helfer <b>angekommen sind</b>.</i>
+    </div>
+
+    <div class="cs-block">
+      <div class="cs-title">2. Cách thức với <i>indem</i> (bằng cách...)</div>
+      • Diễn tả phương tiện/cách thức để đạt mục đích (trả lời câu hỏi <i>Wie?</i>), đẩy động từ chia xuống cuối câu:<br/>
+      <i>Ví dụ: Man kann anderen helfen, <b>indem</b> man bei der Tafel <b>mitarbeitet</b>.</i>
+    </div>
+
+    <div class="cs-block">
+      <div class="cs-title">3. <i>ohne ... zu + Infinitiv</i> vs. <i>ohne dass</i> (mà không...)</div>
+      • <b>Cùng chủ ngữ:</b> dùng <b>ohne ... zu + Infinitiv</b> (nhớ với động từ tách: <i>ein<b>zu</b>kaufen, ab<b>zu</b>sagen</i>).<br/>
+      <i>Ví dụ: Er hilft den Nachbarn, <b>ohne</b> Geld dafür <b>zu verlangen</b>.</i><br/>
+      • <b>Khác chủ ngữ:</b> bắt buộc dùng <b>ohne dass + Nebensatz</b>.<br/>
+      <i>Ví dụ: Sie organisiert das Fest, <b>ohne dass</b> jemand ihr <b>hilft</b>.</i>
+    </div>
+
+    <div class="cs-block">
+      <div class="cs-title">4. Giới từ / Liên từ <i>außer</i> (ngoại trừ, ngoài ... ra)</div>
+      • <b>außer + Dativ:</b> <i>Alle helfen mit, <b>außer meinem</b> Bruder.</i> (Tất cả đều giúp, trừ anh trai tôi.)<br/>
+      • <b>außer + (dass / wenn):</b> <i>Ich komme jeden Samstag, <b>außer wenn</b> ich krank bin.</i>
+    </div>
+
+    <div class="cs-block">
+      <div class="cs-title">5. Từ vựng & Redemittel chủ đề Soziales Engagement</div>
+      • <b>ehrenamtlich arbeiten / sich engagieren für (+ Akk):</b> làm tình nguyện / gắn bó vì...<br/>
+      • <b>die Tafel</b> (ngân hàng thực phẩm), <b>der Verein</b> (hội nhóm), <b>die Spende</b> (khoản quyên góp), <b>die Nachbarschaftshilfe</b> (giúp đỡ hàng xóm), <b>die Erste Hilfe</b> (sơ cứu), <b>der Tatendrang</b> (nhiệt huyết hành động).<br/>
+      • <i>Ich würde mich gern ehrenamtlich engagieren. • Das finde ich eine großartige Initiative!</i>
+    </div>
+  </div>
+</div>
+
+<!-- Firebase Bridge Module (Follows All 3 Mandatory Firestore Rules + Graceful Fallback) -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+  import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+  import { getFirestore, doc, getDoc, setDoc, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+  const appId = typeof __app_id !== "undefined" ? __app_id : "default-app-id";
+  let db = null;
+  let auth = null;
+  let fbUser = null;
+  let unsubLB = null;
+
+  async function initCloud() {
+    try {
+      if (typeof __firebase_config === "undefined" || !__firebase_config) {
+        return { online: false, uid: "local-" + Math.random().toString(36).slice(2, 9) };
+      }
+      const cfg = typeof __firebase_config === "string" ? JSON.parse(__firebase_config) : __firebase_config;
+      const app = initializeApp(cfg);
+      auth = getAuth(app);
+      db = getFirestore(app);
+
+      // RULE 3: Authenticate FIRST before any Firestore query
+      if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+        await signInWithCustomToken(auth, __initial_auth_token);
+      } else {
+        await signInAnonymously(auth);
+      }
+      fbUser = auth.currentUser;
+      return { online: !!fbUser, uid: fbUser ? fbUser.uid : "local-user" };
+    } catch (err) {
+      return { online: false, uid: "local-" + Math.random().toString(36).slice(2, 9) };
+    }
+  }
+
+  async function loadProfile() {
+    if (!db || !fbUser) return null;
+    try {
+      // RULE 1: Strict private user path
+      const ref = doc(db, "artifacts", appId, "users", fbUser.uid, "l12_profile", "main");
+      const snap = await getDoc(ref);
+      return snap.exists() ? snap.data() : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  async function saveProfileAndBoard(profileData, publicEntry) {
+    if (!db || !fbUser) return false;
+    try {
+      const pRef = doc(db, "artifacts", appId, "users", fbUser.uid, "l12_profile", "main");
+      await setDoc(pRef, profileData, { merge: true });
+      if (publicEntry && publicEntry.playerName) {
+        // RULE 1: Strict public data path
+        const bRef = doc(db, "artifacts", appId, "public", "data", "l12_leaderboard", fbUser.uid);
+        await setDoc(bRef, { ...publicEntry, uid: fbUser.uid, updatedAt: Date.now() }, { merge: true });
+      }
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function subscribeLeaderboard(onUpdate) {
+    if (!db || !fbUser) { onUpdate(null); return; }
+    try {
+      if (unsubLB) unsubLB();
+      // RULE 1 & RULE 2: Simple collection() query with NO orderBy/where/limit
+      const colRef = collection(db, "artifacts", appId, "public", "data", "l12_leaderboard");
+      unsubLB = onSnapshot(colRef, (snap) => {
+        const rows = [];
+        snap.forEach(d => rows.push(d.data()));
+        onUpdate(rows);
+      }, (err) => {
+        onUpdate(null);
+      });
+    } catch (e) {
+      onUpdate(null);
+    }
+  }
+
+  window.__fbBridge = { initCloud, loadProfile, saveProfileAndBoard, subscribeLeaderboard };
+</script>
+
+<script>
+// ============================================================================
+// 1. MONSTER COSMETICS & UNLOCKABLE MILESTONES (LEKTION 12)
+// ============================================================================
+const MONSTER_COLORS = [
+  { id: "teal",   name: "Xanh Ngọc Tình Nguyện", body: "#20c997", dark: "#0ca678", belly: "#c3fae8", unlock: null },
+  { id: "blue",   name: "Xanh Da Trời",          body: "#4dabf7", dark: "#1c7ed6", belly: "#d0ebff", unlock: null },
+  { id: "pink",   name: "Hồng Trái Tim",         body: "#ff6b9d", dark: "#d6336c", belly: "#ffdeeb", unlock: null },
+  { id: "orange", name: "Cam Nhiệt Huyết",       body: "#ff922b", dark: "#d9480f", belly: "#ffe8cc", unlock: null },
+  { id: "purple", name: "Tím Kịch Nghệ",         body: "#9775fa", dark: "#6741d9", belly: "#e5dbff", unlock: null },
+  { id: "gold",   name: "Vàng Hoàng Kim (Hiếm)", body: "#fcc419", dark: "#e67700", belly: "#fff3bf", unlock: { type: "stars", val: 9, label: "Thu thập đủ 9 ⭐ trở lên" } },
+  { id: "galaxy", name: "Ngân Hà B1 (Siêu Hiếm)",body: "#4c6ef5", dark: "#364fc7", belly: "#bac8ff", unlock: { type: "xp", val: 400, label: "Thu thập đủ 400 điểm XP" } }
+];
+
+const MONSTER_HATS = [
+  { id: "none",          name: "Không đội mũ",        icon: "✨", price: 0,   unlock: null },
+  { id: "crown",         name: "Vương miện Vua",      icon: "👑", price: 40,  unlock: null },
+  { id: "bow",           name: "Nơ Hồng Xinh",        icon: "🎀", price: 50,  unlock: null },
+  { id: "bee_hat",       name: "Ăng-ten Ong L12",     icon: "🐝", price: 60,  unlock: null },
+  { id: "glasses",       name: "Kính râm Ngầu",       icon: "🕶️", price: 80,  unlock: null },
+  { id: "fire",          name: "Mũ Cứu Hỏa (Verein)", icon: "🚒", price: 100, unlock: null },
+  { id: "party_hat",     name: "Mũ Tiệc Khởi Đầu",    icon: "🎉", price: 0,   unlock: { type: "xp", val: 20, label: "Thu thập đủ 20 điểm XP" } },
+  { id: "round_glasses", name: "Kính Thông Thái B1",  icon: "🤓", price: 0,   unlock: { type: "xp", val: 40, label: "Thu thập đủ 40 điểm XP" } },
+  { id: "theater",       name: "Mũ Diễn Kịch Kuckuck",icon: "🎭", price: 0,   unlock: { type: "island", island: "mem", minStars: 2, label: "Đạt 2⭐ trở lên ở Đảo 1 (Memory)" } },
+  { id: "viking",        name: "Mũ Chiến Binh Sét",   icon: "⚡", price: 0,   unlock: { type: "xp", val: 200, label: "Thu thập đủ 200 điểm XP" } },
+  { id: "headset",       name: "Tai Nghe AI B1",      icon: "🎧", price: 0,   unlock: { type: "island", island: "speak", minStars: 1, label: "Hoàn thành Đảo 6 (Nói Với AI)" } },
+  { id: "grad",          name: "Mũ Tốt Nghiệp B1",    icon: "🎓", price: 0,   unlock: { type: "stars", val: 15, label: "Thu thập đủ 15 ⭐" } }
+];
+
+const MONSTER_OUTFITS = [
+  { id: "none",    name: "Mặc tự nhiên",           icon: "🐾", unlock: null },
+  { id: "bib",     name: "Áo Tình Nguyện Xanh",    icon: "👕", unlock: { type: "xp", val: 30, label: "Thu thập đủ 30 điểm XP" } },
+  { id: "sweater", name: "Áo Len Tự Đan Rieke20",  icon: "🧶", unlock: { type: "xp", val: 80, label: "Thu thập đủ 80 điểm XP" } },
+  { id: "cape",    name: "Áo Choàng Tình Nguyện",  icon: "🦸", unlock: { type: "island", island: "blitz", minStars: 1, label: "Hoàn thành Đảo 2 (Đấu Trường)" } },
+  { id: "apron",   name: "Tạp Dề Bếp Tafel",       icon: "👨‍🍳", unlock: { type: "island", island: "sb", minStars: 1, label: "Hoàn thành Đảo 3 (Ghép Câu)" } },
+  { id: "medic",   name: "Áo Sơ Cứu Erste Hilfe",  icon: "🩺", unlock: { type: "island", island: "rp", minStars: 1, label: "Hoàn thành Đảo 4 (Ứng Xử)" } },
+  { id: "tuxedo",  name: "Vest Đại Sứ Hòa Bình",   icon: "🤵", unlock: { type: "stars", val: 6, label: "Thu thập đủ 6 ⭐" } },
+  { id: "royal",   name: "Áo Choàng Hoàng Gia",    icon: "👑", unlock: { type: "xp", val: 500, label: "Thu thập đủ 500 điểm XP" } }
+];
+
+const MONSTER_ITEMS = [
+  { id: "none",      name: "Tay không",              icon: "✋", unlock: null },
+  { id: "lollipop",  name: "Kẹo Mút Khởi Đầu",       icon: "🍭", unlock: { type: "xp", val: 15, label: "Thu thập đủ 15 điểm XP" } },
+  { id: "flag_de",   name: "Cờ Đức Chiến Thắng",     icon: "🇩🇪", unlock: { type: "xp", val: 60, label: "Thu thập đủ 60 điểm XP" } },
+  { id: "basket",    name: "Giỏ Thực Phẩm Tafel",    icon: "🧺", unlock: { type: "island", island: "mem", minStars: 1, label: "Hoàn thành Đảo 1 (Đảo Tình Nguyện)" } },
+  { id: "shield",    name: "Khiên Xạ Thủ der/die",   icon: "🛡️", unlock: { type: "island", island: "speed", minStars: 1, label: "Hoàn thành Đảo 5 (Xạ Thủ)" } },
+  { id: "heart_rod", name: "Trượng Trái Tim Vàng",   icon: "💛", unlock: { type: "xp", val: 150, label: "Thu thập đủ 150 điểm XP" } },
+  { id: "mic",       name: "Micro Ngôi Sao AI",      icon: "🎤", unlock: { type: "island", island: "speak", minStars: 2, label: "Đạt 2⭐ trở lên ở Đảo 6 (Nói AI)" } },
+  { id: "trophy",    name: "Cúp Vàng Tatendrang",    icon: "🏆", unlock: { type: "xp", val: 700, label: "Thu thập đủ 700 điểm XP" } },
+  { id: "halo",      name: "Hào Quang Huyền Thoại",  icon: "🌟", unlock: { type: "stars", val: 18, label: "Chinh phục trọn vẹn 18/18 ⭐" } }
+];
+
+// ============================================================================
+// 2. LEKTION 12: SOZIALES ENGAGEMENT — COMPLETE GAME CONTENT
+// ============================================================================
+const L12_VOCAB = [
+  // Deck 1: Soziales Engagement & Ehrenamt (10)
+  { deck: "d1", art: "das", word: "Engagement", vi: "sự gắn bó / cống hiến xã hội" },
+  { deck: "d1", art: "das", word: "Ehrenamt", vi: "công việc tình nguyện (không lương)" },
+  { deck: "d1", art: "der", word: "Verein", vi: "hội nhóm, câu lạc bộ" },
+  { deck: "d1", art: "das", word: "Mitglied", vi: "thành viên (trong hội/CLB)" },
+  { deck: "d1", art: "die", word: "Initiative", vi: "sáng kiến, phong trào" },
+  { deck: "d1", art: "die", word: "Spende", vi: "khoản quyên góp, từ thiện" },
+  { deck: "d1", art: "der", word: "Tatendrang", vi: "nhiệt huyết, tinh thần hành động" },
+  { deck: "d1", art: "die", word: "Gesellschaft", vi: "xã hội" },
+  { deck: "d1", art: "die", word: "Verantwortung", vi: "trách nhiệm" },
+  { deck: "d1", art: "die", word: "Gemeinschaft", vi: "cộng đồng" },
+
+  // Deck 2: Helfen im Alltag, Tafel & Erste Hilfe (10)
+  { deck: "d2", art: "die", word: "Tafel", vi: "ngân hàng thực phẩm (cho người khó khăn)" },
+  { deck: "d2", art: "die", word: "Nachbarschaftshilfe", vi: "sự giúp đỡ giữa hàng xóm" },
+  { deck: "d2", art: "die", word: "Feuerwehr", vi: "đội cứu hỏa" },
+  { deck: "d2", art: "die", word: "Unterstützung", vi: "sự hỗ trợ, giúp đỡ" },
+  { deck: "d2", art: "das", word: "Lebensmittel", vi: "thực phẩm, lương thực" },
+  { deck: "d2", art: "der", word: "Notfall", vi: "trường hợp khẩn cấp" },
+  { deck: "d2", art: "der", word: "Senior", vi: "người cao tuổi" },
+  { deck: "d2", art: "die", word: "Spendenaktion", vi: "chiến dịch quyên góp" },
+  { deck: "d2", art: "die", word: "Hilfsbereitschaft", vi: "sự sẵn lòng giúp đỡ" },
+  { deck: "d2", art: "das", word: "Projekt", vi: "dự án" },
+
+  // Deck 3: Động từ, Văn hóa & Môi trường (10)
+  { deck: "d3", art: "—",   word: "sich engagieren", vi: "tham gia tích cực, cống hiến" },
+  { deck: "d3", art: "—",   word: "spenden", vi: "quyên góp, ủng hộ" },
+  { deck: "d3", art: "—",   word: "unterstützen", vi: "hỗ trợ, giúp đỡ ai" },
+  { deck: "d3", art: "—",   word: "ehrenamtlich", vi: "tình nguyện, không nhận lương" },
+  { deck: "d3", art: "—",   word: "verteilen", vi: "phân phát (thức ăn, quần áo)" },
+  { deck: "d3", art: "die", word: "Umwelt", vi: "môi trường" },
+  { deck: "d3", art: "der", word: "Naturschutz", vi: "bảo vệ thiên nhiên" },
+  { deck: "d3", art: "die", word: "Theatergruppe", vi: "nhóm kịch (VD: Kuckuck)" },
+  { deck: "d3", art: "—",   word: "stricken", vi: "đan len (từ thiện)" },
+  { deck: "d3", art: "—",   word: "sammeln", vi: "thu gom, quyên góp" }
+];
+
+const BLITZ_QS = [
+  { q: "___ ich bei der Tafel helfe, habe ich viele nette Menschen kennengelernt.", opts: ["Bis", "Seitdem", "Indem", "Außer"], ans: 1, exp: "Hành động bắt đầu trong quá khứ và kéo dài đến hiện tại → 'Seitdem / Seit'." },
+  { q: "Man kann der Umwelt helfen, ___ man weniger Plastik benutzt.", opts: ["indem", "bis", "seit", "außer"], ans: 0, exp: "Diễn tả cách thức (bằng cách...) → 'indem' + Nebensatz." },
+  { q: "Wir bleiben hier, ___ der letzte Gast nach Hause gegangen ist.", opts: ["seit", "indem", "bis", "ohne"], ans: 2, exp: "'cho đến khi' → 'bis' + Nebensatz." },
+  { q: "Er arbeitet ehrenamtlich, ___ Geld dafür ___.", opts: ["ohne ... bekommen", "ohne ... zu bekommen", "ohne dass ... zu bekommen", "außer ... zu bekommen"], ans: 1, exp: "Cùng chủ ngữ ('er'): 'ohne ... zu + Infinitiv' → ohne Geld dafür zu bekommen." },
+  { q: "Sie hilft ihrer älteren Nachbarin, ___ diese darum bitten muss.", opts: ["ohne zu", "ohne dass", "indem", "bis"], ans: 1, exp: "Hai chủ ngữ khác nhau ('Sie' ≠ 'diese') → bắt buộc dùng 'ohne dass'!" },
+  { q: "Alle Mitglieder kommen zum Vereinsfest, ___ mein___ Bruder. (der Bruder)", opts: ["außer meinen", "außer meinem", "außer meiner", "ohne meinem"], ans: 1, exp: "Giới từ 'außer' luôn đi với Dativ → außer meinem Bruder." },
+  { q: "Sie verlässt das Haus, ohne die Tür ___. (abschließen - động từ tách)", opts: ["zu abschließen", "abzuschließen", "abschließen zu", "abgeschlossen"], ans: 1, exp: "Động từ tách với 'zu': đặt 'zu' vào GIỮA tiền tố và gốc → ab-zu-schließen." },
+  { q: "Wie engagiert sich Rieke20 sozial?", opts: ["Sie repariert Autos", "Sie strickt Mützen und Schals für Bedürftige", "Sie fliegt ein Flugzeug", "Sie baut Häuser"], ans: 1, exp: "Rieke20 tham gia hoạt động đan len (stricken) quyên góp cho người khó khăn." },
+  { q: "Was macht 'Die Tafel' in Deutschland?", opts: ["Sie verkauft Luxusautos", "Sie sammelt überschüssige Lebensmittel und verteilt sie an Bedürftige", "Sie unterrichtet Mathematik", "Sie organisiert Fußballspiele"], ans: 1, exp: "Die Tafel thu gom thực phẩm dư còn tốt từ siêu thị để phân phát cho người khó khăn." },
+  { q: "Seit ich in diesem Verein ___, fühle ich mich viel wohler.", opts: ["bin", "war ich", "sein", "bist"], ans: 0, exp: "Sau 'Seit' là Nebensatz → động từ chia 'bin' ở cuối mệnh đề phụ." },
+  { q: "Er liest Kindern vor, ___ sie mehr Spaß an Büchern bekommen.", opts: ["indem", "damit", "außer", "seit"], ans: 1, exp: "Chỉ mục đích (để mà) với 2 chủ ngữ khác nhau → 'damit'." },
+  { q: "Câu nào ĐÚNG trật tự từ với 'indem'?", opts: ["Du sparst Strom, indem schaltest du das Licht aus.", "Du sparst Strom, indem du das Licht ausschaltest.", "Du sparst Strom, indem du schaltest das Licht aus.", "Du sparst Strom, indem ausschaltest du das Licht."], ans: 1, exp: "'indem' là Nebensatz → động từ tách 'ausschalten' viết liền ở cuối câu: ausschaltest." },
+  { q: "Ich interessiere mich ___ ein Ehrenamt bei der Freiwilligen Feuerwehr.", opts: ["an", "über", "für", "mit"], ans: 2, exp: "sich interessieren für + Akkusativ / sich engagieren für + Akkusativ." },
+  { q: "Niemand hat etwas bemerkt, ___ der Lehrer.", opts: ["außer dem", "außer den", "außer", "ohne dem"], ans: 2, exp: "Khi không đi với Dativ mà nối đồng đẳng với chủ ngữ 'Niemand', dùng 'außer der Lehrer' (hoặc außer + Dativ). Ở đây 'der Lehrer' đã có sẵn nên chọn 'außer'!" },
+  { q: "___ du ein Ehrenamt übernimmst, solltest du überlegen, wie viel Zeit du hast.", opts: ["Bevor", "Indem", "Ohne", "Seit"], ans: 0, exp: "'Trước khi' nhận việc tình nguyện → 'Bevor'." },
+  { q: "Die Freiwillige Feuerwehr rettet Menschen, ___ dafür ein Gehalt zu bekommen.", opts: ["ohne", "ohne dass", "indem", "bis"], ans: 0, exp: "Cấu trúc 'ohne ... zu + Infinitiv' → chọn 'ohne'." },
+  { q: "Seitdem wir die Nachbarschaftshilfe gegründet haben, ___ sich alle im Haus.", opts: ["kennen", "wir kennen", "kannten", "gekannt"], ans: 0, exp: "Quy tắc Verb–Komma–Verb sau mệnh đề phụ 'Seitdem...' → 'haben, kennen sich alle'." },
+  { q: "Bất kỳ ai cũng có thể giúp bảo vệ thiên nhiên (Naturschutz), ___ er keinen Müll in den Wald wirft.", opts: ["indem", "bis", "seitdem", "außer"], ans: 0, exp: "Bằng cách không vứt rác vào rừng → 'indem'." }
+];
+
+const SB_SENTENCES = [
+  { words: ["Seitdem", "ich", "im", "Verein", "bin,", "habe", "ich", "viele", "Freunde."], ans: "Seitdem ich im Verein bin, habe ich viele Freunde." },
+  { words: ["Man", "hilft", "der", "Umwelt,", "indem", "man", "weniger", "Plastik", "benutzt."], ans: "Man hilft der Umwelt, indem man weniger Plastik benutzt." },
+  { words: ["Er", "arbeitet", "ehrenamtlich,", "ohne", "Geld", "dafür", "zu", "verlangen."], ans: "Er arbeitet ehrenamtlich, ohne Geld dafür zu verlangen." },
+  { words: ["Wir", "warten", "hier,", "bis", "alle", "Helfer", "angekommen", "sind."], ans: "Wir warten hier, bis alle Helfer angekommen sind." },
+  { words: ["Sie", "hilft", "ihrem", "Nachbarn,", "ohne", "dass", "er", "darum", "bittet."], ans: "Sie hilft ihrem Nachbarn, ohne dass er darum bittet." },
+  { words: ["Alle", "kommen", "zum", "Projekt,", "außer", "meinem", "kranken", "Bruder."], ans: "Alle kommen zum Projekt, außer meinem kranken Bruder." },
+  { words: ["Ich", "möchte", "mich", "gern", "für", "die", "Tafel", "engagieren."], ans: "Ich möchte mich gern für die Tafel engagieren." },
+  { words: ["Sie", "verlässt", "den", "Raum,", "ohne", "das", "Licht", "auszuschalten."], ans: "Sie verlässt den Raum, ohne das Licht auszuschalten." },
+  { words: ["Seit", "wir", "hier", "wohnen,", "helfen", "wir", "unseren", "Nachbarn."], ans: "Seit wir hier wohnen, helfen wir unseren Nachbarn." },
+  { words: ["Die", "Tafel", "sammelt", "Lebensmittel,", "indem", "sie", "Supermärkte", "besucht."], ans: "Die Tafel sammelt Lebensmittel, indem sie Supermärkte besucht." }
+];
+
+const ROLEPLAY_SCENES = [
+  {
+    icon: "🏢", tag: "Agentur Tatendrang",
+    title: "Bạn đến trung tâm tình nguyện Tatendrang muốn tìm việc làm vào cuối tuần. Bạn nói thế nào cho lịch sự và đúng ngữ pháp B1?",
+    opts: [
+      { txt: "Guten Tag! Ich würde mich gern am Wochenende ehrenamtlich engagieren. Welche Projekte gibt es?", ok: true, fb: "Xuất sắc! Cấu trúc 'Ich würde mich gern ehrenamtlich engagieren' cực chuẩn B1." },
+      { txt: "Hallo, ich will sofort Geld für mein Ehrenamt haben!", ok: false, fb: "Sai bản chất rồi: 'Ehrenamt' là công việc tình nguyện không nhận lương." },
+      { txt: "Geben Sie mir jetzt eine Aufgabe, ohne dass ich Zeit habe!", ok: false, fb: "Vừa thiếu lịch sự vừa mâu thuẫn ý nghĩa." }
+    ]
+  },
+  {
+    icon: "🧺", tag: "Die Tafel",
+    title: "Một người bạn hỏi: 'Làm sao cậu giúp đỡ được những gia đình khó khăn?' Bạn dùng cấu trúc 'indem' trả lời:",
+    opts: [
+      { txt: "Ich helfe ihnen, indem ich jeden Samstag bei der Tafel Lebensmittel verteile.", ok: true, fb: "Chuẩn xác! 'indem' đẩy động từ chia 'verteile' xuống cuối mệnh đề phụ." },
+      { txt: "Ich helfe ihnen, indem verteile ich Lebensmittel bei der Tafel.", ok: false, fb: "Sai trật tự từ: sau 'indem' không đảo ngữ mà đẩy động từ xuống cuối!" },
+      { txt: "Ich helfe ihnen, bis ich Lebensmittel verteile.", ok: false, fb: "'bis' nghĩa là 'cho đến khi', không diễn tả cách thức." }
+    ]
+  },
+  {
+    icon: "👵", tag: "Nachbarschaftshilfe",
+    title: "Bà hàng xóm lớn tuổi bị đau chân không đi siêu thị được. Bạn chủ động đề nghị giúp đỡ:",
+    opts: [
+      { txt: "Ich kann gern für Sie einkaufen gehen, ohne dass Sie das Haus verlassen müssen!", ok: true, fb: "Rất ấm áp và chuẩn ngữ pháp 'ohne dass' (khác chủ ngữ: ich ≠ Sie)!" },
+      { txt: "Ich kaufe ein, ohne das Haus zu verlassen Sie.", ok: false, fb: "Sai ngữ pháp: hai chủ ngữ khác nhau không được dùng 'ohne ... zu'!" },
+      { txt: "Gehen Sie selbst einkaufen, außer ich habe Lust.", ok: false, fb: "Thiếu lịch sự và dùng sai 'außer'." }
+    ]
+  },
+  {
+    icon: "🎭", tag: "Theatergruppe Kuckuck",
+    title: "Bạn muốn kể rằng từ khi tham gia nhóm kịch cộng đồng, bạn nói tiếng Đức tự tin hơn hẳn:",
+    opts: [
+      { txt: "Seitdem ich in der Theatergruppe mitspiele, spreche ich viel sicherer Deutsch.", ok: true, fb: "Tuyệt vời! Chuẩn cả 'Seitdem ... mitspiele' (động từ tách viết liền) lẫn Verb–Komma–Verb!" },
+      { txt: "Seitdem ich spiele in der Theatergruppe mit, ich spreche besser Deutsch.", ok: false, fb: "Hai lỗi: quên đẩy động từ xuống cuối NS và quên Verb–Komma–Verb!" },
+      { txt: "Bis ich in der Theatergruppe bin, spreche ich sicherer.", ok: false, fb: "Dùng sai liên từ thời gian ('bis' ≠ 'seitdem')." }
+    ]
+  },
+  {
+    icon: "🚒", tag: "Freiwillige Feuerwehr",
+    title: "Bạn giải thích điểm đặc biệt của Đội cứu hỏa tình nguyện (Freiwillige Feuerwehr) ở Đức:",
+    opts: [
+      { txt: "Die Helfer retten Menschen im Notfall, ohne ein Gehalt dafür zu bekommen.", ok: true, fb: "Quá chuẩn! Cùng chủ ngữ nên dùng 'ohne ... zu bekommen' gọn đẹp." },
+      { txt: "Die Helfer retten Menschen, ohne bekommen ein Gehalt.", ok: false, fb: "Thiếu 'zu' trước Infinitiv ở cuối câu." },
+      { txt: "Die Helfer retten Menschen, außer sie bekommen kein Geld.", ok: false, fb: "Sai logic hoàn toàn." }
+    ]
+  },
+  {
+    icon: "🧶", tag: "Spendenaktion",
+    title: "Nhóm bạn tổ chức quyên góp quần áo ấm mùa đông. Tất cả mọi người đều tham gia, chỉ trừ Thomas bị ốm:",
+    opts: [
+      { txt: "Alle Freunde machen bei der Spendenaktion mit, außer Thomas, weil er krank ist.", ok: true, fb: "Chính xác và tự nhiên!" },
+      { txt: "Alle Freunde machen mit, indem Thomas krank ist.", ok: false, fb: "'indem' nghĩa là 'bằng cách', không hợp nghĩa." },
+      { txt: "Alle machen mit, ohne Thomas zu krank.", ok: false, fb: "Sai cấu trúc câu hoàn toàn." }
+    ]
+  },
+  {
+    icon: "🌳", tag: "Naturschutz",
+    title: "Đội tình nguyện dọn rác công viên làm việc rất chăm chỉ cho đến khi cả công viên sạch bóng:",
+    opts: [
+      { txt: "Wir sammeln den ganzen Nachmittag Müll, bis der ganze Park wieder sauber ist.", ok: true, fb: "Quá chuẩn với 'bis ... sauber ist'!" },
+      { txt: "Wir sammeln Müll, seit der Park wieder sauber ist.", ok: false, fb: "'seit' (từ khi) ngược nghĩa với tình huống này." },
+      { txt: "Wir sammeln Müll, bis ist der ganze Park sauber.", ok: false, fb: "Quên đẩy động từ 'ist' xuống cuối mệnh đề phụ 'bis'!" }
+    ]
+  },
+  {
+    icon: "🩺", tag: "Erste Hilfe",
+    title: "Bạn thuyết phục một người bạn đi học khóa Sơ cứu (Erste-Hilfe-Kurs) cùng mình:",
+    opts: [
+      { txt: "Komm doch mit! So können wir im Notfall helfen, ohne Fehler zu machen.", ok: true, fb: "Quá thuyết phục và đúng cấu trúc 'ohne ... zu machen'!" },
+      { txt: "Du musst kommen, indem du keine Zeit hast.", ok: false, fb: "Dùng sai liên từ 'indem'." },
+      { txt: "Komm mit, bis wir keine Fehler machen zu.", ok: false, fb: "Sai ngữ pháp ở cuối câu." }
+    ]
+  }
+];
+
+const SPEAK_SCENARIOS = [
+  {
+    id: "tatendrang",
+    icon: "🏢",
+    title: "Tư vấn tình nguyện tại Tatendrang",
+    role: "Beraterin bei der Ehrenamtsagentur Tatendrang",
+    desc: "Bạn đến trung tâm tình nguyện tìm một dự án phù hợp sở thích và lịch rảnh. Hãy dùng 'sich engagieren für', 'seit/indem'!",
+    opening: "Guten Tag und herzlich willkommen bei der Agentur Tatendrang! Schön, dass Sie sich ehrenamtlich engagieren möchten. Für welchen Bereich interessieren Sie sich denn – Kinder, Senioren oder Umwelt?",
+    hints: [
+      "Ich möchte mich gern für die Umwelt / Senioren engagieren.",
+      "Ich kann helfen, indem ich am Wochenende bei der Tafel mitarbeite.",
+      "Seit ich in Deutschland wohne, möchte ich neue Leute kennenlernen."
+    ]
+  },
+  {
+    id: "tafel",
+    icon: "🧺",
+    title: "Đăng ký tình nguyện tại Die Tafel",
+    role: "Teamleiter bei der Tafel",
+    desc: "Trưởng nhóm hỏi bạn có thể làm gì, rảnh hôm nào và vì sao muốn giúp đỡ. Hãy thử dùng 'ohne ... zu' và 'indem'!",
+    opening: "Hallo! Super, dass du bei der Tafel mithelfen willst! Wir sammeln morgens Lebensmittel und verteilen sie nachmittags. Wann hast du Zeit und warum möchtest du bei uns helfen?",
+    hints: [
+      "Ich habe jeden Samstag Zeit, außer wenn ich eine Prüfung habe.",
+      "Ich möchte anderen helfen, ohne Geld dafür zu bekommen.",
+      "Ich kann helfen, indem ich Obst und Gemüse sortiere."
+    ]
+  },
+  {
+    id: "nachbar",
+    icon: "👵",
+    title: "Giúp đỡ hàng xóm (Nachbarschaftshilfe)",
+    role: "Frau Weber (ältere Nachbarin)",
+    desc: "Cô hàng xóm Weber bị đau chân nên lo lắng việc đi chợ và dắt chó đi dạo. Hãy an ủi và đề nghị giúp đỡ nhé!",
+    opening: "Ach, hallo! Wie nett, dass Sie vorbeischauen. Mein Bein tut leider noch sehr weh und ich weiß gar nicht, wie ich diese Woche einkaufen soll...",
+    hints: [
+      "Machen Sie sich keine Sorgen! Ich kaufe gern für Sie ein.",
+      "Ich helfe Ihnen, bis Ihr Bein wieder gesund ist.",
+      "Sie können sich ausruhen, ohne dass Sie das Haus verlassen müssen."
+    ]
+  },
+  {
+    id: "verein",
+    icon: "🎭",
+    title: "Rủ bạn tham gia CLB tình nguyện",
+    role: "Freund/in Lukas",
+    desc: "Lukas bảo mình bận và chưa từng làm tình nguyện bao giờ. Hãy thuyết phục bạn ấy tham gia dự án cộng đồng cùng bạn!",
+    opening: "Hey! Du machst doch seit ein paar Monaten bei dieser Initiative mit, oder? Macht dir das wirklich Spaß? Ich weiß nicht, ob ich überhaupt genug Zeit dafür habe...",
+    hints: [
+      "Seitdem ich dort mitmache, habe ich viele tolle Freunde gefunden!",
+      "Du kannst schon viel helfen, indem du nur zwei Stunden pro Woche kommst.",
+      "Alle in unserem Verein sind super nett, probier es einfach mal aus!"
+    ]
+  }
+];
+
+// ============================================================================
+// 3. SVG MONSTER RENDERER (EXPRESSIVE + FULL COSMETICS, ZERO DUPLICATES)
+// ============================================================================
+function getMonsterSVG(mood = "idle", colorId = null, hatId = null, outfitId = null, itemId = null) {
+  const cObj = MONSTER_COLORS.find(x => x.id === (colorId || gState.color)) || MONSTER_COLORS[0];
+  const hat = hatId !== null ? hatId : gState.hat;
+  const outfit = outfitId !== null ? outfitId : gState.outfit;
+  const item = itemId !== null ? itemId : gState.item;
+  const animCls = mood === "happy" ? "anim-happy" : mood === "sad" ? "anim-sad" : "anim-idle";
+
+  // Eyes & Mouth
+  let faceSVG = "";
+  if (mood === "happy") {
+    faceSVG = `
+      <path d="M36 53 Q43 44 50 53" fill="none" stroke="#1e1b4b" stroke-width="3.8" stroke-linecap="round"/>
+      <path d="M70 53 Q77 44 84 53" fill="none" stroke="#1e1b4b" stroke-width="3.8" stroke-linecap="round"/>
+      <path d="M46 65 Q60 79 74 65 Z" fill="#ff5ca8" stroke="#1e1b4b" stroke-width="2.6" stroke-linejoin="round"/>
+      <circle cx="33" cy="61" r="4.5" fill="#ff87b2" opacity="0.7"/>
+      <circle cx="87" cy="61" r="4.5" fill="#ff87b2" opacity="0.7"/>
+    `;
+  } else if (mood === "sad") {
+    faceSVG = `
+      <circle cx="43" cy="52" r="7" fill="#fff" stroke="#1e1b4b" stroke-width="2.5"/>
+      <circle cx="43" cy="54" r="3.4" fill="#1e1b4b"/>
+      <circle cx="77" cy="52" r="7" fill="#fff" stroke="#1e1b4b" stroke-width="2.5"/>
+      <circle cx="77" cy="54" r="3.4" fill="#1e1b4b"/>
+      <path d="M48 72 Q60 63 72 72" fill="none" stroke="#1e1b4b" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M89 39 Q94 47 89 51 Q84 47 89 39 Z" fill="#38bdf8" stroke="#0284c7" stroke-width="1.5"/>
+    `;
+  } else {
+    faceSVG = `
+      <circle cx="43" cy="52" r="8.5" fill="#fff" stroke="#1e1b4b" stroke-width="2.6"/>
+      <circle cx="44" cy="52" r="4.2" fill="#1e1b4b"/>
+      <circle cx="46" cy="49.5" r="1.6" fill="#fff"/>
+      <circle cx="77" cy="52" r="8.5" fill="#fff" stroke="#1e1b4b" stroke-width="2.6"/>
+      <circle cx="78" cy="52" r="4.2" fill="#1e1b4b"/>
+      <circle cx="80" cy="49.5" r="1.6" fill="#fff"/>
+      <path d="M48 66 Q60 75 72 66" fill="none" stroke="#1e1b4b" stroke-width="3.4" stroke-linecap="round"/>
+      <circle cx="32" cy="61" r="4" fill="#ff87b2" opacity="0.55"/>
+      <circle cx="88" cy="61" r="4" fill="#ff87b2" opacity="0.55"/>
+    `;
+  }
+
+  // Back Cape / Halo Aura Layer
+  let backSVG = "";
+  if (outfit === "cape") {
+    backSVG += `<path d="M26 60 L6 105 Q60 112 114 105 L94 60 Z" fill="#ff5252" stroke="#b71c1c" stroke-width="2.8" stroke-linejoin="round"/>`;
+  } else if (outfit === "royal") {
+    backSVG += `<path d="M24 58 L4 108 Q60 116 116 108 L96 58 Z" fill="#7c4dff" stroke="#4c1d95" stroke-width="2.8" stroke-linejoin="round"/>`;
+  }
+  if (item === "halo") {
+    backSVG += `<ellipse cx="60" cy="11" rx="26" ry="7" fill="none" stroke="#ffd43b" stroke-width="4.2"/>`;
+  }
+
+  // Outfit Layer (Front)
+  let outfitSVG = "";
+  if (outfit === "bib") {
+    outfitSVG = `<path d="M27 78 Q60 89 93 78 L90 103 Q60 109 30 103 Z" fill="#0ea5a4" stroke="#0f766e" stroke-width="2.4" stroke-linejoin="round"/>
+                 <path d="M47 80 L60 90 L73 80" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                 <text x="48" y="101" font-size="10.5" font-weight="900" fill="#ffffff">L12</text>`;
+  } else if (outfit === "sweater") {
+    outfitSVG = `<path d="M25 77 Q60 88 95 77 L92 103 Q60 110 28 103 Z" fill="#ff6b9d" stroke="#c2255c" stroke-width="2.4" stroke-linejoin="round"/>
+                 <path d="M32 88 L41 93 L50 88 L60 93 L70 88 L79 93 L88 88" fill="none" stroke="#fff3bf" stroke-width="2.8" stroke-linecap="round"/>`;
+  } else if (outfit === "apron") {
+    outfitSVG = `<rect x="40" y="79" width="40" height="25" rx="6" fill="#ffffff" stroke="#0ea5a4" stroke-width="2.4"/>
+                 <path d="M48 79 L48 70 M72 79 L72 70" stroke="#0ea5a4" stroke-width="2.4"/>
+                 <rect x="49" y="88" width="22" height="10" rx="3" fill="#e6fcf5" stroke="#0ea5a4" stroke-width="1.6"/>`;
+  } else if (outfit === "medic") {
+    outfitSVG = `<path d="M27 77 Q60 88 93 77 L91 103 Q60 109 29 103 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="2.4" stroke-linejoin="round"/>
+                 <rect x="56" y="84" width="8" height="16" rx="1.5" fill="#ef4444"/>
+                 <rect x="52" y="88" width="16" height="8" rx="1.5" fill="#ef4444"/>`;
+  } else if (outfit === "tuxedo") {
+    outfitSVG = `<path d="M26 77 Q60 88 94 77 L91 103 Q60 109 29 103 Z" fill="#1e293b" stroke="#0f172a" stroke-width="2.4" stroke-linejoin="round"/>
+                 <polygon points="50,80 60,97 70,80" fill="#ffffff"/>
+                 <polygon points="54,82 60,86 54,90" fill="#ef4444"/>
+                 <polygon points="66,82 60,86 66,90" fill="#ef4444"/>`;
+  } else if (outfit === "royal") {
+    outfitSVG = `<path d="M25 75 Q60 88 95 75 L93 85 Q60 97 27 85 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="2.2"/>
+                 <circle cx="38" cy="82" r="2" fill="#0f172a"/><circle cx="50" cy="85" r="2" fill="#0f172a"/>
+                 <circle cx="70" cy="85" r="2" fill="#0f172a"/><circle cx="82" cy="82" r="2" fill="#0f172a"/>
+                 <circle cx="60" cy="88" r="6" fill="#ffd43b" stroke="#d97706" stroke-width="2"/>`;
+  }
+
+  // Hat / Glasses Layer
+  let hatSVG = "";
+  if (hat === "crown") {
+    hatSVG = `<polygon points="36,27 42,9 53,20 60,6 67,20 78,9 84,27" fill="#ffd43b" stroke="#d97706" stroke-width="2.4" stroke-linejoin="round"/>
+              <circle cx="60" cy="21" r="3" fill="#ff5252"/>`;
+  } else if (hat === "bow") {
+    hatSVG = `<ellipse cx="47" cy="22" rx="12" ry="8" fill="#ff5ca8" stroke="#c2255c" stroke-width="2.2" transform="rotate(-15 47 22)"/>
+              <ellipse cx="73" cy="22" rx="12" ry="8" fill="#ff5ca8" stroke="#c2255c" stroke-width="2.2" transform="rotate(15 73 22)"/>
+              <circle cx="60" cy="23" r="5.5" fill="#ff87b2" stroke="#c2255c" stroke-width="2"/>`;
+  } else if (hat === "bee_hat") {
+    hatSVG = `<path d="M48 24 Q42 8 34 11" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="33" cy="11" r="5" fill="#ffd43b" stroke="#1e293b" stroke-width="2"/>
+              <path d="M72 24 Q78 8 86 11" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="87" cy="11" r="5" fill="#ffd43b" stroke="#1e293b" stroke-width="2"/>`;
+  } else if (hat === "glasses") {
+    hatSVG = `<rect x="30" y="44" width="25" height="16" rx="5" fill="#1e293b" stroke="#0f172a" stroke-width="2.4"/>
+              <rect x="65" y="44" width="25" height="16" rx="5" fill="#1e293b" stroke="#0f172a" stroke-width="2.4"/>
+              <line x1="55" y1="51" x2="65" y2="51" stroke="#0f172a" stroke-width="3"/>
+              <line x1="35" y1="48" x2="42" y2="48" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+              <line x1="70" y1="48" x2="77" y2="48" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>`;
+  } else if (hat === "fire") {
+    hatSVG = `<path d="M32 27 Q60 2 88 27 Z" fill="#ef4444" stroke="#991b1b" stroke-width="2.4"/>
+              <rect x="26" y="25" width="68" height="6" rx="3" fill="#dc2626" stroke="#991b1b" stroke-width="2"/>
+              <rect x="52" y="13" width="16" height="10" rx="3" fill="#ffd43b" stroke="#b45309" stroke-width="1.8"/>`;
+  } else if (hat === "theater") {
+    hatSVG = `<ellipse cx="60" cy="26" rx="30" ry="7" fill="#7c4dff" stroke="#4c1d95" stroke-width="2.2"/>
+              <path d="M38 25 L43 9 Q60 4 77 9 L82 25 Z" fill="#9775fa" stroke="#4c1d95" stroke-width="2.2"/>
+              <path d="M80 14 Q95 6 92 22" fill="none" stroke="#ffd43b" stroke-width="3.2" stroke-linecap="round"/>`;
+  } else if (hat === "viking") {
+    hatSVG = `<path d="M34 27 Q60 5 86 27 Z" fill="#94a3b8" stroke="#334155" stroke-width="2.4"/>
+              <path d="M35 23 Q20 14 25 4 Q31 12 40 17" fill="#fff9db" stroke="#64748b" stroke-width="2"/>
+              <path d="M85 23 Q100 14 95 4 Q89 12 80 17" fill="#fff9db" stroke="#64748b" stroke-width="2"/>`;
+  } else if (hat === "headset") {
+    hatSVG = `<path d="M23 53 C23 18 97 18 97 53" fill="none" stroke="#334155" stroke-width="5" stroke-linecap="round"/>
+              <rect x="17" y="44" width="11" height="22" rx="5" fill="#0ea5a4" stroke="#0f766e" stroke-width="2"/>
+              <rect x="92" y="44" width="11" height="22" rx="5" fill="#0ea5a4" stroke="#0f766e" stroke-width="2"/>`;
+  } else if (hat === "grad") {
+    hatSVG = `<polygon points="60,5 94,18 60,30 26,18" fill="#1e293b" stroke="#0f172a" stroke-width="2.2"/>
+              <rect x="44" y="22" width="32" height="9" rx="3" fill="#334155" stroke="#0f172a" stroke-width="2"/>
+              <path d="M86 19 L91 34" stroke="#ffd43b" stroke-width="2.6" stroke-linecap="round"/>
+              <circle cx="91" cy="36" r="3.5" fill="#ffd43b"/>`;
+  } else if (hat === "party_hat") {
+    hatSVG = `<polygon points="60,3 42,27 78,27" fill="#ff5ca8" stroke="#a61e4d" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M47 20 L73 20" stroke="#ffd43b" stroke-width="3.5" stroke-linecap="round"/>
+              <path d="M52 13 L68 13" stroke="#38a1ff" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="60" cy="4" r="4.5" fill="#ffd43b" stroke="#d97706" stroke-width="1.8"/>`;
+  } else if (hat === "round_glasses") {
+    hatSVG = `<circle cx="43" cy="52" r="12.5" fill="rgba(255,255,255,0.22)" stroke="#e0a800" stroke-width="3.2"/>
+              <circle cx="77" cy="52" r="12.5" fill="rgba(255,255,255,0.22)" stroke="#e0a800" stroke-width="3.2"/>
+              <path d="M55.5 52 Q60 49 64.5 52" fill="none" stroke="#e0a800" stroke-width="3.2"/>`;
+  }
+
+  // Handheld Item Layer
+  let itemSVG = "";
+  if (item === "lollipop") {
+    itemSVG = `<line x1="104" y1="69" x2="104" y2="96" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round"/>
+               <circle cx="104" cy="60" r="10.5" fill="#ff5ca8" stroke="#c2255c" stroke-width="2"/>
+               <path d="M104 54 A6 6 0 1 1 98 60 A3.5 3.5 0 1 1 104 63" fill="none" stroke="#fff3bf" stroke-width="2.6" stroke-linecap="round"/>`;
+  } else if (item === "flag_de") {
+    itemSVG = `<line x1="99" y1="48" x2="99" y2="96" stroke="#64748b" stroke-width="3.2" stroke-linecap="round"/>
+               <rect x="99" y="49" width="19" height="5" fill="#1e293b"/>
+               <rect x="99" y="54" width="19" height="5" fill="#dc2626"/>
+               <rect x="99" y="59" width="19" height="5" fill="#ffd43b"/>
+               <rect x="99" y="49" width="19" height="15" fill="none" stroke="#2c2447" stroke-width="1.4"/>`;
+  } else if (item === "basket") {
+    itemSVG = `<path d="M96 72 Q104 58 112 72" fill="none" stroke="#92400e" stroke-width="2.6"/>
+               <path d="M93 72 L115 72 L112 88 Q104 92 96 88 Z" fill="#d97706" stroke="#78350f" stroke-width="2"/>
+               <circle cx="100" cy="70" r="4" fill="#ef4444"/><circle cx="108" cy="70" r="4" fill="#2ecc71"/>`;
+  } else if (item === "shield") {
+    itemSVG = `<path d="M95 65 L113 65 L113 78 Q104 90 95 78 Z" fill="#38a1ff" stroke="#1e3a8a" stroke-width="2.2"/>
+               <path d="M104 68 L104 83 M98 74 L110 74" stroke="#ffd43b" stroke-width="2.6"/>`;
+  } else if (item === "heart_rod") {
+    itemSVG = `<line x1="104" y1="68" x2="104" y2="96" stroke="#d97706" stroke-width="3.6" stroke-linecap="round"/>
+               <path d="M104 68 C94 60 95 50 104 56 C113 50 114 60 104 68 Z" fill="#ffd43b" stroke="#b45309" stroke-width="2"/>`;
+  } else if (item === "mic") {
+    itemSVG = `<line x1="104" y1="73" x2="104" y2="95" stroke="#334155" stroke-width="4" stroke-linecap="round"/>
+               <rect x="98" y="57" width="12" height="17" rx="6" fill="#0ea5a4" stroke="#0f766e" stroke-width="2"/>`;
+  } else if (item === "trophy") {
+    itemSVG = `<path d="M96 66 L114 66 L111 81 Q105 86 99 81 Z" fill="#ffd43b" stroke="#d97706" stroke-width="2.2"/>
+               <rect x="103" y="83" width="4" height="7" fill="#d97706"/>
+               <rect x="98" y="89" width="14" height="4.5" rx="2" fill="#b57c00"/>`;
+  }
+
+  return `
+    <svg viewBox="0 0 120 120" class="monster-svg ${animCls}">
+      ${backSVG}
+      <!-- Cute Ears -->
+      <ellipse cx="32" cy="30" rx="9" ry="13" fill="${cObj.body}" stroke="${cObj.dark}" stroke-width="3" transform="rotate(-22 32 30)"/>
+      <ellipse cx="88" cy="30" rx="9" ry="13" fill="${cObj.body}" stroke="${cObj.dark}" stroke-width="3" transform="rotate(22 88 30)"/>
+      <!-- Feet -->
+      <ellipse cx="44" cy="105" rx="11" ry="7" fill="${cObj.dark}"/>
+      <ellipse cx="76" cy="105" rx="11" ry="7" fill="${cObj.dark}"/>
+      <!-- Chubby Body -->
+      <rect x="24" y="24" width="72" height="80" rx="34" fill="${cObj.body}" stroke="${cObj.dark}" stroke-width="3.5"/>
+      <!-- Belly -->
+      <ellipse cx="60" cy="84" rx="22" ry="15" fill="${cObj.belly}"/>
+      <!-- Little Arms -->
+      <ellipse cx="22" cy="70" rx="8" ry="12" fill="${cObj.body}" stroke="${cObj.dark}" stroke-width="3" transform="rotate(24 22 70)"/>
+      <ellipse cx="98" cy="70" rx="8" ry="12" fill="${cObj.body}" stroke="${cObj.dark}" stroke-width="3" transform="rotate(-24 98 70)"/>
+      ${outfitSVG}
+      ${faceSVG}
+      ${hatSVG}
+      ${itemSVG}
+    </svg>
+  `;
+}
+
+// ============================================================================
+// 4. STATE, AUDIO, TTS, CONFETTI & CLOUD SYNC
+// ============================================================================
+let gState = {
+  playerName: "",
+  coins: 0,
+  xp: 0,
+  color: "teal",
+  hat: "none",
+  outfit: "none",
+  item: "none",
+  ownedHats: ["none"],
+  unlockedColors: ["teal", "blue", "pink", "orange", "purple"],
+  unlockedOutfits: ["none"],
+  unlockedItems: ["none"],
+  stars: { mem: 0, blitz: 0, sb: 0, rp: 0, speed: 0, speak: 0 },
+  exitsByIsland: { mem: 0, blitz: 0, sb: 0, rp: 0, speed: 0, speak: 0 },
+  totalExits: 0
+};
+
+let currentScreen = "hub";
+let activeIslandKey = null;
+let activeGameFinished = false;
+let cloudOnline = false;
+let myUid = "local-player";
+let leaderboardList = [];
+
+let shopTab = "outfits";
+let roadmapFilter = "all";
+let lastUnlockedTab = "outfits";
+let unseenUnlocks = 0;
+let lastNewlyUnlocked = [];
+let lastCelebrationItems = [];
+let pendingLoginColor = "teal";
+
+// Audio FX (Web Audio API)
+let audioCtx = null;
+function playTone(type) {
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    const now = audioCtx.currentTime;
+    const playNote = (freq, dur, delay = 0, wave = "sine") => {
+      const o = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      o.type = wave;
+      o.frequency.setValueAtTime(freq, now + delay);
+      g.gain.setValueAtTime(0.11, now + delay);
+      g.gain.exponentialRampToValueAtTime(0.001, now + delay + dur);
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start(now + delay); o.stop(now + delay + dur);
+    };
+    if (type === "ok") { playNote(523, 0.12, 0); playNote(659, 0.16, 0.08); }
+    else if (type === "err") { playNote(220, 0.18, 0, "sawtooth"); playNote(180, 0.22, 0.1, "sawtooth"); }
+    else if (type === "flip") { playNote(420, 0.07, 0); }
+    else if (type === "win") { playNote(523, 0.12, 0); playNote(659, 0.12, 0.1); playNote(784, 0.14, 0.2); playNote(1046, 0.28, 0.32); }
+  } catch (e) {}
+}
+
+// German TTS (de-DE)
+let cachedDeVoice = null;
+function pickDeVoice() {
+  if (!("speechSynthesis" in window)) return null;
+  const vs = window.speechSynthesis.getVoices() || [];
+  return vs.find(v => /de-DE/i.test(v.lang) && /Google|Katja|Hedda|Anna|Natural/i.test(v.name))
+      || vs.find(v => /de-DE/i.test(v.lang))
+      || vs.find(v => /^de/i.test(v.lang)) || null;
+}
+if ("speechSynthesis" in window) {
+  window.speechSynthesis.onvoiceschanged = () => { cachedDeVoice = pickDeVoice(); };
+}
+function speakDe(text) {
+  if (!("speechSynthesis" in window) || !text) return;
+  try {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(String(text));
+    u.lang = "de-DE"; u.rate = 0.92;
+    const v = cachedDeVoice || pickDeVoice();
+    if (v) { cachedDeVoice = v; u.voice = v; }
+    window.speechSynthesis.speak(u);
+  } catch (e) {}
+}
+
+let toastTimer = null;
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 2500);
+}
+
+function spawnConfetti() {
+  const cols = ["#ff5ca8", "#ffd43b", "#0ea5a4", "#38a1ff", "#7c4dff", "#2ecc71"];
+  for (let i = 0; i < 30; i++) {
+    const p = document.createElement("div");
+    p.className = "confetti-piece";
+    p.style.left = Math.random() * 100 + "vw";
+    p.style.background = cols[i % cols.length];
+    p.style.animationDelay = (Math.random() * 0.35) + "s";
+    document.body.appendChild(p);
+    setTimeout(() => p.remove(), 1800);
+  }
+}
+
+function totalStars() {
+  return Object.values(gState.stars).reduce((a, b) => a + (b || 0), 0);
+}
+function renderStars(n) {
+  return "⭐".repeat(n) + "☆".repeat(Math.max(0, 3 - n));
+}
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function getShuffledOrder(len) {
+  const a = Array.from({ length: len }, (_, i) => i);
+  if (len <= 1) return a;
+  for (let t = 0; t < 10; t++) {
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    if (a.some((v, idx) => v !== idx)) break;
+  }
+  return a;
+}
+
+function updateHUD() {
+  document.getElementById("hud-coins").textContent = gState.coins;
+  document.getElementById("hud-xp").textContent = gState.xp;
+  document.getElementById("hud-stars").textContent = totalStars();
+  const nameEl = document.getElementById("hud-name");
+  if (nameEl) nameEl.textContent = gState.playerName || "Nhập tên";
+  const newBadge = document.getElementById("shop-new-badge");
+  if (newBadge) {
+    newBadge.style.display = unseenUnlocks > 0 ? "inline-flex" : "none";
+    newBadge.textContent = unseenUnlocks;
+  }
+  const mini = document.getElementById("hud-mini-avatar");
+  if (mini) mini.innerHTML = getMonsterSVG("idle").replace('class="monster-svg anim-idle"', 'style="width:42px;height:42px"');
+}
+
+async function loadGame() {
+  if (window.__fbBridge) {
+    const res = await window.__fbBridge.initCloud();
+    cloudOnline = res.online;
+    myUid = res.uid;
+    if (cloudOnline) {
+      const saved = await window.__fbBridge.loadProfile();
+      if (saved) {
+        gState = {
+          ...gState,
+          ...saved,
+          stars: { ...gState.stars, ...(saved.stars || {}) },
+          exitsByIsland: { ...gState.exitsByIsland, ...(saved.exitsByIsland || {}) }
+        };
+      }
+      window.__fbBridge.subscribeLeaderboard((rows) => {
+        if (Array.isArray(rows)) {
+          leaderboardList = rows;
+          if (currentScreen === "hub") showHub();
+          if (document.getElementById("lb-modal").classList.contains("open")) renderLeaderboardBody();
+        }
+      });
+    }
+  }
+  checkAndApplyUnlocks(true);
+  updateHUD();
+}
+
+function saveGame() {
+  updateHUD();
+  const pubEntry = {
+    playerName: gState.playerName,
+    stars: totalStars(),
+    xp: gState.xp,
+    coins: gState.coins,
+    color: gState.color,
+    hat: gState.hat,
+    outfit: gState.outfit,
+    item: gState.item,
+    totalExits: gState.totalExits || 0
+  };
+  // Update local leaderboard immediately for instant UI responsiveness
+  if (gState.playerName) {
+    const idx = leaderboardList.findIndex(x => x.uid === myUid);
+    const localRec = { ...pubEntry, uid: myUid, updatedAt: Date.now() };
+    if (idx >= 0) leaderboardList[idx] = localRec;
+    else leaderboardList.push(localRec);
+  }
+  if (window.__fbBridge && cloudOnline) {
+    window.__fbBridge.saveProfileAndBoard(gState, pubEntry);
+  }
+}
+
+function rewardPlayer(coins, islandKey, starsEarned, xpGain) {
+  gState.coins += coins;
+  gState.xp += xpGain;
+  if (islandKey && starsEarned > (gState.stars[islandKey] || 0)) {
+    gState.stars[islandKey] = starsEarned;
+  }
+  checkAndApplyUnlocks(false);
+  saveGame();
+}
+
+// ============================================================================
+// 5. UNLOCK SYSTEM, WARDROBE & MILESTONE ROADMAP
+// ============================================================================
+function getUnlockStatus(rule) {
+  if (!rule) return { met: true, pct: 100, text: "Đã mở" };
+  if (rule.type === "xp") {
+    const cur = gState.xp || 0;
+    return { met: cur >= rule.val, pct: Math.min(100, Math.round((cur / rule.val) * 100)), text: `${cur}/${rule.val} XP` };
+  }
+  if (rule.type === "stars") {
+    const cur = totalStars();
+    return { met: cur >= rule.val, pct: Math.min(100, Math.round((cur / rule.val) * 100)), text: `${cur}/${rule.val} ⭐` };
+  }
+  if (rule.type === "island") {
+    const cur = gState.stars[rule.island] || 0;
+    return { met: cur >= rule.minStars, pct: Math.min(100, Math.round((cur / rule.minStars) * 100)), text: `${cur}/${rule.minStars} ⭐` };
+  }
+  return { met: false, pct: 0, text: "0%" };
+}
+
+function getAllUnlockableMilestones() {
+  const list = [];
+  MONSTER_ITEMS.forEach(it => {
+    if (it.unlock) list.push({ id: it.id, cat: "Vật phẩm", tab: "items", icon: it.icon, name: it.name, unlock: it.unlock, owned: gState.unlockedItems.includes(it.id) });
+  });
+  MONSTER_OUTFITS.forEach(o => {
+    if (o.unlock) list.push({ id: o.id, cat: "Trang phục", tab: "outfits", icon: o.icon, name: o.name, unlock: o.unlock, owned: gState.unlockedOutfits.includes(o.id) });
+  });
+  MONSTER_HATS.forEach(h => {
+    if (h.unlock) list.push({ id: h.id, cat: "Mũ & Kính", tab: "hats", icon: h.icon, name: h.name, unlock: h.unlock, owned: gState.ownedHats.includes(h.id) });
+  });
+  MONSTER_COLORS.forEach(c => {
+    if (c.unlock) list.push({ id: c.id, cat: "Màu hiếm", tab: "colors", icon: "🎨", name: c.name, unlock: c.unlock, owned: gState.unlockedColors.includes(c.id) });
+  });
+  return list;
+}
+
+function checkAndApplyUnlocks(silent = false) {
+  const newly = [];
+  MONSTER_COLORS.forEach(c => {
+    if (c.unlock && !gState.unlockedColors.includes(c.id) && getUnlockStatus(c.unlock).met) {
+      gState.unlockedColors.push(c.id);
+      newly.push({ id: c.id, cat: "Màu hiếm", tab: "colors", icon: "🎨", name: c.name, reason: c.unlock.label });
+    }
+  });
+  MONSTER_HATS.forEach(h => {
+    if (h.unlock && !gState.ownedHats.includes(h.id) && getUnlockStatus(h.unlock).met) {
+      gState.ownedHats.push(h.id);
+      newly.push({ id: h.id, cat: "Mũ & Kính", tab: "hats", icon: h.icon, name: h.name, reason: h.unlock.label });
+    }
+  });
+  MONSTER_OUTFITS.forEach(o => {
+    if (o.unlock && !gState.unlockedOutfits.includes(o.id) && getUnlockStatus(o.unlock).met) {
+      gState.unlockedOutfits.push(o.id);
+      newly.push({ id: o.id, cat: "Trang phục", tab: "outfits", icon: o.icon, name: o.name, reason: o.unlock.label });
+    }
+  });
+  MONSTER_ITEMS.forEach(it => {
+    if (it.unlock && !gState.unlockedItems.includes(it.id) && getUnlockStatus(it.unlock).met) {
+      gState.unlockedItems.push(it.id);
+      newly.push({ id: it.id, cat: "Vật phẩm", tab: "items", icon: it.icon, name: it.name, reason: it.unlock.label });
+    }
+  });
+
+  if (!silent) lastNewlyUnlocked = newly;
+  if (newly.length > 0 && !silent) {
+    unseenUnlocks += newly.length;
+    lastUnlockedTab = newly[0].tab;
+    setTimeout(() => showUnlockCelebration(newly), 650);
+  }
+  return newly;
+}
+
+function quickEquipByTab(tab, id) {
+  if (tab === "colors") selectColor(id);
+  else if (tab === "hats") buyOrEquipHat(id);
+  else if (tab === "outfits") equipOutfit(id);
+  else if (tab === "items") equipItem(id);
+}
+
+function equipAllNewUnlocks() {
+  if (!lastCelebrationItems || !lastCelebrationItems.length) return;
+  lastCelebrationItems.forEach(it => quickEquipByTab(it.tab, it.id));
+  showToast("✨ Đã mặc toàn bộ trang bị mới mở khóa!");
+  closeUnlockModal();
+}
+
+function showUnlockCelebration(items) {
+  lastCelebrationItems = items || [];
+  const listEl = document.getElementById("unlock-modal-list");
+  if (!listEl) return;
+  const equipAllBtn = items.length > 1
+    ? `<button class="btn btn-purple btn-sm" style="width:100%;margin-top:4px" onclick="equipAllNewUnlocks()">✨ Mặc ngay tất cả ${items.length} món mới!</button>`
+    : "";
+  listEl.innerHTML = items.map(it => `
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fffbe6;border:2.5px solid #ffd43b;border-radius:16px;padding:10px 14px;text-align:left">
+      <div style="display:flex;align-items:center;gap:10px;min-width:0">
+        <div style="font-size:32px;flex-shrink:0">${it.icon}</div>
+        <div>
+          <div style="font-size:11px;font-weight:900;color:var(--teal-dk);text-transform:uppercase">${it.cat} mới mở khóa!</div>
+          <div style="font-family:'Fredoka',sans-serif;font-size:16px;color:var(--ink)">${it.name}</div>
+          <div style="font-size:12px;color:var(--muted);font-weight:700">🎯 ${it.reason}</div>
+        </div>
+      </div>
+      <button class="btn btn-green btn-sm" style="flex-shrink:0;padding:6px 11px;font-size:12.5px" onclick="quickEquipByTab('${it.tab}','${it.id}');this.textContent='✓ Đã mặc!';this.disabled=true;">✨ Mặc ngay</button>
+    </div>
+  `).join("") + equipAllBtn;
+  playTone("win");
+  spawnConfetti();
+  document.getElementById("unlock-modal").classList.add("open");
+}
+
+function renderWinUnlockBox(earnedXP) {
+  const allM = getAllUnlockableMilestones();
+  if (lastNewlyUnlocked && lastNewlyUnlocked.length > 0) {
+    const names = lastNewlyUnlocked.map(x => `${x.icon} <b>${x.name}</b>`).join(", ");
+    return `
+      <div class="win-unlock-box" style="border-color:#ffd43b;background:#fffbe6">
+        <div style="font-family:'Fredoka',sans-serif;font-size:15.5px;color:var(--teal-dk);margin-bottom:4px">🎁 Vừa mở khóa quà mới (+${earnedXP} XP)!</div>
+        <div style="font-size:13.5px;font-weight:700;color:var(--ink);margin-bottom:8px">Bạn đã mở khóa: ${names}</div>
+        <button class="btn btn-pink btn-sm" onclick="openShop('${lastNewlyUnlocked[0].tab}')">🛍️ Vào Tủ Đồ mặc ngay!</button>
+      </div>
+    `;
+  }
+  const nextLocked = allM.filter(m => !m.owned).sort((a, b) => getUnlockStatus(b.unlock).pct - getUnlockStatus(a.unlock).pct)[0];
+  if (!nextLocked) {
+    return `
+      <div class="win-unlock-box" style="border-color:#8ee5b3;background:#e3fcef">
+        <div style="font-size:13.5px;font-weight:800;color:#126b39">🌟 Bạn đã mở khóa toàn bộ ${allM.length}/${allM.length} trang phục, mũ & vật phẩm (+${earnedXP} XP)!</div>
+      </div>
+    `;
+  }
+  const st = getUnlockStatus(nextLocked.unlock);
+  return `
+    <div class="win-unlock-box">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:4px">
+        <span style="font-family:'Fredoka',sans-serif;font-size:14.5px;color:var(--teal-dk)">🎁 Sắp mở khóa: ${nextLocked.icon} ${nextLocked.name}</span>
+        <span style="font-size:12px;font-weight:900;color:var(--orange-dk)">+${earnedXP} XP • ${st.text}</span>
+      </div>
+      <div style="font-size:12px;color:var(--muted);font-weight:700">🎯 ${nextLocked.unlock.label}</div>
+      <div class="unlock-prog-track"><div class="unlock-prog-fill" style="width:${st.pct}%"></div></div>
+    </div>
+  `;
+}
+
+function closeUnlockModal() { document.getElementById("unlock-modal").classList.remove("open"); }
+
+function openShop(tab = null) {
+  if (tab) shopTab = tab;
+  unseenUnlocks = 0;
+  checkAndApplyUnlocks(true);
+  updateHUD();
+  renderShop();
+  document.getElementById("shop-modal").classList.add("open");
+}
+function closeShop() { document.getElementById("shop-modal").classList.remove("open"); }
+
+function selectColor(id) {
+  const c = MONSTER_COLORS.find(x => x.id === id);
+  if (!c) return;
+  if (c.unlock && !gState.unlockedColors.includes(id)) { showToast("🔒 " + c.unlock.label); return; }
+  gState.color = id; saveGame(); playTone("flip"); renderShop();
+  if (currentScreen === "hub") showHub();
+}
+function equipOutfit(id) {
+  const o = MONSTER_OUTFITS.find(x => x.id === id);
+  if (!o) return;
+  if (o.unlock && !gState.unlockedOutfits.includes(id)) { showToast("🔒 " + o.unlock.label); return; }
+  gState.outfit = id; saveGame(); playTone("ok"); renderShop();
+  if (currentScreen === "hub") showHub();
+}
+function equipItem(id) {
+  const it = MONSTER_ITEMS.find(x => x.id === id);
+  if (!it) return;
+  if (it.unlock && !gState.unlockedItems.includes(id)) { showToast("🔒 " + it.unlock.label); return; }
+  gState.item = id; saveGame(); playTone("ok"); renderShop();
+  if (currentScreen === "hub") showHub();
+}
+function buyOrEquipHat(id) {
+  const h = MONSTER_HATS.find(x => x.id === id);
+  if (!h) return;
+  if (h.unlock && !gState.ownedHats.includes(id)) { showToast("🔒 " + h.unlock.label); return; }
+  if (!gState.ownedHats.includes(id)) {
+    if (gState.coins < h.price) { showToast(`Cần thêm ${h.price - gState.coins} Xu 🪙 nhé!`); playTone("err"); return; }
+    gState.coins -= h.price;
+    gState.ownedHats.push(id);
+    playTone("win"); spawnConfetti();
+    showToast(`🎉 Đã mua ${h.name}!`);
+  } else {
+    playTone("ok");
+  }
+  gState.hat = id; saveGame(); renderShop();
+  if (currentScreen === "hub") showHub();
+}
+
+function randomizeWardrobe() {
+  const cPool = MONSTER_COLORS.filter(c => !c.unlock || gState.unlockedColors.includes(c.id));
+  const hPool = MONSTER_HATS.filter(h => gState.ownedHats.includes(h.id) || (!h.unlock && h.price === 0));
+  const oPool = MONSTER_OUTFITS.filter(o => !o.unlock || gState.unlockedOutfits.includes(o.id));
+  const iPool = MONSTER_ITEMS.filter(it => !it.unlock || gState.unlockedItems.includes(it.id));
+  gState.color = cPool[Math.floor(Math.random() * cPool.length)].id;
+  gState.hat = hPool[Math.floor(Math.random() * hPool.length)].id;
+  gState.outfit = oPool[Math.floor(Math.random() * oPool.length)].id;
+  gState.item = iPool[Math.floor(Math.random() * iPool.length)].id;
+  saveGame(); playTone("win"); spawnConfetti(); renderShop();
+  if (currentScreen === "hub") showHub();
+  showToast("🎲 Đã phối bộ đồ siêu ngầu cho Quái vật!");
+}
+
+function resetWardrobe() {
+  gState.hat = "none"; gState.outfit = "none"; gState.item = "none";
+  saveGame(); playTone("flip"); renderShop();
+  if (currentScreen === "hub") showHub();
+  showToast("↺ Đã gỡ toàn bộ phụ kiện!");
+}
+
+function renderShop() {
+  document.getElementById("shop-preview").innerHTML = getMonsterSVG("happy");
+  document.getElementById("shop-coins").textContent = gState.coins;
+  document.getElementById("shop-xp").textContent = gState.xp;
+  document.getElementById("shop-stars").textContent = totalStars();
+
+  const tabs = [
+    { id: "outfits", lbl: "👕 Trang phục" },
+    { id: "hats",    lbl: "🎩 Mũ & Kính" },
+    { id: "items",   lbl: "🪄 Vật phẩm" },
+    { id: "colors",  lbl: "🎨 Màu Quái vật" },
+    { id: "roadmap", lbl: "🎁 Mốc Mở Khóa" }
+  ];
+  document.getElementById("shop-tabs").innerHTML = tabs.map(t => `
+    <button class="shop-tab ${shopTab===t.id?'active':''}" onclick="shopTab='${t.id}';renderShop()">${t.lbl}</button>
+  `).join("");
+
+  const body = document.getElementById("shop-body");
+  const allM = getAllUnlockableMilestones();
+
+  if (shopTab === "outfits") {
+    body.innerHTML = `<div class="shop-grid">` + MONSTER_OUTFITS.map(o => {
+      const owned = !o.unlock || gState.unlockedOutfits.includes(o.id);
+      const eq = gState.outfit === o.id;
+      const st = getUnlockStatus(o.unlock);
+      return `
+        <div class="shop-item ${eq?'equipped':''} ${!owned?'locked':''}">
+          <div style="font-size:32px">${owned ? o.icon : '🔒'}</div>
+          <div style="font-family:'Fredoka',sans-serif;font-size:14.5px">${o.name}</div>
+          ${owned
+            ? `<button class="btn ${eq?'btn-white':'btn-green'} btn-sm" onclick="equipOutfit('${o.id}')">${eq?'✓ Đang mặc':'Mặc ngay'}</button>`
+            : `<div style="font-size:11.5px;color:var(--muted);font-weight:700">${o.unlock.label}<br/><b style="color:var(--teal-dk)">${st.text}</b></div>`
+          }
+        </div>
+      `;
+    }).join("") + `</div>`;
+  } else if (shopTab === "hats") {
+    body.innerHTML = `<div class="shop-grid">` + MONSTER_HATS.map(h => {
+      const owned = gState.ownedHats.includes(h.id);
+      const lockedByRule = h.unlock && !owned;
+      const eq = gState.hat === h.id;
+      const st = getUnlockStatus(h.unlock);
+      return `
+        <div class="shop-item ${eq?'equipped':''} ${lockedByRule?'locked':''}">
+          <div style="font-size:32px">${lockedByRule ? '🔒' : h.icon}</div>
+          <div style="font-family:'Fredoka',sans-serif;font-size:14.5px">${h.name}</div>
+          ${lockedByRule
+            ? `<div style="font-size:11.5px;color:var(--muted);font-weight:700">${h.unlock.label}<br/><b style="color:var(--teal-dk)">${st.text}</b></div>`
+            : owned
+              ? `<button class="btn ${eq?'btn-white':'btn-green'} btn-sm" onclick="buyOrEquipHat('${h.id}')">${eq?'✓ Đang đội':'Đội ngay'}</button>`
+              : `<button class="btn btn-orange btn-sm" onclick="buyOrEquipHat('${h.id}')">🪙 Mua ${h.price} Xu</button>`
+          }
+        </div>
+      `;
+    }).join("") + `</div>`;
+  } else if (shopTab === "items") {
+    body.innerHTML = `<div class="shop-grid">` + MONSTER_ITEMS.map(it => {
+      const owned = !it.unlock || gState.unlockedItems.includes(it.id);
+      const eq = gState.item === it.id;
+      const st = getUnlockStatus(it.unlock);
+      return `
+        <div class="shop-item ${eq?'equipped':''} ${!owned?'locked':''}">
+          <div style="font-size:32px">${owned ? it.icon : '🔒'}</div>
+          <div style="font-family:'Fredoka',sans-serif;font-size:14.5px">${it.name}</div>
+          ${owned
+            ? `<button class="btn ${eq?'btn-white':'btn-green'} btn-sm" onclick="equipItem('${it.id}')">${eq?'✓ Đang cầm':'Cầm ngay'}</button>`
+            : `<div style="font-size:11.5px;color:var(--muted);font-weight:700">${it.unlock.label}<br/><b style="color:var(--teal-dk)">${st.text}</b></div>`
+          }
+        </div>
+      `;
+    }).join("") + `</div>`;
+  } else if (shopTab === "colors") {
+    body.innerHTML = `<div class="shop-grid">` + MONSTER_COLORS.map(c => {
+      const owned = !c.unlock || gState.unlockedColors.includes(c.id);
+      const eq = gState.color === c.id;
+      const st = getUnlockStatus(c.unlock);
+      return `
+        <div class="shop-item ${eq?'equipped':''} ${!owned?'locked':''}">
+          <div style="width:42px;height:42px;border-radius:50%;margin:0 auto;background:${c.body};border:4px solid ${c.dark}"></div>
+          <div style="font-family:'Fredoka',sans-serif;font-size:14px">${c.name}</div>
+          ${owned
+            ? `<button class="btn ${eq?'btn-white':'btn-teal'} btn-sm" onclick="selectColor('${c.id}')">${eq?'✓ Đang dùng':'Chọn màu'}</button>`
+            : `<div style="font-size:11.5px;color:var(--muted);font-weight:700">🔒 ${c.unlock.label}<br/><b style="color:var(--teal-dk)">${st.text}</b></div>`
+          }
+        </div>
+      `;
+    }).join("") + `</div>`;
+  } else {
+    const ownedCount = allM.filter(m => m.owned).length;
+    const ownedPct = allM.length ? Math.round((ownedCount / allM.length) * 100) : 0;
+    const summaryBanner = `
+      <div class="unlock-summary-banner">
+        <div style="flex:1;min-width:210px">
+          <div style="font-family:'Fredoka',sans-serif;font-size:16px;color:var(--teal-dk)">🎁 Tiến độ mở khóa Bộ Sưu Tập L12: ${ownedCount}/${allM.length} món (${ownedPct}%)</div>
+          <div style="font-size:12.5px;color:var(--muted);font-weight:700">Chơi qua các Đảo hoặc tích lũy điểm XP ⚡ / Sao ⭐ để mở khóa miễn phí & đổi đồ trực tiếp!</div>
+          <div class="unlock-prog-track" style="max-width:360px"><div class="unlock-prog-fill" style="width:${ownedPct}%"></div></div>
+        </div>
+        <span class="stat-pill pill-xp" style="font-size:13px">⚡ ${gState.xp || 0} XP • ⭐ ${totalStars()}/18</span>
+      </div>
+    `;
+    const filteredM = allM.filter(m => {
+      if (roadmapFilter === "all") return true;
+      if (roadmapFilter === "island") return m.unlock.type === "island";
+      if (roadmapFilter === "xp") return m.unlock.type === "xp";
+      if (roadmapFilter === "stars") return m.unlock.type === "stars";
+      return true;
+    });
+    const filterBar = `
+      <div class="roadmap-filters">
+        <button class="rf-btn ${roadmapFilter==='all'?'active':''}" onclick="roadmapFilter='all';renderShop()">🏅 Tất cả (${allM.length})</button>
+        <button class="rf-btn ${roadmapFilter==='island'?'active':''}" onclick="roadmapFilter='island';renderShop()">🗺️ Theo Màn (Đảo 1–6)</button>
+        <button class="rf-btn ${roadmapFilter==='xp'?'active':''}" onclick="roadmapFilter='xp';renderShop()">⚡ Theo Điểm XP</button>
+        <button class="rf-btn ${roadmapFilter==='stars'?'active':''}" onclick="roadmapFilter='stars';renderShop()">⭐ Theo Số Sao</button>
+      </div>
+    `;
+    body.innerHTML = summaryBanner + filterBar + filteredM.map(m => {
+      const st = getUnlockStatus(m.unlock);
+      const isEq = (m.tab === "outfits" && gState.outfit === m.id) ||
+                   (m.tab === "items" && gState.item === m.id) ||
+                   (m.tab === "hats" && gState.hat === m.id) ||
+                   (m.tab === "colors" && gState.color === m.id);
+      return `
+        <div class="unlock-row ${m.owned ? 'done' : ''}">
+          <div style="display:flex;align-items:center;gap:12px;flex:1;min-width:220px">
+            <div style="font-size:28px">${m.owned ? m.icon : '🔒'}</div>
+            <div style="flex:1">
+              <div style="font-family:'Fredoka',sans-serif;font-size:15.5px;color:var(--ink)">${m.name} <span style="font-size:11.5px;color:var(--teal-dk);font-family:'Nunito',sans-serif">(${m.cat})</span></div>
+              <div style="font-size:12.5px;color:var(--muted);font-weight:700">🎯 Điều kiện: ${m.unlock.label}</div>
+              ${!m.owned ? `<div class="unlock-prog-track" style="max-width:260px"><div class="unlock-prog-fill" style="width:${st.pct}%"></div></div>` : ''}
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+            ${m.owned
+              ? `<button class="btn ${isEq ? 'btn-white' : 'btn-green'} btn-sm" onclick="quickEquipByTab('${m.tab}','${m.id}')">${isEq ? '✓ Đang dùng' : '✨ Đổi ngay'}</button>`
+              : `<span class="stat-pill pill-xp" style="font-size:12px">${st.text}</span>
+                 <button class="btn btn-blue btn-sm" style="padding:5px 9px;font-size:11.5px" onclick="closeShop();showHub();">🗺️ Đi chơi</button>`
+            }
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+}
+
+// ============================================================================
+// 6. LOGIN, LEADERBOARD & MAX-3-EXITS WARNING GUARD
+// ============================================================================
+function openLoginModal(allowCancel = true) {
+  pendingLoginColor = gState.color || "teal";
+  document.getElementById("login-name-inp").value = gState.playerName || "";
+  document.getElementById("login-cancel-btn").style.display = allowCancel ? "inline-flex" : "none";
+  drawLoginPicker();
+  document.getElementById("login-modal").classList.add("open");
+}
+function closeLoginModal() { document.getElementById("login-modal").classList.remove("open"); }
+
+function drawLoginPicker() {
+  document.getElementById("login-avatar-preview").innerHTML = getMonsterSVG("happy", pendingLoginColor);
+  const freeColors = MONSTER_COLORS.filter(c => !c.unlock || gState.unlockedColors.includes(c.id));
+  document.getElementById("login-color-row").innerHTML = freeColors.map(c => `
+    <button onclick="pendingLoginColor='${c.id}';drawLoginPicker()" style="width:34px;height:34px;border-radius:50%;background:${c.body};border:4px solid ${pendingLoginColor===c.id?'#1e293b':c.dark};cursor:pointer;transform:${pendingLoginColor===c.id?'scale(1.16)':'scale(1)'}"></button>
+  `).join("");
+}
+
+function submitLogin() {
+  const name = document.getElementById("login-name-inp").value.trim();
+  if (!name) { showToast("Bạn hãy nhập tên trước khi vào chơi nhé!"); return; }
+  gState.playerName = name;
+  gState.color = pendingLoginColor;
+  saveGame();
+  closeLoginModal();
+  playTone("win");
+  showToast(`🎉 Chào mừng ${name}! Chúc bạn học tốt Lektion 12!`);
+  if (currentScreen === "hub") showHub();
+}
+
+function openLeaderboard() {
+  document.getElementById("lb-status-text").textContent = cloudOnline
+    ? "🟢 Đang đồng bộ trực tuyến thời gian thực cho mọi người cùng link"
+    : "🟡 Chế độ xem thử cục bộ (hiển thị bảng điểm phiên hiện tại)";
+  renderLeaderboardBody();
+  document.getElementById("lb-modal").classList.add("open");
+}
+function closeLeaderboard() { document.getElementById("lb-modal").classList.remove("open"); }
+
+function getSortedLeaderboard() {
+  return [...leaderboardList].sort((a, b) => (b.stars - a.stars) || (b.xp - a.xp) || (b.coins - a.coins));
+}
+
+function renderLeaderboardBody() {
+  const sorted = getSortedLeaderboard();
+  const body = document.getElementById("lb-body");
+  if (!sorted.length) {
+    body.innerHTML = `<div style="text-align:center;padding:28px;color:var(--muted);font-weight:700">Chưa có ai trên bảng xếp hạng. Hãy nhập tên và chơi ngay để giành Top 1!</div>`;
+    return;
+  }
+  const medals = ["🥇", "🥈", "🥉"];
+  body.innerHTML = sorted.map((p, idx) => {
+    const isMe = p.uid === myUid;
+    return `
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 14px;border-radius:16px;margin-bottom:8px;background:${isMe?'#e6fcf5':'#f8fbff'};border:2.5px solid ${isMe?'var(--teal)':'#d6e6fa'}">
+        <div style="display:flex;align-items:center;gap:10px">
+          <div style="font-family:'Fredoka',sans-serif;font-size:20px;min-width:30px;text-align:center">${medals[idx] || ('#' + (idx + 1))}</div>
+          <div style="width:42px;height:42px;flex-shrink:0">${getMonsterSVG("idle", p.color || "teal", p.hat || "none", p.outfit || "none", p.item || "none").replace('anim-idle', '')}</div>
+          <div>
+            <div style="font-family:'Fredoka',sans-serif;font-size:15.5px;color:var(--ink)">${p.playerName} ${isMe ? '<span style="font-size:11px;background:var(--teal);color:#fff;padding:2px 7px;border-radius:99px">Bạn</span>' : ''}</div>
+            <div style="font-size:12px;color:var(--muted);font-weight:700">🚪 Tổng số lần thoát giữa chừng: ${p.totalExits || 0}</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <span class="stat-pill pill-star" style="font-size:12px">⭐ ${p.stars || 0}/18</span>
+          <span class="stat-pill pill-xp" style="font-size:12px">⚡ ${p.xp || 0} XP</span>
+          <span class="stat-pill pill-coin" style="font-size:12px">🪙 ${p.coins || 0}</span>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+function openCheatSheet() { document.getElementById("cs-modal").classList.add("open"); }
+function closeCheatSheet() { document.getElementById("cs-modal").classList.remove("open"); }
+
+// Warning & Max 3 Exits Guard
+const ISLAND_NAMES = {
+  mem: "Đảo 1: Đảo Tình Nguyện (Memory)",
+  blitz: "Đảo 2: Đấu Trường Quái Vật (Blitz-Quiz)",
+  sb: "Đảo 3: Xưởng Ghép Câu B1",
+  rp: "Đảo 4: Thị Trấn Tương Trợ",
+  speed: "Đảo 5: Xạ Thủ der / das / die",
+  speak: "Đảo 6: Đảo Nói Với AI (Sprechen)"
+};
+
+function closeWarnModal() { document.getElementById("warn-modal").classList.remove("open"); }
+
+function confirmEnterIsland(key, startFn) {
+  if (!gState.playerName) {
+    openLoginModal(false);
+    showToast("Nhập tên học sinh trước khi vào đảo nhé!");
+    return;
+  }
+  const used = gState.exitsByIsland[key] || 0;
+  const rem = Math.max(0, 3 - used);
+  document.getElementById("warn-icon").textContent = used >= 3 ? "🚫" : "🛡️";
+  document.getElementById("warn-title").textContent = used >= 3 ? "Đã hết lượt thoát ở đảo này!" : `Quy định: ${ISLAND_NAMES[key]}`;
+  document.getElementById("warn-body").innerHTML = used >= 3
+    ? `Bạn đã sử dụng hết <b>3/3 lần thoát</b> cho trò chơi này. Nếu bạn thoát giữa chừng hoặc chuyển tab thêm 1 lần nữa, lượt chơi sẽ bị <b>HỦY NGAY với 0 điểm & 0 Xu</b>!<br/><br/>Hãy tập trung hoàn thành trò chơi nhé!`
+    : `Mỗi trò chơi học sinh chỉ được phép thoát giữa chừng hoặc chuyển sang tab khác tối đa <b>3 lần</b>.<br/><br/>
+       Trạng thái hiện tại của đảo này: <span style="color:var(--red-dk);font-weight:900">Đã dùng ${used}/3 lần (còn ${rem} lần)</span>.<br/>
+       Nếu vượt quá 3 lần, ván chơi sẽ tự động kết thúc với <b>0 điểm</b>!`;
+
+  document.getElementById("warn-actions").innerHTML = `
+    <button class="btn btn-white btn-sm" onclick="closeWarnModal()">Quay lại</button>
+    <button class="btn btn-teal" onclick="closeWarnModal();enterIslandNow('${key}', ${startFn})">🚀 Tôi hiểu, vào chơi!</button>
+  `;
+  document.getElementById("warn-modal").classList.add("open");
+}
+
+function enterIslandNow(key, fn) {
+  activeIslandKey = key;
+  activeGameFinished = false;
+  currentScreen = key;
+  fn();
+}
+
+function registerExitPenalty(reason, wantsToLeaveHub = false) {
+  if (!activeIslandKey || activeGameFinished || currentScreen === "hub") {
+    if (wantsToLeaveHub) showHub();
+    return;
+  }
+  gState.exitsByIsland[activeIslandKey] = (gState.exitsByIsland[activeIslandKey] || 0) + 1;
+  gState.totalExits = (gState.totalExits || 0) + 1;
+  const count = gState.exitsByIsland[activeIslandKey];
+  saveGame();
+
+  if (count > 3) {
+    stopAllTimers();
+    activeGameFinished = true;
+    playTone("err");
+    document.getElementById("warn-icon").textContent = "🚨";
+    document.getElementById("warn-title").textContent = "Vượt quá 3 lần thoát – Hủy lượt chơi!";
+    document.getElementById("warn-body").innerHTML = `Bạn đã thoát/rời màn hình <b>lần thứ ${count}</b> (vượt giới hạn 3 lần cho phép).<br/>Lượt chơi tại <b>${ISLAND_NAMES[activeIslandKey]}</b> đã bị hủy với <b>0 điểm & 0 Xu</b>!`;
+    document.getElementById("warn-actions").innerHTML = `<button class="btn btn-red" onclick="closeWarnModal();showHub();">🗺️ Về Bản đồ</button>`;
+    document.getElementById("warn-modal").classList.add("open");
+    return;
+  }
+
+  playTone("err");
+  document.getElementById("warn-icon").textContent = count === 3 ? "🚨" : "⚠️";
+  document.getElementById("warn-title").textContent = count === 3 ? "Cảnh báo CUỐI CÙNG (3/3)!" : `Cảnh báo vi phạm (${count}/3)!`;
+  document.getElementById("warn-body").innerHTML = `${reason}<br/><br/>Số lần thoát ở trò chơi này: <b style="color:var(--red-dk)">${count}/3</b>.<br/>${count === 3 ? '<b>Lần tiếp theo sẽ bị HỦY LƯỢT CHƠI (0 điểm)!</b>' : `Bạn chỉ còn <b>${3 - count} lần</b> nữa.`}`;
+  document.getElementById("warn-actions").innerHTML = wantsToLeaveHub
+    ? `<button class="btn btn-teal btn-sm" onclick="closeWarnModal()">Ở lại chơi tiếp</button>
+       <button class="btn btn-red btn-sm" onclick="closeWarnModal();stopAllTimers();showHub();">Vẫn thoát ra Bản đồ</button>`
+    : `<button class="btn btn-teal" onclick="closeWarnModal()">Quay lại làm bài ngay</button>`;
+  document.getElementById("warn-modal").classList.add("open");
+}
+
+function requestBackToHub() {
+  if (currentScreen === "hub" || activeGameFinished) {
+    stopAllTimers();
+    showHub();
+    return;
+  }
+  registerExitPenalty("Bạn đang bấm thoát khỏi trò chơi khi chưa hoàn thành!", true);
+}
+
+// Detect Tab Switch / Minimize during an active game
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden && currentScreen !== "hub" && activeIslandKey && !activeGameFinished) {
+    registerExitPenalty("Hệ thống phát hiện bạn vừa <b>chuyển tab / rời khỏi màn hình</b> trong lúc đang chơi!", false);
+  }
+});
+
+function stopAllTimers() {
+  clearInterval(bzTimer);
+  clearInterval(spTimer);
+  if (spkRec && spkRecording) { try { spkRec.stop(); } catch (e) {} }
+}
+
+function renderExitPill(key) {
+  const c = gState.exitsByIsland[key] || 0;
+  return `<span class="stat-pill pill-exit">🚪 Thoát: ${c}/3</span>`;
+}
+
+// ============================================================================
+// 7. HUB MAP SCREEN
+// ============================================================================
+function showHub() {
+  stopAllTimers();
+  currentScreen = "hub";
+  activeIslandKey = null;
+  activeGameFinished = false;
+  updateHUD();
+
+  const sortedLB = getSortedLeaderboard().slice(0, 3);
+  const medals = ["🥇", "🥈", "🥉"];
+  const allM = getAllUnlockableMilestones();
+  const unlockedCnt = allM.filter(m => m.owned).length;
+
+  document.getElementById("app").innerHTML = `
+    <div class="pop-in">
+      <div class="hero-card">
+        <div class="hero-mascot" onclick="openShop()" title="Bấm để mở Tủ Đồ Quái Vật!">
+          ${getMonsterSVG("happy")}
+        </div>
+        <div style="flex:1;min-width:230px">
+          <h1 style="font-size:25px;color:var(--teal-dk);margin-bottom:4px">
+            Xin chào ${gState.playerName ? gState.playerName : 'nhà thám hiểm'}! 🌱
+          </h1>
+          <p style="font-size:14.5px;color:var(--muted);font-weight:700;margin-bottom:10px">
+            Chinh phục <b>6 Hòn Đảo Lektion 12 (Soziales Engagement)</b> để thành thạo <i>seit/seitdem, bis, indem, ohne...zu, ohne dass, außer</i>, đua Top Bảng Xếp Hạng và mở khóa <b>${unlockedCnt}/${allM.length}</b> trang phục & vật phẩm siêu cute!
+          </p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn btn-pink btn-sm" onclick="openShop()">🛍️ Tủ Đồ (${unlockedCnt}/${allM.length} quà)</button>
+            <button class="btn btn-orange btn-sm" onclick="openShop('roadmap')">🎁 Xem Mốc Mở Khóa</button>
+            <button class="btn btn-blue btn-sm" onclick="openCheatSheet()">📖 Ôn nhanh Ngữ pháp L12</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="top3-strip">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <span style="font-family:'Fredoka',sans-serif;color:var(--orange-dk);font-size:15px">🏆 Top 3 Bảng Xếp Hạng:</span>
+          ${sortedLB.length ? sortedLB.map((p, i) => `
+            <span class="podium-chip">${medals[i]} ${p.playerName} • ⭐${p.stars || 0} • ⚡${p.xp || 0}</span>
+          `).join("") : `<span style="font-size:13px;color:var(--muted);font-weight:700">Chưa có bảng điểm – Hãy là người đầu tiên!</span>`}
+        </div>
+        <button class="btn btn-green btn-sm" onclick="openLeaderboard()">Xem đầy đủ →</button>
+      </div>
+
+      <div class="island-grid">
+        <!-- Đảo 1: Memory -->
+        <div class="island-card" style="border-top:8px solid var(--teal)" onclick="confirmEnterIsland('mem', () => startMemory('d1'))">
+          <div>
+            <div class="isl-top">
+              <div>
+                <span class="isl-badge" style="background:var(--teal)">ĐẢO 1 • MEMORY</span>
+                <div style="font-size:18px;margin-top:4px">${renderStars(gState.stars.mem)}</div>
+              </div>
+              <div class="isl-icon" style="background:#e6fcf5">🧺</div>
+            </div>
+            <div class="isl-name">Đảo Tình Nguyện – Memory</div>
+            <div class="isl-desc">Lật thẻ ghép cặp 30 từ vựng Lektion 12 (<i>Engagement, Tafel, Verein, Spende...</i>) kèm loa đọc chuẩn Đức!</div>
+          </div>
+          <div class="isl-reward-tag ${gState.stars.mem >= 2 ? 'done' : ''}">
+            ${gState.stars.mem >= 2 ? '✅ Đã mở Giỏ Tafel 🧺 & Mũ Kịch 🎭!' : gState.stars.mem >= 1 ? '🔓 Đạt 2⭐ mở thêm: Mũ Diễn Kịch 🎭' : '🎁 1⭐: Giỏ Tafel 🧺 • 2⭐: Mũ Diễn Kịch 🎭'}
+          </div>
+        </div>
+
+        <!-- Đảo 2: Blitz Quiz -->
+        <div class="island-card" style="border-top:8px solid var(--blue)" onclick="confirmEnterIsland('blitz', startBlitz)">
+          <div>
+            <div class="isl-top">
+              <div>
+                <span class="isl-badge" style="background:var(--blue)">ĐẢO 2 • BLITZ-QUIZ</span>
+                <div style="font-size:18px;margin-top:4px">${renderStars(gState.stars.blitz)}</div>
+              </div>
+              <div class="isl-icon" style="background:#e7f5ff">⚡</div>
+            </div>
+            <div class="isl-name">Đấu Trường Quái Vật</div>
+            <div class="isl-desc">12 câu tốc độ về <i>seit/seitdem, bis, indem, ohne...zu, ohne dass, außer</i> & kiến thức L12. Giữ 3 tim ❤️❤️❤️!</div>
+          </div>
+          <div class="isl-reward-tag ${gState.stars.blitz >= 1 ? 'done' : ''}">
+            ${gState.stars.blitz >= 1 ? '✅ Đã mở: Áo Choàng Tình Nguyện 🦸!' : '🎁 Hoàn thành (1⭐) mở: Áo Choàng Tình Nguyện 🦸'}
+          </div>
+        </div>
+
+        <!-- Đảo 3: Satzbau -->
+        <div class="island-card" style="border-top:8px solid var(--purple)" onclick="confirmEnterIsland('sb', startSatzbau)">
+          <div>
+            <div class="isl-top">
+              <div>
+                <span class="isl-badge" style="background:var(--purple)">ĐẢO 3 • SATZBAU</span>
+                <div style="font-size:18px;margin-top:4px">${renderStars(gState.stars.sb)}</div>
+              </div>
+              <div class="isl-icon" style="background:#f3eeff">🧩</div>
+            </div>
+            <div class="isl-name">Xưởng Ghép Câu B1</div>
+            <div class="isl-desc">Lắp ghép 10 câu kinh điển Lektion 12 bị xáo trộn ngẫu nhiên để thuộc lòng trật tự từ Nebensatz!</div>
+          </div>
+          <div class="isl-reward-tag ${gState.stars.sb >= 1 ? 'done' : ''}">
+            ${gState.stars.sb >= 1 ? '✅ Đã mở: Tạp Dề Bếp Tafel 👨‍🍳!' : '🎁 Hoàn thành (1⭐) mở: Tạp Dề Bếp Tafel 👨‍🍳'}
+          </div>
+        </div>
+
+        <!-- Đảo 4: Roleplay -->
+        <div class="island-card" style="border-top:8px solid var(--green)" onclick="confirmEnterIsland('rp', startRoleplay)">
+          <div>
+            <div class="isl-top">
+              <div>
+                <span class="isl-badge" style="background:var(--green)">ĐẢO 4 • TÌNH HUỐNG</span>
+                <div style="font-size:18px;margin-top:4px">${renderStars(gState.stars.rp)}</div>
+              </div>
+              <div class="isl-icon" style="background:#e3fcef">🤝</div>
+            </div>
+            <div class="isl-name">Thị Trấn Tương Trợ</div>
+            <div class="isl-desc">Nhập vai xử lý 8 tình huống đời thực: Tatendrang, Die Tafel, giúp đỡ hàng xóm, sơ cứu & CLB tình nguyện!</div>
+          </div>
+          <div class="isl-reward-tag ${gState.stars.rp >= 1 ? 'done' : ''}">
+            ${gState.stars.rp >= 1 ? '✅ Đã mở: Áo Sơ Cứu Erste Hilfe 🩺!' : '🎁 Hoàn thành (1⭐) mở: Áo Sơ Cứu Erste Hilfe 🩺'}
+          </div>
+        </div>
+
+        <!-- Đảo 5: Speed Artikel -->
+        <div class="island-card" style="border-top:8px solid var(--orange)" onclick="confirmEnterIsland('speed', startSpeedArtikel)">
+          <div>
+            <div class="isl-top">
+              <div>
+                <span class="isl-badge" style="background:var(--orange)">ĐẢO 5 • 60 GIÂY</span>
+                <div style="font-size:18px;margin-top:4px">${renderStars(gState.stars.speed)}</div>
+              </div>
+              <div class="isl-icon" style="background:#fff4e6">🎯</div>
+            </div>
+            <div class="isl-name">Xạ Thủ der / das / die</div>
+            <div class="isl-desc">60 giây bắn chuẩn mạo từ danh từ L12 (<i>das Engagement, das Ehrenamt, die Tafel, der Verein...</i>)!</div>
+          </div>
+          <div class="isl-reward-tag ${gState.stars.speed >= 1 ? 'done' : ''}">
+            ${gState.stars.speed >= 1 ? '✅ Đã mở: Khiên Xạ Thủ der/die 🛡️!' : '🎁 Hoàn thành (1⭐) mở: Khiên Xạ Thủ der/die 🛡️'}
+          </div>
+        </div>
+
+        <!-- Đảo 6: AI Speak -->
+        <div class="island-card" style="border-top:8px solid var(--pink)" onclick="confirmEnterIsland('speak', () => startAISpeak('tatendrang'))">
+          <div>
+            <div class="isl-top">
+              <div>
+                <span class="isl-badge" style="background:var(--pink)">ĐẢO 6 • AI SPRECHEN</span>
+                <div style="font-size:18px;margin-top:4px">${renderStars(gState.stars.speak)}</div>
+              </div>
+              <div class="isl-icon" style="background:#fff0f6">🎙️</div>
+            </div>
+            <div class="isl-name">Đảo Nói Với AI (B1)</div>
+            <div class="isl-desc">Nói tiếng Đức trực tiếp bằng micro với Quái vật AI theo 4 tình huống L12 & nhận bảng chấm điểm 100 điểm!</div>
+          </div>
+          <div class="isl-reward-tag ${gState.stars.speak >= 2 ? 'done' : ''}">
+            ${gState.stars.speak >= 2 ? '✅ Đã mở Tai Nghe 🎧 & Micro AI 🎤!' : gState.stars.speak >= 1 ? '🔓 Đạt 2⭐ mở thêm: Micro AI 🎤' : '🎁 1⭐: Tai Nghe 🎧 • 2⭐: Micro AI 🎤'}
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+// ============================================================================
+// 8. MINI-GAME 1: MEMORY MATCH (ĐẢO TÌNH NGUYỆN)
+// ============================================================================
+let memDeck = "d1";
+let memCards = [];
+let memOpen = [];
+let memMoves = 0;
+let memMatched = 0;
+let memLocked = false;
+
+function startMemory(deck = "d1") {
+  memDeck = deck;
+  const pool = L12_VOCAB.filter(v => v.deck === deck).slice(0, 8);
+  const deckCards = [];
+  pool.forEach((v, idx) => {
+    const fullDe = v.art !== "—" ? `${v.art} ${v.word}` : v.word;
+    deckCards.push({ pairId: idx, side: "de", text: fullDe, speak: fullDe, matched: false });
+    deckCards.push({ pairId: idx, side: "vi", text: v.vi, speak: null, matched: false });
+  });
+  memCards = shuffle(deckCards);
+  memOpen = [];
+  memMoves = 0;
+  memMatched = 0;
+  memLocked = false;
+  activeGameFinished = false;
+  renderMemory();
+}
+
+function renderMemory() {
+  document.getElementById("app").innerHTML = `
+    <div class="pop-in">
+      <div class="game-top">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <button class="btn btn-white btn-sm" onclick="requestBackToHub()">🗺️ Bản đồ</button>
+          <span class="fredoka" style="font-size:17px;color:var(--teal-dk)">🧺 Đảo Tình Nguyện – Memory</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap">
+          ${renderExitPill("mem")}
+          <span class="stat-pill pill-xp">Lượt lật: ${memMoves}</span>
+          <span class="stat-pill pill-star">Cặp đúng: ${memMatched}/${memCards.length / 2}</span>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:14px">
+          <button class="btn ${memDeck==='d1'?'btn-teal':'btn-white'} btn-sm" onclick="startMemory('d1')">Bộ 1: Ehrenamt & Verein</button>
+          <button class="btn ${memDeck==='d2'?'btn-teal':'btn-white'} btn-sm" onclick="startMemory('d2')">Bộ 2: Tafel & Hilfe</button>
+          <button class="btn ${memDeck==='d3'?'btn-teal':'btn-white'} btn-sm" onclick="startMemory('d3')">Bộ 3: Động từ & Môi trường</button>
+        </div>
+
+        <div class="mem-grid">
+          ${memCards.map((c, idx) => {
+            const isOpen = c.matched || memOpen.includes(idx);
+            return `
+              <div id="mc-${idx}" class="mem-card ${c.matched ? 'matched' : isOpen ? 'open' : ''}" onclick="flipMem(${idx})">
+                ${isOpen
+                  ? `<div>${c.text}</div>${c.side==='de' ? `<span style="font-size:11px;color:var(--teal-dk);margin-top:4px">🔊 Deutsch</span>` : `<span style="font-size:11px;color:var(--muted);margin-top:4px">🇻🇳 Nghĩa Việt</span>`}`
+                  : `<div style="font-size:26px">🌱</div><div style="font-size:11.5px;opacity:0.85">Lektion 12</div>`
+                }
+              </div>
+            `;
+          }).join("")}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function flipMem(idx) {
+  if (memLocked || memCards[idx].matched || memOpen.includes(idx)) return;
+  playTone("flip");
+  if (memCards[idx].speak) speakDe(memCards[idx].speak);
+  memOpen.push(idx);
+  renderMemory();
+
+  if (memOpen.length === 2) {
+    memMoves++;
+    memLocked = true;
+    const [i1, i2] = memOpen;
+    if (memCards[i1].pairId === memCards[i2].pairId && memCards[i1].side !== memCards[i2].side) {
+      memCards[i1].matched = memCards[i2].matched = true;
+      memMatched++;
+      memOpen = [];
+      memLocked = false;
+      playTone("ok");
+      renderMemory();
+
+      if (memMatched === memCards.length / 2) {
+        activeGameFinished = true;
+        const stars = memMoves <= 13 ? 3 : memMoves <= 19 ? 2 : 1;
+        const coins = 20 + stars * 10;
+        const earnedXP = 40 + stars * 20;
+        rewardPlayer(coins, "mem", stars, earnedXP);
+        playTone("win");
+        spawnConfetti();
+        setTimeout(() => {
+          document.getElementById("app").innerHTML = `
+            <div class="panel pop-in" style="text-align:center;max-width:520px;margin:20px auto;padding:30px">
+              <div style="width:110px;height:110px;margin:0 auto 10px">${getMonsterSVG("happy")}</div>
+              <div style="font-size:28px;margin-bottom:6px">${renderStars(stars)}</div>
+              <h2 style="font-size:24px;color:var(--teal-dk);margin-bottom:8px">Phá đảo Đảo Tình Nguyện!</h2>
+              <p style="color:var(--muted);font-weight:700;margin-bottom:10px">Bạn hoàn thành trong <b>${memMoves} lượt lật</b> → Nhận <b style="color:var(--orange-dk)">+${coins} Xu 🪙</b> & <b>+${earnedXP} XP ⚡</b>!</p>
+              ${renderWinUnlockBox(earnedXP)}
+              <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap">
+                <button class="btn btn-pink" onclick="openShop()">🛍️ Tủ Đồ & Quà</button>
+                <button class="btn btn-teal" onclick="startMemory('${memDeck}')">🔄 Chơi lại bộ này</button>
+                <button class="btn btn-green" onclick="openLeaderboard()">🏆 Bảng xếp hạng</button>
+                <button class="btn btn-white" onclick="showHub()">🗺️ Về Bản đồ</button>
+              </div>
+            </div>
+          `;
+        }, 450);
+      }
+    } else {
+      playTone("err");
+      document.getElementById(`mc-${i1}`)?.classList.add("wrong");
+      document.getElementById(`mc-${i2}`)?.classList.add("wrong");
+      setTimeout(() => {
+        memOpen = [];
+        memLocked = false;
+        renderMemory();
+      }, 750);
+    }
+  }
+}
+
+// ============================================================================
+// 9. MINI-GAME 2: BLITZ-QUIZ (ĐẤU TRƯỜNG QUÁI VẬT)
+// ============================================================================
+let bzQs = [], bzIdx = 0, bzLives = 3, bzScore = 0, bzCombo = 0, bzCorrect = 0;
+let bzTime = 20, bzTimer = null, bzAnswered = false;
+
+function startBlitz() {
+  bzQs = shuffle(BLITZ_QS).slice(0, 12);
+  bzIdx = 0; bzLives = 3; bzScore = 0; bzCombo = 0; bzCorrect = 0;
+  activeGameFinished = false;
+  renderBlitzQ();
+}
+
+function renderBlitzQ() {
+  clearInterval(bzTimer);
+  if (bzLives <= 0 || bzIdx >= bzQs.length) {
+    activeGameFinished = true;
+    const stars = (bzLives === 3 && bzCorrect >= 10) ? 3 : bzCorrect >= 7 ? 2 : 1;
+    const coins = Math.max(15, Math.round(bzScore / 6));
+    const earnedXP = Math.max(20, bzScore);
+    rewardPlayer(coins, "blitz", stars, earnedXP);
+    playTone("win");
+    spawnConfetti();
+    document.getElementById("app").innerHTML = `
+      <div class="panel pop-in" style="text-align:center;max-width:520px;margin:20px auto;padding:30px">
+        <div style="width:110px;height:110px;margin:0 auto 10px">${getMonsterSVG(bzLives > 0 ? "happy" : "sad")}</div>
+        <div style="font-size:28px;margin-bottom:6px">${renderStars(stars)}</div>
+        <h2 style="font-size:24px;color:var(--teal-dk);margin-bottom:8px">${bzLives > 0 ? 'Chiến thắng Đấu Trường!' : 'Hết tim mất rồi!'}</h2>
+        <p style="color:var(--muted);font-weight:700;margin-bottom:10px">Trả lời đúng <b>${bzCorrect}/${bzQs.length}</b> câu • Điểm: <b>${bzScore}</b> → Nhận <b style="color:var(--orange-dk)">+${coins} Xu 🪙</b> & <b>+${earnedXP} XP ⚡</b>!</p>
+        ${renderWinUnlockBox(earnedXP)}
+        <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap">
+          <button class="btn btn-pink" onclick="openShop()">🛍️ Tủ Đồ & Quà</button>
+          <button class="btn btn-blue" onclick="startBlitz()">⚡ Đấu lại</button>
+          <button class="btn btn-green" onclick="openLeaderboard()">🏆 Bảng xếp hạng</button>
+          <button class="btn btn-white" onclick="showHub()">🗺️ Bản đồ</button>
+        </div>
+      </div>
+    `;
+    return;
+  }
+
+  bzAnswered = false;
+  bzTime = 20;
+  const q = bzQs[bzIdx];
+
+  document.getElementById("app").innerHTML = `
+    <div class="pop-in">
+      <div class="game-top">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <button class="btn btn-white btn-sm" onclick="requestBackToHub()">🗺️ Bản đồ</button>
+          <span class="fredoka" style="font-size:17px;color:var(--blue-dk)">⚡ Đấu Trường Quái Vật (${bzIdx + 1}/${bzQs.length})</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap">
+          ${renderExitPill("blitz")}
+          <span class="stat-pill" style="background:#ffe4e6;color:#be123c">${"❤️".repeat(bzLives)}${"🤍".repeat(3 - bzLives)}</span>
+          <span class="stat-pill pill-coin">🔥 Combo x${Math.max(1, bzCombo)}</span>
+          <span class="stat-pill pill-xp">Điểm: ${bzScore}</span>
+        </div>
+      </div>
+
+      <div class="panel" style="max-width:760px;margin:0 auto">
+        <div class="t-track"><div id="bz-bar" class="t-fill" style="width:100%"></div></div>
+        <div style="display:flex;align-items:center;gap:14px;margin-bottom:10px">
+          <div id="bz-mascot" style="width:76px;height:76px;flex-shrink:0">${getMonsterSVG("idle")}</div>
+          <div style="font-size:18px;font-weight:800;line-height:1.45">${q.q}</div>
+        </div>
+        <div class="opt-grid">
+          ${q.opts.map((o, i) => `
+            <button id="bz-opt-${i}" class="opt-btn" onclick="pickBlitz(${i})">
+              <span style="color:var(--teal-dk);margin-right:6px">${String.fromCharCode(65 + i)}.</span>${o}
+            </button>
+          `).join("")}
+        </div>
+        <div id="bz-fb" style="margin-top:14px"></div>
+      </div>
+    </div>
+  `;
+
+  bzTimer = setInterval(() => {
+    bzTime -= 0.2;
+    const bar = document.getElementById("bz-bar");
+    if (bar) bar.style.width = Math.max(0, (bzTime / 20) * 100) + "%";
+    if (bzTime <= 0) {
+      clearInterval(bzTimer);
+      pickBlitz(-1);
+    }
+  }, 200);
+}
+
+function pickBlitz(choice) {
+  if (bzAnswered) return;
+  bzAnswered = true;
+  clearInterval(bzTimer);
+  const q = bzQs[bzIdx];
+  const ok = choice === q.ans;
+
+  document.querySelectorAll(".opt-btn").forEach((b, i) => {
+    b.disabled = true;
+    if (i === q.ans) b.classList.add("ok");
+    else if (i === choice) b.classList.add("err");
+  });
+
+  const mEl = document.getElementById("bz-mascot");
+  if (ok) {
+    bzCorrect++; bzCombo++;
+    const pts = 15 + bzCombo * 5;
+    bzScore += pts;
+    playTone("ok");
+    if (mEl) mEl.innerHTML = getMonsterSVG("happy");
+    document.getElementById("bz-fb").innerHTML = `
+      <div style="background:#e3fcef;border:2.5px solid #8ee5b3;border-radius:16px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+        <div style="font-size:14px;font-weight:800;color:#065f46">✅ Chính xác (+${pts} điểm)! ${q.exp}</div>
+        <button class="btn btn-teal btn-sm" onclick="bzIdx++;renderBlitzQ()">Câu tiếp →</button>
+      </div>
+    `;
+  } else {
+    bzLives--; bzCombo = 0;
+    playTone("err");
+    if (mEl) mEl.innerHTML = getMonsterSVG("sad");
+    document.getElementById("bz-fb").innerHTML = `
+      <div style="background:#ffe4e6;border:2.5px solid #fda4af;border-radius:16px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+        <div style="font-size:14px;font-weight:800;color:#be123c">${choice===-1?'⏰ Hết giờ!':'❌ Chưa đúng!'} Đáp án: <b>${q.opts[q.ans]}</b>. ${q.exp}</div>
+        <button class="btn btn-blue btn-sm" onclick="bzIdx++;renderBlitzQ()">Tiếp tục →</button>
+      </div>
+    `;
+  }
+}
+
+// ============================================================================
+// 10. MINI-GAME 3: SATZ-BAUMEISTER (XƯỞNG GHÉP CÂU B1 — SHUFFLED!)
+// ============================================================================
+let sbList = [], sbIdx = 0, sbPicked = [], sbOrder = [], sbCorrect = 0;
+
+function startSatzbau() {
+  sbList = shuffle(SB_SENTENCES);
+  sbIdx = 0; sbCorrect = 0;
+  activeGameFinished = false;
+  prepSatzbauItem();
+}
+
+function prepSatzbauItem() {
+  if (sbIdx >= sbList.length) {
+    activeGameFinished = true;
+    const stars = sbCorrect >= 9 ? 3 : sbCorrect >= 6 ? 2 : 1;
+    const coins = 20 + sbCorrect * 4;
+    const earnedXP = sbCorrect * 15;
+    rewardPlayer(coins, "sb", stars, earnedXP);
+    playTone("win"); spawnConfetti();
+    document.getElementById("app").innerHTML = `
+      <div class="panel pop-in" style="text-align:center;max-width:520px;margin:20px auto;padding:30px">
+        <div style="width:110px;height:110px;margin:0 auto 10px">${getMonsterSVG("happy")}</div>
+        <div style="font-size:28px;margin-bottom:6px">${renderStars(stars)}</div>
+        <h2 style="font-size:24px;color:var(--purple-dk);margin-bottom:8px">Hoàn thành Xưởng Ghép Câu!</h2>
+        <p style="color:var(--muted);font-weight:700;margin-bottom:10px">Bạn ghép đúng <b>${sbCorrect}/${sbList.length}</b> câu B1 → Nhận <b style="color:var(--orange-dk)">+${coins} Xu 🪙</b> & <b>+${earnedXP} XP ⚡</b>!</p>
+        ${renderWinUnlockBox(earnedXP)}
+        <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap">
+          <button class="btn btn-pink" onclick="openShop()">🛍️ Tủ Đồ & Quà</button>
+          <button class="btn btn-purple" onclick="startSatzbau()">🧩 Ghép lại</button>
+          <button class="btn btn-green" onclick="openLeaderboard()">🏆 Bảng xếp hạng</button>
+          <button class="btn btn-white" onclick="showHub()">🗺️ Bản đồ</button>
+        </div>
+      </div>
+    `;
+    return;
+  }
+  sbPicked = [];
+  sbOrder = getShuffledOrder(sbList[sbIdx].words.length);
+  renderSatzbau();
+}
+
+function renderSatzbau() {
+  const cur = sbList[sbIdx];
+  document.getElementById("app").innerHTML = `
+    <div class="pop-in">
+      <div class="game-top">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <button class="btn btn-white btn-sm" onclick="requestBackToHub()">🗺️ Bản đồ</button>
+          <span class="fredoka" style="font-size:17px;color:var(--purple-dk)">🧩 Xưởng Ghép Câu B1 (${sbIdx + 1}/${sbList.length})</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap">
+          ${renderExitPill("sb")}
+          <span class="stat-pill pill-star">Đúng: ${sbCorrect}</span>
+        </div>
+      </div>
+
+      <div class="panel" style="max-width:760px;margin:0 auto">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+          <div style="font-weight:800;font-size:15.5px;color:var(--purple-dk)">Bấm vào từng mảnh từ để ghép thành câu Lektion 12 hoàn chỉnh:</div>
+          <button class="spk" title="Nghe gợi ý đọc cả câu" onclick="speakDe(sbList[sbIdx].ans)">🔊</button>
+        </div>
+
+        <div class="sb-zone">
+          ${sbPicked.length === 0
+            ? `<span style="color:var(--muted);font-weight:700;font-size:14px">Bấm các từ bên dưới để đặt vào đây...</span>`
+            : sbPicked.map((wi, pos) => `<button class="w-chip picked" onclick="sbPicked.splice(${pos},1);renderSatzbau()">${cur.words[wi]}</button>`).join("")
+          }
+        </div>
+
+        <div class="sb-pool">
+          ${sbOrder.map(wi => `
+            <button class="w-chip" ${sbPicked.includes(wi)?'disabled':''} onclick="playTone('flip');sbPicked.push(${wi});renderSatzbau()">${cur.words[wi]}</button>
+          `).join("")}
+        </div>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn btn-purple" onclick="checkSatzbau()">✓ Kiểm tra câu</button>
+          <button class="btn btn-white btn-sm" onclick="sbPicked.pop();renderSatzbau()">↩ Hoàn tác</button>
+          <button class="btn btn-white btn-sm" onclick="sbPicked=[];sbOrder=getShuffledOrder(sbList[sbIdx].words.length);renderSatzbau()">🔄 Xáo lại</button>
+        </div>
+        <div id="sb-fb" style="margin-top:14px"></div>
+      </div>
+    </div>
+  `;
+}
+
+function checkSatzbau() {
+  const cur = sbList[sbIdx];
+  const built = sbPicked.map(i => cur.words[i]).join(" ");
+  const fb = document.getElementById("sb-fb");
+  if (built === cur.ans) {
+    sbCorrect++;
+    playTone("ok");
+    speakDe(cur.ans);
+    fb.innerHTML = `
+      <div style="background:#e3fcef;border:2.5px solid #8ee5b3;border-radius:16px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+        <div style="font-weight:800;color:#065f46">✅ Tuyệt đỉnh! "${cur.ans}"</div>
+        <button class="btn btn-teal btn-sm" onclick="sbIdx++;prepSatzbauItem()">Câu tiếp →</button>
+      </div>
+    `;
+  } else {
+    playTone("err");
+    fb.innerHTML = `
+      <div style="background:#ffe4e6;border:2.5px solid #fda4af;border-radius:16px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+        <div style="font-weight:800;color:#be123c">❌ Chưa đúng! Gợi ý đáp án: <i>${cur.ans}</i></div>
+        <button class="btn btn-blue btn-sm" onclick="sbIdx++;prepSatzbauItem()">Bỏ qua →</button>
+      </div>
+    `;
+  }
+}
+
+// ============================================================================
+// 11. MINI-GAME 4: ROLEPLAY SIMULATOR (THỊ TRẤN TƯƠNG TRỢ)
+// ============================================================================
+let rpList = [], rpIdx = 0, rpScore = 0, rpDone = false;
+
+function startRoleplay() {
+  rpList = shuffle(ROLEPLAY_SCENES);
+  rpIdx = 0; rpScore = 0;
+  activeGameFinished = false;
+  renderRoleplay();
+}
+
+function renderRoleplay() {
+  if (rpIdx >= rpList.length) {
+    activeGameFinished = true;
+    const stars = rpScore >= 7 ? 3 : rpScore >= 5 ? 2 : 1;
+    const coins = 20 + rpScore * 5;
+    const earnedXP = rpScore * 18;
+    rewardPlayer(coins, "rp", stars, earnedXP);
+    playTone("win"); spawnConfetti();
+    document.getElementById("app").innerHTML = `
+      <div class="panel pop-in" style="text-align:center;max-width:520px;margin:20px auto;padding:30px">
+        <div style="width:110px;height:110px;margin:0 auto 10px">${getMonsterSVG("happy", "teal", "crown", "medic")}</div>
+        <div style="font-size:28px;margin-bottom:6px">${renderStars(stars)}</div>
+        <h2 style="font-size:24px;color:var(--teal-dk);margin-bottom:8px">Đại sứ Tương Trợ B1!</h2>
+        <p style="color:var(--muted);font-weight:700;margin-bottom:10px">Bạn xử lý khéo léo <b>${rpScore}/${rpList.length}</b> tình huống → Nhận <b style="color:var(--orange-dk)">+${coins} Xu 🪙</b> & <b>+${earnedXP} XP ⚡</b>!</p>
+        ${renderWinUnlockBox(earnedXP)}
+        <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap">
+          <button class="btn btn-pink" onclick="openShop()">🛍️ Tủ Đồ & Quà</button>
+          <button class="btn btn-green" onclick="startRoleplay()">🏘️ Chơi lại</button>
+          <button class="btn btn-blue" onclick="openLeaderboard()">🏆 Bảng xếp hạng</button>
+          <button class="btn btn-white" onclick="showHub()">🗺️ Bản đồ</button>
+        </div>
+      </div>
+    `;
+    return;
+  }
+
+  rpDone = false;
+  const sc = rpList[rpIdx];
+  const opts = shuffle(sc.opts);
+  window._rpCurOpts = opts;
+
+  document.getElementById("app").innerHTML = `
+    <div class="pop-in">
+      <div class="game-top">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <button class="btn btn-white btn-sm" onclick="requestBackToHub()">🗺️ Bản đồ</button>
+          <span class="fredoka" style="font-size:17px;color:var(--green-dk)">🤝 Thị Trấn Tương Trợ (${rpIdx + 1}/${rpList.length})</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap">
+          ${renderExitPill("rp")}
+          <span class="stat-pill pill-star">Khéo léo: ${rpScore}</span>
+        </div>
+      </div>
+
+      <div class="panel" style="max-width:760px;margin:0 auto">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">
+          <div style="font-size:44px">${sc.icon}</div>
+          <div>
+            <span class="isl-badge" style="background:var(--green)">${sc.tag}</span>
+            <h3 style="font-size:18px;margin-top:4px;line-height:1.45">${sc.title}</h3>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:10px">
+          ${opts.map((o, i) => `
+            <button id="rp-o-${i}" class="opt-btn" onclick="pickRoleplay(${i})">
+              <strong style="color:var(--teal-dk);margin-right:6px">${String.fromCharCode(65 + i)}.</strong> ${o.txt}
+            </button>
+          `).join("")}
+        </div>
+        <div id="rp-fb" style="margin-top:14px"></div>
+      </div>
+    </div>
+  `;
+}
+
+function pickRoleplay(i) {
+  if (rpDone) return;
+  rpDone = true;
+  const opts = window._rpCurOpts;
+  const chosen = opts[i];
+  opts.forEach((o, idx) => {
+    const b = document.getElementById(`rp-o-${idx}`);
+    if (b) {
+      b.disabled = true;
+      if (o.ok) b.classList.add("ok");
+      else if (idx === i) b.classList.add("err");
+    }
+  });
+  if (chosen.ok) { rpScore++; playTone("ok"); speakDe(chosen.txt); }
+  else playTone("err");
+
+  document.getElementById("rp-fb").innerHTML = `
+    <div style="background:${chosen.ok?'#e3fcef':'#ffe4e6'};border:2.5px solid ${chosen.ok?'#8ee5b3':'#fda4af'};border-radius:16px;padding:12px 15px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+      <div style="font-weight:800;color:${chosen.ok?'#065f46':'#be123c'}">${chosen.ok ? '✅' : '❌'} ${chosen.fb}</div>
+      <button class="btn btn-teal btn-sm" onclick="rpIdx++;renderRoleplay()">Tình huống tiếp →</button>
+    </div>
+  `;
+}
+
+// ============================================================================
+// 12. MINI-GAME 5: SPEED ARTIKEL (60 GIÂY XẠ THỦ DER/DAS/DIE)
+// ============================================================================
+let spScore = 0, spStreak = 0, spTime = 60, spTimer = null, spItem = null;
+const SP_NOUNS = L12_VOCAB.filter(v => v.art === "der" || v.art === "das" || v.art === "die");
+
+function startSpeedArtikel() {
+  clearInterval(spTimer);
+  spScore = 0; spStreak = 0; spTime = 60;
+  activeGameFinished = false;
+  nextSpeedItem();
+  spTimer = setInterval(() => {
+    spTime--;
+    const tEl = document.getElementById("sp-timer");
+    if (tEl) tEl.textContent = spTime + "s";
+    const bar = document.getElementById("sp-bar");
+    if (bar) bar.style.width = Math.max(0, (spTime / 60) * 100) + "%";
+    if (spTime <= 0) {
+      clearInterval(spTimer);
+      activeGameFinished = true;
+      const stars = spScore >= 180 ? 3 : spScore >= 100 ? 2 : 1;
+      const coins = Math.max(15, Math.round(spScore / 5));
+      const earnedXP = Math.max(20, spScore);
+      rewardPlayer(coins, "speed", stars, earnedXP);
+      playTone("win"); spawnConfetti();
+      document.getElementById("app").innerHTML = `
+        <div class="panel pop-in" style="text-align:center;max-width:520px;margin:20px auto;padding:30px">
+          <div style="width:110px;height:110px;margin:0 auto 10px">${getMonsterSVG("happy")}</div>
+          <div style="font-size:28px;margin-bottom:6px">${renderStars(stars)}</div>
+          <h2 style="font-size:24px;color:var(--teal-dk);margin-bottom:8px">Hết giờ 60 giây!</h2>
+          <p style="color:var(--muted);font-weight:700;margin-bottom:10px">Điểm xạ thủ: <b>${spScore}</b> → Nhận <b style="color:var(--orange-dk)">+${coins} Xu 🪙</b> & <b>+${earnedXP} XP ⚡</b>!</p>
+          ${renderWinUnlockBox(earnedXP)}
+          <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap">
+            <button class="btn btn-pink" onclick="openShop()">🛍️ Tủ Đồ & Quà</button>
+            <button class="btn btn-orange" onclick="startSpeedArtikel()">🎯 Bắn lại 60s</button>
+            <button class="btn btn-green" onclick="openLeaderboard()">🏆 Bảng xếp hạng</button>
+            <button class="btn btn-white" onclick="showHub()">🗺️ Bản đồ</button>
+          </div>
+        </div>
+      `;
+    }
+  }, 1000);
+}
+
+function nextSpeedItem() {
+  spItem = SP_NOUNS[Math.floor(Math.random() * SP_NOUNS.length)];
+  renderSpeedUI("");
+}
+
+function renderSpeedUI(fbHtml = "") {
+  document.getElementById("app").innerHTML = `
+    <div class="pop-in">
+      <div class="game-top">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <button class="btn btn-white btn-sm" onclick="requestBackToHub()">🗺️ Bản đồ</button>
+          <span class="fredoka" style="font-size:17px;color:var(--orange-dk)">🎯 Xạ Thủ der / das / die</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap">
+          ${renderExitPill("speed")}
+          <span class="stat-pill pill-coin">⏱️ <span id="sp-timer">${spTime}s</span></span>
+          <span class="stat-pill pill-xp">🔥 Streak: ${spStreak}</span>
+          <span class="stat-pill pill-star">Điểm: ${spScore}</span>
+        </div>
+      </div>
+
+      <div class="panel" style="max-width:540px;margin:0 auto;text-align:center;padding:28px 20px">
+        <div class="t-track"><div id="sp-bar" class="t-fill" style="width:${(spTime/60)*100}%"></div></div>
+        <div style="display:flex;align-items:center;justify-content:center;gap:10px;margin:14px 0 4px">
+          <div class="fredoka" style="font-size:32px;color:var(--ink)">${spItem.word}</div>
+          <button class="spk" title="Nghe phát âm" onclick="speakDe('${spItem.word}')">🔊</button>
+        </div>
+        <div style="font-size:15px;color:var(--muted);font-weight:700;margin-bottom:22px">(${spItem.vi})</div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px">
+          <button class="btn btn-blue" style="font-size:21px;padding:15px" onclick="shootArt('der')">der</button>
+          <button class="btn btn-green" style="font-size:21px;padding:15px" onclick="shootArt('das')">das</button>
+          <button class="btn btn-red" style="font-size:21px;padding:15px" onclick="shootArt('die')">die</button>
+        </div>
+        <div style="min-height:30px;margin-top:16px;font-weight:800;font-size:15px">${fbHtml}</div>
+      </div>
+    </div>
+  `;
+}
+
+function shootArt(choice) {
+  if (choice === spItem.art) {
+    spStreak++;
+    const gain = 10 + Math.min(spStreak * 2, 14);
+    spScore += gain;
+    playTone("ok");
+    speakDe(`${spItem.art} ${spItem.word}`);
+    spItem = SP_NOUNS[Math.floor(Math.random() * SP_NOUNS.length)];
+    renderSpeedUI(`<span style="color:var(--green-dk)">✅ Tuyệt vời! +${gain} điểm!</span>`);
+  } else {
+    spStreak = 0;
+    playTone("err");
+    const rightTxt = `${spItem.art} ${spItem.word}`;
+    spItem = SP_NOUNS[Math.floor(Math.random() * SP_NOUNS.length)];
+    renderSpeedUI(`<span style="color:var(--red-dk)">❌ Đáp án trước đó là: <b>${rightTxt}</b></span>`);
+  }
+}
+
+// ============================================================================
+// 13. MINI-GAME 6: AI SPEAKING & B1 GRADING (GEMINI API + MICROPHONE)
+// ============================================================================
+let spkScen = SPEAK_SCENARIOS[0];
+let spkMsgs = [];
+let spkBusy = false;
+let spkReport = null;
+let spkRec = null;
+let spkRecording = false;
+let spkDraft = "";
+
+async function callGeminiJSON(systemPrompt, userPrompt, schema) {
+  const apiKey = "";
+  const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+  const payload = {
+    contents: [{ parts: [{ text: userPrompt }] }],
+    systemInstruction: { parts: [{ text: systemPrompt }] },
+    generationConfig: { responseMimeType: "application/json", responseSchema: schema }
+  };
+
+  let lastErr = null;
+  for (let attempt = 0; attempt < 5; attempt++) {
+    try {
+      const resp = await fetch(apiUrl, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      if (!resp.ok) throw new Error("HTTP " + resp.status);
+      const data = await resp.json();
+      const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+      if (!raw) throw new Error("Empty response");
+      return JSON.parse(raw);
+    } catch (e) {
+      lastErr = e;
+      await new Promise(r => setTimeout(r, Math.pow(2, attempt) * 1000));
+    }
+  }
+  throw lastErr;
+}
+
+function startAISpeak(scenId = "tatendrang") {
+  spkScen = SPEAK_SCENARIOS.find(s => s.id === scenId) || SPEAK_SCENARIOS[0];
+  spkMsgs = [{ role: "ai", text: spkScen.opening, tipVi: null }];
+  spkBusy = false;
+  spkReport = null;
+  spkDraft = "";
+  activeGameFinished = false;
+  renderSpeakUI();
+  speakDe(spkScen.opening);
+}
+
+function renderSpeakUI() {
+  if (spkReport) {
+    document.getElementById("app").innerHTML = `
+      <div class="game-top">
+        <button class="btn btn-white btn-sm" onclick="showHub()">🗺️ Bản đồ</button>
+        <span class="fredoka" style="font-size:17px;color:var(--pink-dk)">🎙️ Bảng Điểm Nói B1 – Lektion 12</span>
+        ${renderExitPill("speak")}
+      </div>
+      ${renderSpeakReportHTML()}
+    `;
+    return;
+  }
+
+  const userTurns = spkMsgs.filter(m => m.role === "user").length;
+  document.getElementById("app").innerHTML = `
+    <div class="pop-in">
+      <div class="game-top">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <button class="btn btn-white btn-sm" onclick="requestBackToHub()">🗺️ Bản đồ</button>
+          <span class="fredoka" style="font-size:17px;color:var(--pink-dk)">🎙️ Đảo Nói Với AI (Sprechen B1)</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap">
+          ${renderExitPill("speak")}
+          <span class="stat-pill pill-xp">Lượt nói: ${userTurns}</span>
+          <button class="btn btn-green btn-sm" ${userTurns < 2 || spkBusy ? 'disabled' : ''} onclick="gradeSpeakSession()">📊 Kết thúc & Chấm điểm</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px">
+          ${SPEAK_SCENARIOS.map(s => `
+            <button class="btn ${spkScen.id===s.id?'btn-pink':'btn-white'} btn-sm" onclick="startAISpeak('${s.id}')">${s.icon} ${s.title}</button>
+          `).join("")}
+        </div>
+        <div style="font-size:13.5px;color:var(--muted);font-weight:700;margin-bottom:10px">
+          <b>Vai AI:</b> ${spkScen.role} • ${spkScen.desc}
+        </div>
+
+        <div id="spk-chat" class="chat-box">
+          ${spkMsgs.map((m, idx) => `
+            <div class="msg-row ${m.role}">
+              ${m.role === 'ai' ? `<div style="width:42px;height:42px;flex-shrink:0">${getMonsterSVG("idle", "teal", "headset").replace('anim-idle','')}</div>` : ''}
+              <div class="bubble ${m.role}">
+                <div>${m.text}</div>
+                ${m.role === 'ai' ? `<button class="spk" style="width:26px;height:26px;font-size:12px;margin-top:6px" onclick="speakDe(spkMsgs[${idx}].text)">🔊</button>` : ''}
+                ${m.tipVi ? `<div style="font-size:12px;margin-top:6px;padding-top:6px;border-top:1.5px dashed #99f6e4;color:var(--teal-dk)">💡 ${m.tipVi}</div>` : ''}
+              </div>
+            </div>
+          `).join("")}
+          ${spkBusy ? `<div style="font-size:13px;color:var(--teal-dk);font-weight:800">🤖 Quái vật AI đang lắng nghe & phản hồi...</div>` : ''}
+        </div>
+
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">
+          <span style="font-size:12px;font-weight:800;color:var(--muted);align-self:center">Gợi ý nhanh:</span>
+          ${spkScen.hints.map((h, hi) => `
+            <button class="rf-btn" onclick="useSpeakHint(${hi})">💬 ${h}</button>
+          `).join("")}
+        </div>
+
+        <div style="display:flex;gap:10px;align-items:center">
+          <button id="mic-btn" class="mic-btn ${spkRecording?'recording':''}" title="Bấm để nói tiếng Đức" onclick="toggleMic()">${spkRecording ? '⏹️' : '🎙️'}</button>
+          <input id="spk-inp" class="text-inp" value="${spkDraft.replace(/"/g,'&quot;')}" oninput="spkDraft=this.value" placeholder="Bấm Micro để nói tiếng Đức hoặc gõ câu trả lời tại đây..." onkeydown="if(event.key==='Enter') sendSpeakTurn()" />
+          <button class="btn btn-teal" ${spkBusy?'disabled':''} onclick="sendSpeakTurn()">Gửi ➤</button>
+        </div>
+        <div style="font-size:12px;color:var(--muted);font-weight:700;margin-top:6px">
+          💡 Hãy nói ít nhất <b>2 lượt</b> tiếng Đức rồi bấm <b>📊 Kết thúc & Chấm điểm</b> để nhận điểm B1, Sao ⭐ & Xu 🪙!
+        </div>
+      </div>
+    </div>
+  `;
+  const box = document.getElementById("spk-chat");
+  if (box) box.scrollTop = box.scrollHeight;
+}
+
+function useSpeakHint(idx) {
+  spkDraft = spkScen.hints[idx];
+  const inp = document.getElementById("spk-inp");
+  if (inp) { inp.value = spkDraft; inp.focus(); }
+}
+
+function toggleMic() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) { showToast("Trình duyệt chưa hỗ trợ Micro, bạn có thể gõ câu trả lời trực tiếp!"); return; }
+  if (spkRecording && spkRec) { spkRec.stop(); spkRecording = false; renderSpeakUI(); return; }
+  spkRec = new SR();
+  spkRec.lang = "de-DE";
+  spkRec.interimResults = false;
+  spkRec.onstart = () => { spkRecording = true; renderSpeakUI(); showToast("🎙️ Đang nghe tiếng Đức... hãy nói đi nào!"); };
+  spkRec.onresult = (e) => {
+    const text = e.results[0][0].transcript;
+    spkDraft = text;
+    spkRecording = false;
+    renderSpeakUI();
+    showToast("Đã nhận giọng nói! Bấm Gửi hoặc chỉnh nhẹ nếu cần.");
+  };
+  spkRec.onerror = () => { spkRecording = false; renderSpeakUI(); showToast("Chưa nghe rõ, bạn thử nói lại hoặc gõ nhé!"); };
+  spkRec.onend = () => { spkRecording = false; renderSpeakUI(); };
+  spkRec.start();
+}
+
+async function sendSpeakTurn() {
+  const txt = (document.getElementById("spk-inp")?.value || spkDraft).trim();
+  if (!txt || spkBusy) return;
+  spkMsgs.push({ role: "user", text: txt });
+  spkDraft = "";
+  spkBusy = true;
+  renderSpeakUI();
+
+  const historyTxt = spkMsgs.map(m => `${m.role === 'ai' ? 'AI' : 'Student'}: ${m.text}`).join("\n");
+  const systemPrompt = `You are a friendly German roleplay partner (${spkScen.role}) for a B1 German learner practicing Lektion 12 (Soziales Engagement: seit/seitdem, bis, indem, ohne...zu, ohne dass, außer). Respond naturally in German (2-3 sentences, B1 level) to keep the conversation going, and give a short, encouraging feedback tip in Vietnamese about the student's last German sentence.`;
+  const schema = {
+    type: "OBJECT",
+    properties: {
+      replyDe: { type: "STRING" },
+      tipVi: { type: "STRING" }
+    },
+    required: ["replyDe", "tipVi"]
+  };
+
+  try {
+    const res = await callGeminiJSON(systemPrompt, historyTxt, schema);
+    spkMsgs.push({ role: "ai", text: res.replyDe, tipVi: res.tipVi });
+    spkBusy = false;
+    playTone("ok");
+    renderSpeakUI();
+    speakDe(res.replyDe);
+  } catch (e) {
+    spkBusy = false;
+    spkMsgs.push({
+      role: "ai",
+      text: "Das klingt super! Können Sie noch etwas mehr darüber erzählen, wie Sie sich engagieren möchten?",
+      tipVi: "Kết nối AI tạm gián đoạn – bạn có thể nói tiếp thêm 1 câu hoặc bấm Chấm điểm nhé!"
+    });
+    renderSpeakUI();
+  }
+}
+
+async function gradeSpeakSession() {
+  if (spkBusy) return;
+  spkBusy = true;
+  renderSpeakUI();
+
+  const convoLog = spkMsgs.map(m => `${m.role === 'ai' ? 'AI' : 'Student'}: ${m.text}`).join("\n");
+  const systemPrompt = `You are a certified Goethe-Zertifikat B1 German examiner grading a student's Lektion 12 (Soziales Engagement) speaking roleplay. Grade fairly out of 100 (4 criteria x 25 points: grammar focusing on seit/bis/indem/ohne...zu/ohne dass/außer, vocabulary, taskCompletion, fluency). Provide summaryVi, strengthsVi, improvementsVi in Vietnamese, and up to 3 betterSentences showing original, improved German, and noteVi.`;
+  const schema = {
+    type: "OBJECT",
+    properties: {
+      totalScore: { type: "INTEGER" },
+      grammar: { type: "INTEGER" },
+      vocabulary: { type: "INTEGER" },
+      taskCompletion: { type: "INTEGER" },
+      fluency: { type: "INTEGER" },
+      summaryVi: { type: "STRING" },
+      strengthsVi: { type: "STRING" },
+      improvementsVi: { type: "STRING" },
+      betterSentences: {
+        type: "ARRAY",
+        items: {
+          type: "OBJECT",
+          properties: {
+            original: { type: "STRING" },
+            improved: { type: "STRING" },
+            noteVi: { type: "STRING" }
+          }
+        }
+      }
+    },
+    required: ["totalScore", "grammar", "vocabulary", "taskCompletion", "fluency", "summaryVi", "strengthsVi", "improvementsVi"]
+  };
+
+  try {
+    const rep = await callGeminiJSON(systemPrompt, `Full transcript to grade:\n${convoLog}`, schema);
+    const total = Math.max(0, Math.min(100, rep.totalScore ?? (rep.grammar + rep.vocabulary + rep.taskCompletion + rep.fluency)));
+    const stars = total >= 80 ? 3 : total >= 60 ? 2 : 1;
+    const coins = Math.max(15, Math.round(total * 0.6));
+
+    activeGameFinished = true;
+    rewardPlayer(coins, "speak", stars, total);
+    spkReport = { ...rep, totalScore: total, stars, coins };
+    spkBusy = false;
+    playTone("win");
+    spawnConfetti();
+    renderSpeakUI();
+  } catch (err) {
+    spkBusy = false;
+    renderSpeakUI();
+    showToast("Chưa thể chấm điểm lúc này, bạn thử bấm lại nhé!");
+  }
+}
+
+function renderSpeakReportHTML() {
+  const r = spkReport;
+  const grade = r.totalScore >= 90 ? "Sehr gut (Xuất sắc B1!)" : r.totalScore >= 80 ? "Gut (Giỏi!)" : r.totalScore >= 65 ? "Befriedigend (Khá)" : "Weiter üben (Cố gắng thêm nhé!)";
+  const crits = [
+    { lbl: "📐 Ngữ pháp B1 (seit/bis/indem/ohne/außer)", val: r.grammar ?? 0, color: "#7c4dff" },
+    { lbl: "📚 Từ vựng & Redemittel L12", val: r.vocabulary ?? 0, color: "#0ea5a4" },
+    { lbl: "🎯 Hoàn thành tình huống", val: r.taskCompletion ?? 0, color: "#2ecc71" },
+    { lbl: "🗣️ Độ trôi chảy & tự nhiên", val: r.fluency ?? 0, color: "#ff9800" }
+  ];
+
+  return `
+    <div class="panel pop-in" style="text-align:center">
+      <div style="width:110px;height:110px;margin:0 auto 6px">${getMonsterSVG(r.totalScore >= 60 ? "happy" : "idle")}</div>
+      <div style="font-size:28px;margin-bottom:4px">${renderStars(r.stars)}</div>
+      <div style="font-size:13.5px;font-weight:900;color:var(--green-dk);text-transform:uppercase">${grade}</div>
+      <div style="font-family:'Fredoka',sans-serif;font-size:48px;color:var(--teal-dk);line-height:1.1;margin:4px 0">${r.totalScore}<span style="font-size:22px;color:var(--muted)">/100</span></div>
+      <p style="font-size:14.5px;font-weight:700;color:var(--ink);margin-bottom:14px">${r.summaryVi}</p>
+      <div class="stat-pill pill-coin" style="font-size:15px;margin-bottom:10px">🎉 Thưởng: +${r.coins} Xu 🪙 • +${r.totalScore} XP ⚡</div>
+      <div style="max-width:560px;margin:0 auto">${renderWinUnlockBox(r.totalScore)}</div>
+
+      <div style="max-width:560px;margin:0 auto 18px;background:#f8fbff;border:3px solid #d6e6fa;border-radius:20px;padding:16px">
+        ${crits.map(c => {
+          const pct = Math.min(100, Math.round((c.val / 25) * 100));
+          return `
+            <div class="crit-bar-wrap">
+              <div class="crit-head"><span>${c.lbl}</span><span style="color:${c.color}">${c.val}/25</span></div>
+              <div class="crit-track"><div class="crit-fill" style="width:${pct}%;background:${c.color}"></div></div>
+            </div>
+          `;
+        }).join("")}
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;text-align:left;margin-bottom:16px">
+        <div style="background:#e3fcef;border:2.5px solid #8ee5b3;border-radius:18px;padding:13px 15px">
+          <div style="font-weight:900;color:#126b39;margin-bottom:4px">💪 Điểm mạnh</div>
+          <div style="font-size:13.5px;font-weight:700;color:var(--ink)">${r.strengthsVi}</div>
+        </div>
+        <div style="background:#fff4e0;border:2.5px solid #ffd43b;border-radius:18px;padding:13px 15px">
+          <div style="font-weight:900;color:#9a5200;margin-bottom:4px">🚀 Cần cải thiện</div>
+          <div style="font-size:13.5px;font-weight:700;color:var(--ink)">${r.improvementsVi}</div>
+        </div>
+      </div>
+
+      ${r.betterSentences && r.betterSentences.length ? `
+        <div style="text-align:left;background:#f0fdfa;border:2.5px solid #99f6e4;border-radius:18px;padding:14px 16px;margin-bottom:18px">
+          <div style="font-family:'Fredoka',sans-serif;font-size:16px;color:var(--teal-dk);margin-bottom:8px">✨ Gợi ý nâng cấp câu nói chuẩn B1:</div>
+          ${r.betterSentences.map((s, si) => `
+            <div style="background:#fff;border:2px solid #ccfbf1;border-radius:14px;padding:10px 12px;margin-bottom:8px;font-size:13.5px">
+              <div style="color:var(--muted);font-weight:700">Bạn nói: <i>"${s.original}"</i></div>
+              <div style="color:var(--green-dk);font-weight:800;margin-top:3px">
+                Chuẩn hơn: "${s.improved}"
+                <button class="spk" style="width:26px;height:26px;font-size:12px;vertical-align:middle;margin-left:4px" onclick="speakDe(spkReport.betterSentences[${si}].improved)">🔊</button>
+              </div>
+              <div style="font-size:12px;color:var(--muted);margin-top:2px">💡 ${s.noteVi}</div>
+            </div>
+          `).join("")}
+        </div>
+      ` : ''}
+
+      <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap">
+        <button class="btn btn-pink" onclick="openShop()">🛍️ Tủ Đồ & Quà</button>
+        <button class="btn btn-teal" onclick="startAISpeak('${spkScen.id}')">🎙️ Luyện nói lại</button>
+        <button class="btn btn-green" onclick="openLeaderboard()">🏆 Bảng xếp hạng</button>
+        <button class="btn btn-orange" onclick="showHub()">🗺️ Về Bản đồ</button>
+      </div>
+    </div>
+  `;
+}
+
+// ============================================================================
+// 14. INIT
+// ============================================================================
+window.onload = async function () {
+  showHub();
+  await loadGame();
+  showHub();
+  if (!gState.playerName) {
+    openLoginModal(false);
+  }
+};
+</script>
+</body>
+</html>

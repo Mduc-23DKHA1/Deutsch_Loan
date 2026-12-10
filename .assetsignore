@@ -1,6 +1,8 @@
+.agents/
 .git/
 .gitignore
 .assetsignore
 .wrangler/
+push.cmd
 wrangler.jsonc
 wrangler.toml

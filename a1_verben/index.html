@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A1 · Verben Trainer</title>
+<style>
+    * {
+        box-sizing: border-box
+    }
+
+    body {
+        margin: 0;
+        background: #f3f6fb;
+        color: #17243b;
+        font: 16px/1.6 system-ui, sans-serif
+    }
+
+    header {
+        background: #163b55;
+        color: white;
+        padding: 32px max(20px, calc((100vw - 1050px)/2));
+    }
+
+    h1 {
+        margin: 0;
+        font-size: clamp(28px, 5vw, 42px)
+    }
+
+    header p {
+        margin: 5px 0;
+        color: #d1e7ef
+    }
+
+    main {
+        max-width: 1050px;
+        margin: auto;
+        padding: 20px
+    }
+
+    nav {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-bottom: 20px
+    }
+
+    button,
+    select,
+    input {
+        font: inherit;
+        border: 1px solid #c9d5e0;
+        border-radius: 9px;
+        padding: 10px 14px;
+        background: white;
+        color: inherit
+    }
+
+    button {
+        cursor: pointer;
+        font-weight: 650
+    }
+
+    button:hover {
+        border-color: #167b83
+    }
+
+    button.active,
+    .primary {
+        background: #167b83;
+        color: white;
+        border-color: #167b83
+    }
+
+    .panel {
+        background: white;
+        border: 1px solid #e0e7ed;
+        border-radius: 15px;
+        padding: 22px;
+        margin-bottom: 16px
+    }
+
+    h2,
+    h3 {
+        margin-top: 0
+    }
+
+    table {
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 15px
+    }
+
+    td,
+    th {
+        padding: 10px;
+        border-bottom: 1px solid #e1e7ee;
+        text-align: left;
+        white-space: nowrap
+    }
+
+    th {
+        background: #edf5f6
+    }
+
+    .scroll {
+        overflow: auto
+    }
+
+    .muted {
+        color: #53677a
+    }
+
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 12px
+    }
+
+    .rule {
+        background: #f1f7f8;
+        padding: 14px;
+        border-radius: 10px
+    }
+
+    .controls {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        align-items: center;
+        margin-bottom: 15px
+    }
+
+    input {
+        max-width: 100%
+    }
+
+    .question {
+        font-size: clamp(22px, 4vw, 32px);
+        font-weight: 700;
+        margin: 22px 0
+    }
+
+    .good {
+        color: #14724b
+    }
+
+    .bad {
+        color: #b42b36
+    }
+
+    .bar {
+        height: 9px;
+        background: #e4ebef;
+        border-radius: 10px;
+        overflow: hidden
+    }
+
+    .bar span {
+        display: block;
+        height: 100%;
+        background: #167b83
+    }
+
+    .choices {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        margin: 15px 0
+    }
+
+    .hidden {
+        display: none
+    }
+
+    footer {
+        color: #53677a;
+        text-align: center;
+        padding: 20px
+    }
+
+    button:disabled {
+        opacity: .5;
+        cursor: default
+    }
+
+    #feedback {
+        min-height: 32px
+    }
+
+    @media(max-width:500px) {
+        main {
+            padding: 12px
+        }
+
+        .panel {
+            padding: 15px
+        }
+
+        td,
+        th {
+            padding: 8px
+        }
+
+        .choices {
+            grid-template-columns: 1fr
+        }
+    }
+</style>
+<header>
+    <h1>Verben Trainer · A1</h1>
+    <p>100 động từ tiếng Đức • Präsens • Học quy tắc, luyện phản xạ</p>
+</header>
+<main>
+    <nav id="nav"><button class="active" data-tab="learn">01 · Hướng dẫn</button><button data-tab="words">02 · 100 động
+            từ</button><button data-tab="practice">03 · Luyện tập</button></nav>
+    <section id="learn">
+        <div class="panel">
+            <h2>1. Động từ có quy tắc</h2>
+            <p>Bỏ đuôi <b>-en</b> hoặc <b>-n</b> để lấy gốc, sau đó thêm đuôi tương ứng với chủ ngữ.</p>
+            <div class="scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Chủ ngữ</th>
+                            <th>Đuôi</th>
+                            <th>lernen</th>
+                            <th>machen</th>
+                        </tr>
+                    </thead>
+                    <tbody id="regular"></tbody>
+                </table>
+            </div>
+        </div>
+        <div class="panel">
+            <h2>2. Những quy tắc đặc biệt</h2>
+            <div class="grid">
+                <div class="rule"><b>Gốc kết thúc bằng -t, -d hoặc một số cụm phụ âm</b>
+                    <p>Thêm e trước một số đuôi để dễ phát âm: du arbeitest, er arbeitet, ihr arbeitet; du öffnest.</p>
+                </div>
+                <div class="rule"><b>Gốc kết thúc bằng -s, -ß, -z, -x</b>
+                    <p>Với du, chỉ thêm -t: du heißt, du tanzt, du reist.</p>
+                </div>
+                <div class="rule"><b>Đổi nguyên âm</b>
+                    <p>Thường chỉ đổi ở du và er/sie/es: fahren → fährst, fährt; lesen → liest, liest; sprechen →
+                        sprichst, spricht.</p>
+                </div>
+                <div class="rule"><b>Động từ tách</b>
+                    <p>Trong câu chính, tiền tố ra cuối câu: Ich stehe um sieben Uhr auf.</p>
+                </div>
+                <div class="rule"><b>Động từ khuyết thiếu</b>
+                    <p>ich và er/sie/es thường giống nhau: ich kann, er kann. Động từ nguyên mẫu đứng cuối: Ich kann
+                        Deutsch sprechen.</p>
+                </div>
+                <div class="rule"><b>sein, haben, werden</b>
+                    <p>Các dạng bất quy tắc cần ghi nhớ riêng. Xem bảng bên dưới.</p>
+                </div>
+            </div>
+            <div class="scroll">
+                <table id="special"></table>
+            </div>
+        </div>
+        <div class="panel">
+            <h2>3. Vị trí động từ</h2>
+            <p><b>Câu kể:</b> Ich <b>lerne</b> Deutsch. Heute <b>lerne</b> ich Deutsch.</p>
+            <p><b>Câu hỏi Ja/Nein:</b> <b>Lernst</b> du Deutsch?</p>
+            <p><b>Câu hỏi W:</b> Wo <b>wohnst</b> du?</p><button class="primary" onclick="tab('practice')">Bắt đầu luyện
+                tập</button>
+        </div>
+    </section>
+    <section id="words" class="hidden">
+        <div class="panel">
+            <h2>100 động từ theo nhóm</h2>
+            <div class="controls"><input id="search" placeholder="Tìm động từ / nghĩa tiếng Việt"><select
+                    id="filter"></select></div>
+            <p id="count" class="muted"></p>
+            <div class="scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Infinitiv</th>
+                            <th>Nghĩa</th>
+                            <th>ich</th>
+                            <th>du</th>
+                            <th>er/sie/es</th>
+                            <th>wir</th>
+                            <th>ihr</th>
+                            <th>sie/Sie</th>
+                        </tr>
+                    </thead>
+                    <tbody id="wordrows"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+    <section id="practice" class="hidden">
+        <div class="panel">
+            <h2>Luyện chia động từ</h2>
+            <div class="controls"><label>Nhóm <select id="group"></select></label><label>Dạng <select id="mode">
+                        <option value="mc">Trắc nghiệm</option>
+                        <option value="type">Tự nhập</option>
+                    </select></label><label>Số câu <select id="num">
+                        <option>10</option>
+                        <option selected>20</option>
+                        <option>40</option>
+                        <option>100</option>
+                    </select></label><button class="primary" id="start">Bắt đầu / Làm lại</button></div>
+            <p class="muted">Chia động từ theo chủ ngữ. Với động từ tách, nhập dạng như <b>stehe auf</b>. Không cần nhập
+                chủ ngữ.</p>
+            <p id="best" class="muted"></p>
+        </div>
+        <div id="quiz" class="panel hidden">
+            <div class="controls"><b id="progress"></b><span id="score"></span></div>
+            <div class="bar"><span id="bar"></span></div>
+            <div id="prompt" class="question"></div>
+            <p id="hint" class="muted"></p>
+            <div id="answerbox"></div>
+            <p id="feedback" aria-live="polite"></p><button id="next" class="primary" disabled>Câu tiếp theo</button>
+        </div>
+        <div id="result" class="panel hidden"></div>
+    </section>
+</main>
+<footer>Deutsch A1 · Präsens · Hoạt động offline</footer>
+<script>
+    const raw = `lernen|học|R
+machen|làm|R
+wohnen|sống, cư trú|R
+leben|sinh sống|R
+arbeiten|làm việc|E
+heißen|tên là|S
+kommen|đến|R
+gehen|đi|R
+spielen|chơi|R
+hören|nghe|R
+sagen|nói|R
+fragen|hỏi|R
+antworten|trả lời|E
+kaufen|mua|R
+verkaufen|bán|R
+bezahlen|thanh toán|R
+kosten|có giá|E
+suchen|tìm kiếm|R
+finden|tìm thấy|E
+brauchen|cần|R
+lieben|yêu|R
+lachen|cười|R
+weinen|khóc|R
+kochen|nấu ăn|R
+trinken|uống|R
+essen|ăn|I|esse,isst,isst,essen,esst,essen
+lesen|đọc|I|lese,liest,liest,lesen,lest,lesen
+sehen|nhìn, xem|I|sehe,siehst,sieht,sehen,seht,sehen
+sprechen|nói|I|spreche,sprichst,spricht,sprechen,sprecht,sprechen
+fahren|đi bằng phương tiện|I|fahre,fährst,fährt,fahren,fahrt,fahren
+schlafen|ngủ|I|schlafe,schläfst,schläft,schlafen,schlaft,schlafen
+laufen|chạy, đi bộ|I|laufe,läufst,läuft,laufen,lauft,laufen
+nehmen|lấy|I|nehme,nimmst,nimmt,nehmen,nehmt,nehmen
+geben|đưa, cho|I|gebe,gibst,gibt,geben,gebt,geben
+helfen|giúp|I|helfe,hilfst,hilft,helfen,helft,helfen
+treffen|gặp|I|treffe,triffst,trifft,treffen,trefft,treffen
+tragen|mang, mặc|I|trage,trägst,trägt,tragen,tragt,tragen
+waschen|rửa, giặt|I|wasche,wäschst,wäscht,waschen,wascht,waschen
+halten|giữ, dừng|I|halte,hältst,hält,halten,haltet,halten
+lassen|để, cho phép|I|lasse,lässt,lässt,lassen,lasst,lassen
+sein|là, ở|I|bin,bist,ist,sind,seid,sind
+haben|có|I|habe,hast,hat,haben,habt,haben
+werden|trở thành|I|werde,wirst,wird,werden,werdet,werden
+können|có thể|M|kann,kannst,kann,können,könnt,können
+müssen|phải|M|muss,musst,muss,müssen,müsst,müssen
+wollen|muốn|M|will,willst,will,wollen,wollt,wollen
+dürfen|được phép|M|darf,darfst,darf,dürfen,dürft,dürfen
+sollen|nên, được yêu cầu|M|soll,sollst,soll,sollen,sollt,sollen
+mögen|thích|M|mag,magst,mag,mögen,mögt,mögen
+wissen|biết thông tin|I|weiß,weißt,weiß,wissen,wisst,wissen
+kennen|biết, quen|R
+verstehen|hiểu|R
+erklären|giải thích|R
+wiederholen|lặp lại|R
+üben|luyện tập|R
+schreiben|viết|R
+buchstabieren|đánh vần|R
+studieren|học đại học|R
+telefonieren|gọi điện|R
+fotografieren|chụp ảnh|R
+reisen|du lịch|S
+tanzen|nhảy múa|S
+putzen|lau chùi|S
+sitzen|ngồi|S
+stehen|đứng|R
+liegen|nằm|R
+warten|chờ|E
+öffnen|mở|E
+schließen|đóng|S
+regnen|mưa|E
+schneien|tuyết rơi|R
+schwimmen|bơi|R
+wandern|đi bộ đường dài|R|wandere,wanderst,wandert,wandern,wandert,wandern
+sammeln|sưu tầm|R|sammle,sammelst,sammelt,sammeln,sammelt,sammeln
+feiern|ăn mừng|R|feiere,feierst,feiert,feiern,feiert,feiern
+besuchen|thăm, tham dự|R
+bestellen|đặt món, đặt hàng|R
+bekommen|nhận được|R
+bringen|mang đến|R
+holen|đi lấy|R
+zeigen|chỉ, cho xem|R
+schicken|gửi|R
+schenken|tặng|R
+mieten|thuê|E
+planen|lên kế hoạch|R
+buchen|đặt chỗ|R
+beginnen|bắt đầu|R
+enden|kết thúc|E
+aufstehen|thức dậy|T|stehe auf,stehst auf,steht auf,stehen auf,steht auf,stehen auf
+einkaufen|mua sắm|T|kaufe ein,kaufst ein,kauft ein,kaufen ein,kauft ein,kaufen ein
+anrufen|gọi điện cho|T|rufe an,rufst an,ruft an,rufen an,ruft an,rufen an
+anfangen|bắt đầu|T|fange an,fängst an,fängt an,fangen an,fangt an,fangen an
+aufhören|dừng lại|T|höre auf,hörst auf,hört auf,hören auf,hört auf,hören auf
+mitkommen|đi cùng|T|komme mit,kommst mit,kommt mit,kommen mit,kommt mit,kommen mit
+fernsehen|xem TV|T|sehe fern,siehst fern,sieht fern,sehen fern,seht fern,sehen fern
+abfahren|khởi hành|T|fahre ab,fährst ab,fährt ab,fahren ab,fahrt ab,fahren ab
+ankommen|đến nơi|T|komme an,kommst an,kommt an,kommen an,kommt an,kommen an
+aufräumen|dọn dẹp|T|räume auf,räumst auf,räumt auf,räumen auf,räumt auf,räumen auf
+ausgehen|đi ra ngoài|T|gehe aus,gehst aus,geht aus,gehen aus,geht aus,gehen aus
+mitbringen|mang theo|T|bringe mit,bringst mit,bringt mit,bringen mit,bringt mit,bringen mit`;
+    const pron = ['ich', 'du', 'er/sie/es', 'wir', 'ihr', 'sie/Sie'], endings = ['e', 'st', 't', 'en', 't', 'en']; const names = { R: 'Quy tắc', E: 'Thêm e', S: 'Đuôi đặc biệt', I: 'Bất quy tắc', M: 'Khuyết thiếu', T: 'Động từ tách' }; const $ = id => document.getElementById(id); const verbs = raw.split('\n').map(l => { let [v, meaning, g, forms] = l.split('|'), s = v.replace(/en$/, ''); return { v, meaning, g, forms: forms ? forms.split(',') : endings.map((e, i) => s + ((g === 'E' && [1, 2, 4].includes(i)) ? 'e' : '') + (g === 'S' && i === 1 ? 't' : e)) } }); // öffnen requires extra e, as listed
+    function tab(t) { ['learn', 'words', 'practice'].forEach(x => $(x).classList.toggle('hidden', x !== t)); document.querySelectorAll('nav button').forEach(b => b.classList.toggle('active', b.dataset.tab === t)) } document.querySelectorAll('nav button').forEach(b => b.onclick = () => tab(b.dataset.tab)); $('regular').innerHTML = pron.map((p, i) => `<tr><td>${p}</td><td>-${endings[i]}</td><td>${verbs[0].forms[i]}</td><td>${verbs[1].forms[i]}</td></tr>`).join(''); $('special').innerHTML = '<tr><th>Chủ ngữ</th><th>sein</th><th>haben</th><th>werden</th><th>können</th></tr>' + pron.map((p, i) => '<tr><td>' + p + '</td>' + ['sein', 'haben', 'werden', 'können'].map(v => '<td>' + verbs.find(x => x.v === v).forms[i] + '</td>').join('') + '</tr>').join(''); for (const id of ['filter', 'group']) $(id).innerHTML = '<option value="all">Tất cả nhóm</option>' + Object.entries(names).map(([k, v]) => `<option value="${k}">${v}</option>`).join(''); function normalize(s) { return s.trim().toLowerCase().normalize('NFC').replace(/\s+/g, ' ') } function renderWords() { const q = normalize($('search').value), g = $('filter').value; let a = verbs.filter(x => (g === 'all' || x.g === g) && normalize(x.v + ' ' + x.meaning).includes(q)); $('count').textContent = `${a.length} / ${verbs.length} động từ`; $('wordrows').innerHTML = a.map(x => `<tr><td>${verbs.indexOf(x) + 1}</td><td><b>${x.v}</b><br><small>${names[x.g]}</small></td><td>${x.meaning}</td>${x.forms.map(f => `<td>${f}</td>`).join('')}</tr>`).join('') } $('search').oninput = renderWords; $('filter').onchange = renderWords; renderWords();
+    let questions = [], pos = 0, correct = 0, locked = false, errors = [], mode = 'mc'; function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { let j = Math.floor(Math.random() * (i + 1));[a[i], a[j]] = [a[j], a[i]] } return a } function getBest() { try { return Number(localStorage.getItem('a1verbBest') || 0) } catch { return 0 } } function best() { $('best').textContent = 'Kỷ lục trên thiết bị: ' + getBest() + '%' } best(); function start(retry) { let pool = verbs.filter(x => $('group').value === 'all' || x.g === $('group').value).flatMap(v => (['regnen', 'schneien'].includes(v.v) ? [2] : [0, 1, 2, 3, 4, 5]).map(i => ({ v, i }))); questions = retry ? errors.map(e => e.q) : shuffle(pool).slice(0, Number($('num').value)); pos = 0; correct = 0; errors = []; mode = $('mode').value; $('result').classList.add('hidden'); $('quiz').classList.remove('hidden'); show() } $('start').onclick = () => start(false); function show() { locked = false; let { v, i } = questions[pos]; $('progress').textContent = `Câu ${pos + 1}/${questions.length}`; $('score').textContent = `Đúng: ${correct}`; $('bar').style.width = (pos / questions.length * 100) + '%'; $('prompt').textContent = pron[i] + ' + ' + v.v; $('hint').textContent = 'Nghĩa: ' + v.meaning + ' · ' + names[v.g]; $('feedback').textContent = ''; $('next').disabled = true; $('next').textContent = pos === questions.length - 1 ? 'Xem kết quả' : 'Câu tiếp theo'; let box = $('answerbox'); box.innerHTML = ''; if (mode === 'type') { let form = document.createElement('form'); form.innerHTML = '<input id="typed" placeholder="Nhập dạng đã chia" autocomplete="off" required> <button class="primary">Kiểm tra</button>'; form.onsubmit = e => { e.preventDefault(); check($('typed').value) }; box.append(form); $('typed').focus() } else { let answer = v.forms[i]; let options = [answer, ...shuffle([...new Set([...v.forms, v.v])].filter(f => f !== answer))].slice(0, 4); let div = document.createElement('div'); div.className = 'choices'; shuffle(options).forEach(f => { let b = document.createElement('button'); b.textContent = f; b.onclick = () => check(f); div.append(b) }); box.append(div) } } function check(value) { if (locked) return; locked = true; let q = questions[pos], a = q.v.forms[q.i], ok = normalize(value) === normalize(a); if (ok) correct++; else errors.push({ q, value }); $('feedback').className = ok ? 'good' : 'bad'; $('feedback').textContent = (ok ? '✓ Chính xác! ' : '✗ Chưa đúng. ') + pron[q.i] + ' ' + a; $('score').textContent = `Đúng: ${correct}`; $('bar').style.width = ((pos + 1) / questions.length * 100) + '%'; $('answerbox').querySelectorAll('button,input').forEach(x => x.disabled = true); $('next').disabled = false; $('next').focus() } $('next').onclick = () => { if (++pos < questions.length) show(); else finish() }; function finish() { let pct = Math.round(correct / questions.length * 100); try { localStorage.setItem('a1verbBest', Math.max(pct, getBest())) } catch { } best(); $('quiz').classList.add('hidden'); let r = $('result'); r.classList.remove('hidden'); r.innerHTML = `<h2>Kết quả: ${correct}/${questions.length} (${pct}%)</h2><p>${errors.length ? 'Ôn lại những câu chưa đúng bên dưới.' : 'Sehr gut! Tất cả đều đúng.'}</p>`; if (errors.length) { let list = document.createElement('div'); errors.forEach(({ q, value }) => { let p = document.createElement('p'); p.textContent = `${pron[q.i]} + ${q.v.v}: ${value} → ${q.v.forms[q.i]}`; list.append(p) }); r.append(list); let b = document.createElement('button'); b.className = 'primary'; b.textContent = 'Luyện lại câu sai'; b.onclick = () => start(true); r.append(b) } }
+</script>
+
+</html>

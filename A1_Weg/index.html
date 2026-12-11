@@ -1,0 +1,2779 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bé Nị & 50 Thú Béo - Học Tiếng Đức A1</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tone.js for synthesized RPG sound effects -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: #f4f7f1;
+            color: #1e293b;
+            overflow-x: hidden;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        h1, h2, h3, .font-display { font-family: 'Fredoka', 'Nunito', sans-serif; }
+
+        /* 3D chunky game button */
+        .btn-game {
+            transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.15s ease;
+            box-shadow: 0 4px 0 rgba(0, 0, 0, 0.22);
+        }
+        .btn-game:active:not(:disabled) {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 rgba(0, 0, 0, 0.22);
+        }
+        .btn-game:disabled { opacity: 0.5; cursor: not-allowed; }
+
+        /* Character & Combat Animations */
+        @keyframes idleBob {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-6px) scale(1.03); }
+        }
+        @keyframes zombieWalk {
+            0%, 100% { transform: translateY(0) rotate(-3deg); }
+            50% { transform: translateY(-6px) rotate(3deg); }
+        }
+        @keyframes attackRight {
+            0% { transform: translateX(0) scale(1); }
+            35% { transform: translateX(65px) scale(1.16) rotate(9deg); }
+            100% { transform: translateX(0) scale(1); }
+        }
+        @keyframes attackLeft {
+            0% { transform: translateX(0) scale(1); }
+            35% { transform: translateX(-65px) scale(1.16) rotate(-9deg); }
+            100% { transform: translateX(0) scale(1); }
+        }
+        @keyframes hitShake {
+            0%, 100% { transform: translateX(0); filter: brightness(1); }
+            20% { transform: translateX(-10px); filter: brightness(2) saturate(1.8); }
+            40% { transform: translateX(10px); filter: brightness(2); }
+            60% { transform: translateX(-7px); }
+            80% { transform: translateX(7px); }
+        }
+        @keyframes arenaShake {
+            0%, 100% { transform: translate(0, 0); }
+            15% { transform: translate(-7px, 4px); }
+            30% { transform: translate(7px, -4px); }
+            45% { transform: translate(-6px, -3px); }
+            60% { transform: translate(6px, 3px); }
+            75% { transform: translate(-4px, 2px); }
+        }
+        @keyframes floatDamage {
+            0% { opacity: 1; transform: translateY(0) scale(0.75); }
+            30% { opacity: 1; transform: translateY(-26px) scale(1.3); }
+            100% { opacity: 0; transform: translateY(-65px) scale(1); }
+        }
+        @keyframes projectileFly {
+            0% { transform: translateX(0) scale(0.6); opacity: 1; }
+            80% { transform: translateX(180px) scale(1.35); opacity: 1; }
+            100% { transform: translateX(220px) scale(1.8); opacity: 0; }
+        }
+        @keyframes ultFlash {
+            0% { opacity: 0; }
+            25% { opacity: 0.75; }
+            100% { opacity: 0; }
+        }
+        @keyframes gachaShake {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            20% { transform: rotate(-12deg) scale(1.06); }
+            40% { transform: rotate(12deg) scale(1.1); }
+            60% { transform: rotate(-12deg) scale(1.1); }
+            80% { transform: rotate(10deg) scale(1.06); }
+        }
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.65); }
+            70% { opacity: 1; transform: scale(1.05); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 10px rgba(245, 158, 11, 0.6); }
+            50% { box-shadow: 0 0 26px rgba(239, 68, 68, 0.95); }
+        }
+
+        .anim-idle { animation: idleBob 2.1s ease-in-out infinite; }
+        .anim-zombie { animation: zombieWalk 1.7s ease-in-out infinite; }
+        .anim-attack-right { animation: attackRight 0.42s cubic-bezier(0.22, 1, 0.36, 1); }
+        .anim-attack-left { animation: attackLeft 0.42s cubic-bezier(0.22, 1, 0.36, 1); }
+        .anim-hit { animation: hitShake 0.42s ease-in-out; }
+        .anim-arena-shake { animation: arenaShake 0.42s ease-in-out; }
+        .anim-float-dmg { animation: floatDamage 0.95s ease-out forwards; }
+        .anim-projectile { animation: projectileFly 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        .anim-ult-flash { animation: ultFlash 0.55s ease-out forwards; }
+        .anim-gacha-shake { animation: gachaShake 0.55s ease-in-out infinite; }
+        .anim-pop { animation: popIn 0.32s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+        .anim-ult-ready { animation: pulseGlow 1.1s ease-in-out infinite; }
+
+        /* Dramatic Battle Arena */
+        .battle-bg {
+            background: radial-gradient(circle at 75% 22%, rgba(250, 204, 21, 0.2), transparent 35%),
+                        linear-gradient(180deg, #0f172a 0%, #312e81 42%, #4c1d95 57%, #365314 57%, #4d7c0f 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        .battle-stars {
+            background-image: radial-gradient(white 1.5px, transparent 1.5px);
+            background-size: 44px 44px;
+            opacity: 0.25;
+        }
+
+        /* Rarity Card Styles */
+        .rarity-R { border-color: #38bdf8; background: linear-gradient(135deg, #f0f9ff, #e0f2fe); }
+        .rarity-SR { border-color: #a855f7; background: linear-gradient(135deg, #faf5ff, #f3e8ff); }
+        .rarity-SSR { border-color: #f59e0b; background: linear-gradient(135deg, #fffbeb, #fef3c7); box-shadow: 0 0 14px rgba(245, 158, 11, 0.28); }
+        .rarity-UR { border-color: #f43f5e; background: linear-gradient(135deg, #fff1f2, #fef3c7, #f3e8ff); box-shadow: 0 0 18px rgba(244, 63, 94, 0.42); }
+
+        /* Real dog photo portrait frame */
+        .dog-photo-frame {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 9999px;
+            border: 3px solid #fbbf24;
+            box-shadow: 0 6px 14px rgba(15, 23, 42, 0.35);
+            background: #1e293b;
+        }
+
+        /* Grammar table styling inside lessons */
+        .grammar-table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 6px; }
+        .grammar-table th, .grammar-table td { border: 1px solid #cbd5e1; padding: 5px 7px; text-align: left; }
+        .grammar-table th { background: #e0f2fe; color: #0369a1; font-weight: 800; }
+        .grammar-table td { background: #ffffff; }
+
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col bg-gradient-to-b from-emerald-50 via-amber-50/40 to-sky-50">
+
+    <!-- TOP HEADER BAR -->
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b-2 border-emerald-100 shadow-sm">
+        <div class="max-w-5xl mx-auto px-3 sm:px-5 py-2 flex items-center justify-between gap-2">
+            <!-- Leader Avatar & Title -->
+            <div class="flex items-center gap-2.5 min-w-0">
+                <div id="header-leader-avatar" class="w-11 h-11 rounded-2xl bg-amber-100 border-2 border-amber-300 flex items-center justify-center shrink-0 overflow-visible relative shadow-inner"></div>
+                <div class="min-w-0">
+                    <h1 class="font-display font-bold text-sm sm:text-lg text-slate-800 leading-tight truncate">
+                        <span id="header-leader-name">Bé Nị</span> <span class="text-emerald-600">A1</span>
+                    </h1>
+                    <p class="text-[11px] font-extrabold text-slate-500 truncate">
+                        Hạng: <span id="header-rank-tier" class="text-amber-600">Đồng I</span> • <span id="header-collection-count">0/50</span> Thú
+                    </p>
+                </div>
+            </div>
+
+            <!-- Resources: Trophies, Golden Bones, Sound -->
+            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                <div class="flex items-center gap-1 bg-purple-100 border-2 border-purple-300 px-2.5 py-1 rounded-full shadow-sm" title="Điểm Xếp Hạng (Dùng đua Top & Tranh Đoạt Vật Phẩm Độc Quyền)">
+                    <span class="text-sm leading-none">🏆</span>
+                    <span id="trophies-count" class="font-extrabold text-purple-800 text-xs sm:text-sm">120</span>
+                </div>
+                <div class="flex items-center gap-1 bg-amber-100 border-2 border-amber-300 px-2.5 py-1 rounded-full shadow-sm" title="Xương Vàng dùng quay Gacha & Mua Skin">
+                    <span class="text-sm leading-none">🦴</span>
+                    <span id="bones-count" class="font-extrabold text-amber-800 text-xs sm:text-sm">200</span>
+                </div>
+                <button id="btn-sound" onclick="toggleSound()" class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-slate-100 hover:bg-slate-200 border-2 border-slate-200 flex items-center justify-center text-sm sm:text-base transition">
+                    🔊
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="flex-1 w-full max-w-5xl mx-auto px-3 sm:px-5 py-4 pb-24">
+        <input type="file" id="dog-photo-input" accept="image/*" class="hidden" onchange="handleDogPhotoUpload(event)">
+
+        <!-- VIEW 1: CAMPAIGN MAP & A1 CURRICULUM -->
+        <section id="view-map" class="space-y-4">
+            <!-- Hero Welcome Banner -->
+            <div class="bg-white rounded-3xl p-4 sm:p-5 border-2 border-emerald-200 shadow-sm flex flex-col sm:flex-row items-center gap-4">
+                <div class="flex flex-col items-center gap-1.5 shrink-0">
+                    <div id="banner-leader-svg" class="w-28 h-28 shrink-0 anim-idle relative"></div>
+                    <div class="flex gap-1.5">
+                        <button onclick="triggerDogPhotoUpload()" class="btn-game px-2.5 py-1 rounded-full bg-amber-100 hover:bg-amber-200 border border-amber-300 text-amber-900 font-extrabold text-[11px]">
+                            📸 Ảnh Bé Nị
+                        </button>
+                        <button onclick="switchTab('squad')" class="btn-game px-2.5 py-1 rounded-full bg-sky-100 hover:bg-sky-200 border border-sky-300 text-sky-900 font-extrabold text-[11px]">
+                            🔄 Đổi NV / Skin
+                        </button>
+                    </div>
+                </div>
+                <div class="text-center sm:text-left flex-1">
+                    <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-xs font-extrabold mb-1">
+                        🇩🇪 Giáo Trình A1 Đầy Đủ (Bảng Chữ Cái ➔ Lektion 1–6)
+                    </div>
+                    <h2 class="font-display text-xl sm:text-2xl font-bold text-slate-800">
+                        Đại chiến Zombie cùng <span id="banner-leader-name" class="text-emerald-600">Bé Nị</span>!
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                        Học trọn bộ <b>12 bài A1</b> (kèm bảng ngữ pháp & Redemittel chuẩn sách), quay <b>50 thú béo</b>, mặc <b>Skin</b>, nâng <b>Vật Phẩm</b> và đua <b>Top Ranking</b> tranh đoạt <b>Kho Báu Độc Quyền 1/1</b>!
+                    </p>
+                    <div class="mt-3 flex flex-wrap items-center justify-center sm:justify-start gap-2 text-xs font-bold">
+                        <span class="px-2.5 py-1 rounded-xl bg-rose-50 text-rose-600 border border-rose-200">⚔️ Công: <span id="stat-atk-preview">30</span></span>
+                        <span class="px-2.5 py-1 rounded-xl bg-emerald-50 text-emerald-600 border border-emerald-200">❤️ Máu: <span id="stat-hp-preview">110</span></span>
+                        <span class="px-2.5 py-1 rounded-xl bg-amber-50 text-amber-700 border border-amber-200">💥 Chí mạng: <span id="stat-crit-preview">12%</span></span>
+                        <span class="px-2.5 py-1 rounded-xl bg-purple-50 text-purple-600 border border-purple-200">🐾 Đội: <span id="stat-team-preview">0/3</span></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Curriculum Filter Pills -->
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="font-display text-lg font-bold text-slate-700 flex items-center gap-2">
+                    <span>📚</span> Lộ Trình 12 Bài Tiếng Đức Sơ Cấp A1
+                </h3>
+                <div class="flex gap-1.5 text-xs font-extrabold">
+                    <button onclick="filterStages('all')" id="st-filter-all" class="px-3 py-1 rounded-full bg-emerald-600 text-white">Tất cả (12)</button>
+                    <button onclick="filterStages('basic')" id="st-filter-basic" class="px-3 py-1 rounded-full bg-white border border-slate-200 text-slate-600">Nhập môn (1–7)</button>
+                    <button onclick="filterStages('lektion')" id="st-filter-lektion" class="px-3 py-1 rounded-full bg-white border border-slate-200 text-slate-600">Sách Lektion (8–12)</button>
+                </div>
+            </div>
+
+            <div id="stages-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+        </section>
+
+        <!-- VIEW 1B: INTERACTIVE TEXTBOOK LESSON VIEW -->
+        <section id="view-lesson" class="hidden space-y-4">
+            <div class="flex items-center justify-between bg-white rounded-2xl px-3.5 py-2.5 border-2 border-sky-200 shadow-sm">
+                <button onclick="switchTab('map')" class="btn-game px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-xs sm:text-sm">
+                    ⬅️ Lộ trình A1
+                </button>
+                <div class="text-center px-2">
+                    <div id="lesson-title" class="font-display font-bold text-sm sm:text-base text-slate-800">Bài học</div>
+                    <div id="lesson-subtitle" class="text-xs font-extrabold text-sky-600">Subtitle</div>
+                </div>
+                <button id="lesson-top-battle-btn" class="btn-game px-3 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white font-extrabold text-xs sm:text-sm shrink-0">
+                    ⚔️ Chiến luôn!
+                </button>
+            </div>
+
+            <!-- Grammar & Theory Box -->
+            <div class="bg-white rounded-3xl p-4 sm:p-5 border-2 border-amber-200 shadow-sm space-y-2.5 overflow-x-auto">
+                <div class="flex items-center gap-2">
+                    <span class="text-xl">💡</span>
+                    <h3 class="font-display text-lg font-bold text-slate-800">Ngữ Pháp Trọng Tâm (Grammatik A1)</h3>
+                </div>
+                <div id="lesson-theory-box" class="text-xs sm:text-sm text-slate-700 space-y-2 leading-relaxed"></div>
+            </div>
+
+            <!-- Interactive Audio Cards -->
+            <div class="bg-white rounded-3xl p-4 sm:p-5 border-2 border-sky-200 shadow-sm">
+                <div class="flex items-center justify-between mb-3">
+                    <h3 class="font-display text-lg font-bold text-slate-800">🔊 Bấm Để Nghe Phát Âm Chuẩn Đức</h3>
+                    <span class="text-xs font-bold text-slate-400">Giọng bản xứ (de-DE)</span>
+                </div>
+                <div id="lesson-cards-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5"></div>
+            </div>
+
+            <!-- Redemittel / Example Sentences -->
+            <div class="bg-white rounded-3xl p-4 sm:p-5 border-2 border-emerald-200 shadow-sm">
+                <h3 class="font-display text-lg font-bold text-slate-800 mb-3">💬 Mẫu Câu Giao Tiếp (Redemittel)</h3>
+                <div id="lesson-examples-list" class="space-y-2"></div>
+            </div>
+
+            <button id="lesson-bottom-battle-btn" class="btn-game w-full py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-white font-display font-bold text-lg shadow-md">
+                ⚔️ Đã Hiểu Bài! Vào Đấu Boss Zombie Ngay!
+            </button>
+        </section>
+
+        <!-- VIEW 2: DRAMATIC BATTLE ARENA -->
+        <section id="view-battle" class="hidden space-y-3">
+            <!-- Battle Top Bar -->
+            <div class="flex items-center justify-between bg-white rounded-2xl px-3 py-2 border-2 border-slate-200 shadow-sm gap-2">
+                <button onclick="exitBattle()" class="btn-game px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-xs">
+                    ⬅️ Rút lui
+                </button>
+                <div class="text-center min-w-0">
+                    <div id="battle-stage-title" class="font-display font-bold text-xs sm:text-base text-slate-800 truncate">Màn 1</div>
+                    <div id="battle-wave-text" class="text-[11px] font-extrabold text-emerald-600">Đợt 1 / 3</div>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                    <div id="battle-shield-badge" class="hidden px-2 py-1 rounded-xl bg-sky-100 text-sky-700 font-extrabold text-xs border border-sky-300">🛡️ Khiên</div>
+                    <div id="battle-combo-badge" class="px-2.5 py-1 rounded-xl bg-amber-100 text-amber-700 font-extrabold text-xs border border-amber-300">🔥 x0</div>
+                </div>
+            </div>
+
+            <!-- Visual Battle Arena -->
+            <div id="battle-arena-box" class="battle-bg rounded-3xl p-3.5 sm:p-5 border-4 border-indigo-950 shadow-xl min-h-[250px] sm:min-h-[280px] flex flex-col justify-between relative">
+                <div class="battle-stars absolute inset-0 pointer-events-none"></div>
+                <!-- Ultimate Screen Flash Layer -->
+                <div id="ult-flash-overlay" class="hidden absolute inset-0 bg-gradient-to-r from-amber-300 via-rose-500 to-purple-500 z-30 pointer-events-none"></div>
+                <!-- Boss Warning Banner -->
+                <div id="boss-warning-banner" class="hidden absolute top-14 inset-x-4 z-30 bg-rose-600/95 border-2 border-amber-300 text-white text-center py-1.5 rounded-xl font-display font-bold text-sm sm:text-base shadow-lg anim-pop">
+                    ⚠️ CẢNH BÁO: BOSS ZOMBIE KHỔNG LỒ ĐÃ XUẤT HIỆN! ⚠️
+                </div>
+
+                <!-- HP & Rage Bars -->
+                <div class="relative z-10 grid grid-cols-2 gap-3 sm:gap-8">
+                    <!-- Hero Squad HP + Ultimate Rage -->
+                    <div class="bg-slate-900/75 backdrop-blur-sm p-2 rounded-2xl border border-white/15 space-y-1.5">
+                        <div>
+                            <div class="flex justify-between text-[11px] sm:text-xs font-extrabold text-white mb-0.5 px-0.5">
+                                <span id="battle-hero-label" class="truncate">Đội Bé Nị</span>
+                                <span id="hero-hp-text">100/100</span>
+                            </div>
+                            <div class="w-full h-3 bg-slate-800 rounded-full overflow-hidden p-0.5">
+                                <div id="hero-hp-bar" class="h-full bg-gradient-to-r from-emerald-400 to-lime-400 rounded-full transition-all duration-300" style="width: 100%"></div>
+                            </div>
+                        </div>
+                        <!-- Ultimate Rage Gauge -->
+                        <div>
+                            <div class="flex justify-between text-[10px] font-extrabold text-amber-300 px-0.5">
+                                <span>⚡ Nộ Tuyệt Chiêu</span>
+                                <span id="hero-rage-text">0%</span>
+                            </div>
+                            <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                                <div id="hero-rage-bar" class="h-full bg-gradient-to-r from-amber-400 via-orange-500 to-rose-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Zombie HP + Attack Telegraph -->
+                    <div class="bg-slate-900/75 backdrop-blur-sm p-2 rounded-2xl border border-white/15 space-y-1.5">
+                        <div>
+                            <div class="flex justify-between text-[11px] sm:text-xs font-extrabold text-white mb-0.5 px-0.5">
+                                <span id="zombie-name-label" class="truncate text-lime-300">Zombie A1</span>
+                                <span id="zombie-hp-text">60/60</span>
+                            </div>
+                            <div class="w-full h-3 bg-slate-800 rounded-full overflow-hidden p-0.5">
+                                <div id="zombie-hp-bar" class="h-full bg-gradient-to-r from-rose-500 to-orange-400 rounded-full transition-all duration-300" style="width: 100%"></div>
+                            </div>
+                        </div>
+                        <div class="flex justify-between text-[10px] font-extrabold text-rose-300 px-0.5">
+                            <span>💀 Sức đánh Quái</span>
+                            <span id="zombie-atk-label">ATK 12</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Projectile Layer -->
+                <div id="projectile-layer" class="absolute left-24 sm:left-36 top-1/2 pointer-events-none z-20"></div>
+
+                <!-- Characters Row -->
+                <div class="relative z-10 flex items-end justify-between mt-3 px-1 sm:px-4">
+                    <!-- Left: Leader + Teammates -->
+                    <div id="hero-squad-stage" class="relative flex items-end gap-1 sm:gap-2">
+                        <div id="hero-fx-layer" class="absolute -top-9 left-6 pointer-events-none z-20"></div>
+                        <div id="battle-teammates-slot" class="flex items-end -space-x-3 sm:-space-x-2"></div>
+                        <div id="battle-leader-sprite" class="w-24 h-24 sm:w-28 sm:h-28 anim-idle shrink-0 relative drop-shadow-[0_6px_6px_rgba(0,0,0,0.45)]"></div>
+                    </div>
+
+                    <!-- Right: Zombie -->
+                    <div id="zombie-stage" class="relative flex items-end justify-center">
+                        <div id="zombie-fx-layer" class="absolute -top-9 left-2 pointer-events-none z-20"></div>
+                        <div id="battle-zombie-sprite" class="w-24 h-24 sm:w-28 sm:h-28 anim-zombie shrink-0 drop-shadow-[0_6px_6px_rgba(0,0,0,0.45)]"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Active Skills Bar -->
+            <div class="grid grid-cols-4 gap-2">
+                <button id="skill-ult-btn" onclick="useUltimateSkill()" disabled class="btn-game py-2 px-1.5 rounded-2xl bg-gradient-to-b from-amber-400 to-rose-500 text-white font-extrabold text-[11px] sm:text-xs flex flex-col items-center justify-center leading-tight">
+                    <span class="text-base">🔥</span>
+                    <span>Tuyệt Chiêu</span>
+                    <span id="skill-ult-sub" class="text-[9px] opacity-90">Cần 100% Nộ</span>
+                </button>
+                <button id="skill-5050-btn" onclick="useSkill5050()" class="btn-game py-2 px-1.5 rounded-2xl bg-sky-500 hover:bg-sky-400 text-white font-extrabold text-[11px] sm:text-xs flex flex-col items-center justify-center leading-tight">
+                    <span class="text-base">🎯</span>
+                    <span>Loại 2 Sai</span>
+                    <span id="skill-5050-count" class="text-[9px] opacity-90">Còn 2</span>
+                </button>
+                <button id="skill-heal-btn" onclick="useSkillHeal()" class="btn-game py-2 px-1.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-white font-extrabold text-[11px] sm:text-xs flex flex-col items-center justify-center leading-tight">
+                    <span class="text-base">🧪</span>
+                    <span>Hồi Máu</span>
+                    <span id="skill-heal-count" class="text-[9px] opacity-90">Còn 2</span>
+                </button>
+                <button id="skill-shield-btn" onclick="useSkillShield()" class="btn-game py-2 px-1.5 rounded-2xl bg-indigo-500 hover:bg-indigo-400 text-white font-extrabold text-[11px] sm:text-xs flex flex-col items-center justify-center leading-tight">
+                    <span class="text-base">🛡️</span>
+                    <span>Khiên Chắn</span>
+                    <span id="skill-shield-count" class="text-[9px] opacity-90">Còn 1</span>
+                </button>
+            </div>
+
+            <!-- Question & Speed Timer Panel -->
+            <div class="bg-white rounded-3xl p-4 sm:p-5 border-2 border-emerald-200 shadow-md">
+                <!-- Speed Bonus Timer Bar -->
+                <div class="mb-2.5">
+                    <div class="flex justify-between text-[11px] font-extrabold text-slate-500 mb-1">
+                        <span>⏱️ Trả lời nhanh để kích hoạt <b class="text-amber-600">⚡ Đòn Tốc Độ (+30% DMG)</b></span>
+                        <span id="q-timer-text" class="text-emerald-600">15s</span>
+                    </div>
+                    <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                        <div id="q-timer-bar" class="h-full bg-gradient-to-r from-emerald-400 via-amber-400 to-rose-500 transition-all duration-100" style="width: 100%"></div>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                    <span id="q-type-badge" class="px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-700 text-xs font-extrabold">Câu hỏi A1</span>
+                    <button id="btn-speak-german" onclick="speakCurrentQuestion()" class="btn-game flex items-center gap-1 px-3 py-1 rounded-full bg-indigo-100 hover:bg-indigo-200 text-indigo-700 text-xs font-extrabold">
+                        🔊 Nghe Đức
+                    </button>
+                </div>
+
+                <div class="text-center py-2">
+                    <div id="q-prompt-text" class="font-display text-xl sm:text-2xl font-bold text-slate-800 leading-snug">...</div>
+                    <div id="q-hint-text" class="text-xs font-bold text-slate-400 mt-1">...</div>
+                </div>
+
+                <div id="q-options-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-2.5"></div>
+                <div id="battle-feedback" class="hidden mt-3 p-2.5 rounded-2xl text-xs sm:text-sm font-extrabold text-center"></div>
+            </div>
+        </section>
+
+        <!-- VIEW 3: GACHA 50 CHUBBY PETS -->
+        <section id="view-gacha" class="hidden space-y-4">
+            <div class="bg-gradient-to-br from-purple-600 via-fuchsia-600 to-rose-500 rounded-3xl p-5 sm:p-6 text-white shadow-lg border-4 border-purple-200 relative overflow-hidden">
+                <div class="relative z-10 flex flex-col items-center text-center">
+                    <span class="px-3 py-1 rounded-full bg-white/20 backdrop-blur-sm text-xs font-extrabold uppercase mb-2">
+                        ✨ Kho Gacha Siêu Khủng: 50 Thú Cưng Béo Ú ✨
+                    </span>
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold drop-shadow-sm">Triệu Hồi Đồng Đội & Tướng Chính!</h2>
+                    <p class="text-purple-100 text-xs sm:text-sm max-w-lg mt-1">
+                        Mọi thú béo quay được đều có thể <b>ra trận làm đồng đội</b> HOẶC <b>thay thế Bé Nị làm Nhân Vật Chính</b>! Trùng sẽ tự động tăng sao (★).
+                    </p>
+
+                    <div id="gacha-machine-box" class="my-4 w-36 h-36 rounded-full bg-white/20 backdrop-blur-md border-4 border-white/50 flex items-center justify-center shadow-inner relative">
+                        <div class="text-6xl select-none">🔮</div>
+                        <div class="absolute -bottom-2.5 px-3 py-0.5 rounded-full bg-amber-400 text-amber-950 font-extrabold text-[11px] shadow whitespace-nowrap">
+                            UR 4% • SSR 14% • SR 32% • R 50%
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-2 sm:gap-3 w-full max-w-xl mt-2">
+                        <button onclick="pullGacha(1)" class="btn-game py-2.5 px-2 rounded-2xl bg-amber-400 hover:bg-amber-300 text-amber-950 font-extrabold text-xs sm:text-sm flex flex-col items-center">
+                            <span>Quay x1</span>
+                            <span class="text-[11px] opacity-85">🦴 40</span>
+                        </button>
+                        <button onclick="pullGacha(5)" class="btn-game py-2.5 px-2 rounded-2xl bg-emerald-400 hover:bg-emerald-300 text-emerald-950 font-extrabold text-xs sm:text-sm flex flex-col items-center">
+                            <span>Quay x5</span>
+                            <span class="text-[11px] opacity-85">🦴 180</span>
+                        </button>
+                        <button onclick="pullGacha(10)" class="btn-game py-2.5 px-2 rounded-2xl bg-yellow-300 hover:bg-yellow-200 text-rose-900 font-extrabold text-xs sm:text-sm flex flex-col items-center border-2 border-white">
+                            <span>Quay x10 🔥</span>
+                            <span class="text-[11px] opacity-90">🦴 340 (Chắc SR+)</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 50 Pets Dex Filter & Grid -->
+            <div class="bg-white rounded-3xl p-4 sm:p-5 border-2 border-purple-100 shadow-sm">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <h3 class="font-display text-lg font-bold text-slate-800">
+                        🐾 Bộ Sưu Tập 50 Thú Béo (<span id="dex-owned-count" class="text-purple-600">0</span>/50)
+                    </h3>
+                    <div class="flex flex-wrap gap-1.5 text-xs font-extrabold">
+                        <button onclick="filterGachaPool('ALL')" class="gacha-flt px-2.5 py-1 rounded-full bg-purple-600 text-white" data-flt="ALL">Tất cả (50)</button>
+                        <button onclick="filterGachaPool('UR')" class="gacha-flt px-2.5 py-1 rounded-full bg-rose-100 text-rose-700" data-flt="UR">UR</button>
+                        <button onclick="filterGachaPool('SSR')" class="gacha-flt px-2.5 py-1 rounded-full bg-amber-100 text-amber-800" data-flt="SSR">SSR</button>
+                        <button onclick="filterGachaPool('SR')" class="gacha-flt px-2.5 py-1 rounded-full bg-purple-100 text-purple-700" data-flt="SR">SR</button>
+                        <button onclick="filterGachaPool('R')" class="gacha-flt px-2.5 py-1 rounded-full bg-sky-100 text-sky-700" data-flt="R">R</button>
+                    </div>
+                </div>
+                <div id="gacha-pool-list" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5 max-h-[60vh] overflow-y-auto pr-1"></div>
+            </div>
+        </section>
+
+        <!-- VIEW 4: SQUAD, LEADER SWAP, SKINS & ITEMS -->
+        <section id="view-squad" class="hidden space-y-4">
+            <!-- Sub-tabs inside Squad -->
+            <div class="grid grid-cols-3 gap-2 bg-white p-1.5 rounded-2xl border-2 border-slate-200 shadow-sm">
+                <button onclick="switchSquadSub('team')" id="sub-btn-team" class="py-2 rounded-xl font-extrabold text-xs sm:text-sm bg-emerald-500 text-white transition">🐾 Tướng & Đội</button>
+                <button onclick="switchSquadSub('skins')" id="sub-btn-skins" class="py-2 rounded-xl font-extrabold text-xs sm:text-sm text-slate-600 hover:bg-slate-100 transition">🎩 Trang Phục & Skin</button>
+                <button onclick="switchSquadSub('items')" id="sub-btn-items" class="py-2 rounded-xl font-extrabold text-xs sm:text-sm text-slate-600 hover:bg-slate-100 transition">🎒 Vật Phẩm & Kỹ Năng</button>
+            </div>
+
+            <!-- SUB-VIEW A: LEADER & TEAM -->
+            <div id="squad-sub-team" class="space-y-4">
+                <!-- Current Leader Card -->
+                <div class="bg-white rounded-3xl p-4 sm:p-5 border-2 border-amber-200 shadow-sm">
+                    <div class="flex flex-col sm:flex-row items-center gap-4">
+                        <div id="squad-leader-svg" class="w-28 h-28 shrink-0 bg-amber-50 rounded-3xl border-2 border-amber-200 p-1.5 anim-idle relative"></div>
+                        <div class="flex-1 text-center sm:text-left w-full">
+                            <div class="flex flex-wrap items-center justify-center sm:justify-start gap-1.5">
+                                <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold">👑 Nhân Vật Chính Ra Trận</span>
+                                <span id="squad-active-skin-badge" class="px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-700 text-xs font-extrabold">Skin: Mặc định</span>
+                            </div>
+                            <div class="mt-2 flex flex-wrap items-center justify-center sm:justify-start gap-2">
+                                <input id="input-player-name" type="text" maxlength="16" class="px-3 py-1.5 rounded-xl border-2 border-slate-200 focus:border-emerald-400 outline-none font-bold text-slate-800 text-sm w-44" placeholder="Tên người chơi / Bé Nị...">
+                                <button onclick="savePlayerName()" class="btn-game px-3.5 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white font-extrabold text-xs">Lưu tên</button>
+                            </div>
+                            <div class="mt-2.5 flex flex-wrap items-center justify-center sm:justify-start gap-2">
+                                <button onclick="setLeader('beni')" class="btn-game px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-extrabold text-xs">
+                                    🐶 Chọn Bé Nị làm chính
+                                </button>
+                                <button onclick="triggerDogPhotoUpload()" class="btn-game px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-amber-950 font-extrabold text-xs">
+                                    📸 Tải ảnh thật Bé Nị
+                                </button>
+                                <button id="btn-reset-dog-photo" onclick="resetDogPhoto()" class="hidden btn-game px-3 py-1.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 font-extrabold text-xs">
+                                    ↩️ Dùng hình vẽ
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Active 3 Teammates Slots -->
+                <div class="bg-white rounded-3xl p-4 sm:p-5 border-2 border-emerald-200 shadow-sm">
+                    <div class="flex items-center justify-between mb-3">
+                        <h3 class="font-display text-lg font-bold text-slate-800">🛡️ Đội Hình Hỗ Trợ (Tối đa 3 thú béo)</h3>
+                        <span id="squad-count-badge" class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700">0 / 3</span>
+                    </div>
+                    <div id="equipped-slots-grid" class="grid grid-cols-3 gap-2.5 sm:gap-3"></div>
+                    <div id="squad-stats-summary" class="mt-4 p-3 rounded-2xl bg-slate-50 border border-slate-200 flex flex-wrap justify-around gap-2 text-xs sm:text-sm font-extrabold text-slate-700"></div>
+                </div>
+
+                <!-- Owned Pets Collection (Can Equip as Teammate OR Swap as Main Leader!) -->
+                <div class="bg-white rounded-3xl p-4 sm:p-5 border-2 border-slate-200 shadow-sm">
+                    <h3 class="font-display text-lg font-bold text-slate-800 mb-1">🎒 Kho Thú Béo Đã Sở Hữu</h3>
+                    <p class="text-xs text-slate-500 mb-3">Bạn có thể bấm <b>"👑 Làm NV Chính"</b> để thay thế Bé Nị, hoặc <b>"➕ Vào Đội"</b> để đi hỗ trợ!</p>
+                    <div id="owned-pets-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5"></div>
+                </div>
+            </div>
+
+            <!-- SUB-VIEW B: SKINS & COSTUMES -->
+            <div id="squad-sub-skins" class="hidden space-y-4">
+                <div class="bg-white rounded-3xl p-4 sm:p-5 border-2 border-purple-200 shadow-sm">
+                    <div class="flex flex-col sm:flex-row items-center gap-4 mb-4 pb-4 border-b-2 border-purple-100">
+                        <div id="skin-preview-box" class="w-28 h-28 shrink-0 bg-gradient-to-br from-purple-50 to-amber-50 rounded-3xl border-2 border-purple-300 p-2 anim-idle relative shadow-inner"></div>
+                        <div class="text-center sm:text-left flex-1">
+                            <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+                                <h3 class="font-display text-xl font-bold text-slate-800">🎩 Tủ Đồ 30 Trang Phục & Skin</h3>
+                                <span id="skins-owned-count" class="px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-700 text-xs font-extrabold">1/28</span>
+                            </div>
+                            <p class="text-xs text-slate-500 mt-1">Mặc Skin sẽ hiển thị trực tiếp lên nhân vật chính (kể cả ảnh thật của Bé Nị!) và cộng thêm sức mạnh chiến đấu.</p>
+                            <div class="mt-2.5 flex flex-wrap justify-center sm:justify-start gap-1.5 text-xs font-extrabold">
+                                <button onclick="filterSkins('all')" class="skin-flt px-2.5 py-1 rounded-full bg-purple-600 text-white" data-sflt="all">Tất cả</button>
+                                <button onclick="filterSkins('cute')" class="skin-flt px-2.5 py-1 rounded-full bg-pink-100 text-pink-700" data-sflt="cute">🎀 Dễ thương</button>
+                                <button onclick="filterSkins('cool')" class="skin-flt px-2.5 py-1 rounded-full bg-slate-200 text-slate-700" data-sflt="cool">🕶️ Ngầu & Độc</button>
+                                <button onclick="filterSkins('german')" class="skin-flt px-2.5 py-1 rounded-full bg-amber-100 text-amber-800" data-sflt="german">🇩🇪 Đức & Học Đường</button>
+                                <button onclick="filterSkins('mythic')" class="skin-flt px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-700" data-sflt="mythic">✨ Thần Thoại</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="skins-shop-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5 max-h-[60vh] overflow-y-auto pr-1"></div>
+                </div>
+            </div>
+
+            <!-- SUB-VIEW C: ITEMS & PASSIVE SKILLS -->
+            <div id="squad-sub-items" class="hidden space-y-4">
+                <div class="bg-white rounded-3xl p-4 sm:p-5 border-2 border-sky-200 shadow-sm">
+                    <h3 class="font-display text-xl font-bold text-slate-800 mb-1">⚔️ Vật Phẩm Trang Bị & Kỹ Năng</h3>
+                    <p class="text-xs text-slate-500 mb-4">Mua và trang bị tối đa <b>2 Vật Phẩm</b> để cộng sức mạnh, hoặc nâng cấp Kỹ năng chiến đấu!</p>
+                    <div id="items-shop-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 5: COMPETITIVE RANKING & 1-OF-1 EXCLUSIVE RELICS -->
+        <section id="view-rank" class="hidden space-y-4">
+            <!-- Exclusive 1-of-1 World Relics Banner -->
+            <div class="bg-gradient-to-br from-slate-900 via-indigo-950 to-purple-950 rounded-3xl p-5 text-white border-4 border-amber-400 shadow-xl">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                    <div>
+                        <span class="px-2.5 py-0.5 rounded-full bg-rose-500 text-white text-[11px] font-black uppercase tracking-wider">🔥 Cạnh Tranh Toàn Server (1/1 Duy Nhất)</span>
+                        <h2 class="font-display text-2xl font-bold text-amber-300 mt-1">👑 Kho Báu Độc Quyền 1/1</h2>
+                        <p class="text-xs text-indigo-200 mt-0.5">
+                            Mỗi vật phẩm/skin dưới đây chỉ có <b>DUY NHẤT 1 SUẤT</b>. Ai đạt mốc Cúp 🏆 và bấm Tranh Đoạt trước sẽ sở hữu vĩnh viễn — người khác <b>không bao giờ nhận được nữa!</b>
+                        </p>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-sm px-4 py-2 rounded-2xl border border-amber-400/40 text-center shrink-0">
+                        <div class="text-[11px] text-amber-200 font-bold">Cúp của bạn</div>
+                        <div id="rank-my-trophies" class="font-display text-2xl font-black text-amber-300">🏆 120</div>
+                    </div>
+                </div>
+
+                <div id="exclusive-relics-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+            </div>
+
+            <!-- Live Competitive Leaderboard -->
+            <div class="bg-white rounded-3xl p-4 sm:p-5 border-2 border-amber-200 shadow-sm">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <div>
+                        <h3 class="font-display text-xl font-bold text-slate-800">🏆 Bảng Xếp Hạng Chiến Thần Tiếng Đức A1</h3>
+                        <p class="text-xs text-slate-500">Chiến thắng các màn đấu Zombie để nhận thêm <b>+35 đến +90 🏆</b> và vượt mặt các đối thủ!</p>
+                    </div>
+                    <span id="my-rank-position-badge" class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 font-extrabold text-xs">Hạng của bạn: #9</span>
+                </div>
+                <div id="leaderboard-list" class="space-y-2"></div>
+            </div>
+        </section>
+
+        <!-- VIEW 6: GERMAN A1 DICTIONARY -->
+        <section id="view-vocab" class="hidden space-y-4">
+            <div class="bg-white rounded-3xl p-4 sm:p-5 border-2 border-sky-200 shadow-sm">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                    <div>
+                        <h2 class="font-display text-xl font-bold text-slate-800">📖 Sổ Từ Vựng & Mẫu Câu A1</h2>
+                        <p class="text-xs text-slate-500">Đầy đủ 12 bài học — bấm 🔊 để nghe giọng Đức chuẩn (de-DE)!</p>
+                    </div>
+                    <select id="vocab-filter" onchange="renderVocabList()" class="px-3 py-2 rounded-xl border-2 border-sky-200 bg-sky-50 font-bold text-sm text-sky-900 outline-none">
+                        <option value="all">Tất cả 12 bài A1</option>
+                    </select>
+                </div>
+                <div id="vocab-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-[62vh] overflow-y-auto pr-1"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- BOTTOM NAVIGATION BAR (5 TABS) -->
+    <nav class="fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t-2 border-slate-200 shadow-[0_-4px_12px_rgba(0,0,0,0.06)]">
+        <div class="max-w-5xl mx-auto px-1.5 py-1.5 grid grid-cols-5 gap-1">
+            <button onclick="switchTab('map')" id="nav-map" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl font-extrabold text-[11px] sm:text-xs transition bg-emerald-100 text-emerald-700">
+                <span class="text-lg sm:text-xl leading-none mb-0.5">📘</span>
+                <span>Giáo Trình</span>
+            </button>
+            <button onclick="switchTab('gacha')" id="nav-gacha" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl font-extrabold text-[11px] sm:text-xs transition text-slate-500 hover:bg-slate-100">
+                <span class="text-lg sm:text-xl leading-none mb-0.5">🔮</span>
+                <span>Gacha 50</span>
+            </button>
+            <button onclick="switchTab('squad')" id="nav-squad" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl font-extrabold text-[11px] sm:text-xs transition text-slate-500 hover:bg-slate-100">
+                <span class="text-lg sm:text-xl leading-none mb-0.5">🐾</span>
+                <span>Đội & Skin</span>
+            </button>
+            <button onclick="switchTab('rank')" id="nav-rank" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl font-extrabold text-[11px] sm:text-xs transition text-slate-500 hover:bg-slate-100">
+                <span class="text-lg sm:text-xl leading-none mb-0.5">🏆</span>
+                <span>Đua Top</span>
+            </button>
+            <button onclick="switchTab('vocab')" id="nav-vocab" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl font-extrabold text-[11px] sm:text-xs transition text-slate-500 hover:bg-slate-100">
+                <span class="text-lg sm:text-xl leading-none mb-0.5">📖</span>
+                <span>Sổ A1</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- MODAL OVERLAY -->
+    <div id="modal-overlay" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+        <div id="modal-card" class="bg-white rounded-3xl max-w-lg w-full p-5 sm:p-6 shadow-2xl border-4 border-amber-200 anim-pop max-h-[90vh] overflow-y-auto">
+            <div id="modal-content"></div>
+        </div>
+    </div>
+
+    <!-- TOAST -->
+    <div id="toast-box" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 pointer-events-none transition-all duration-300 opacity-0 -translate-y-3">
+        <div id="toast-msg" class="px-4 py-2 rounded-full bg-slate-900 text-white text-xs sm:text-sm font-extrabold shadow-lg text-center"></div>
+    </div>
+
+    <script>
+        /* =========================================================================
+           1. VISUAL ART ENGINE: BÉ NỊ (REALISTIC), 50 CHUBBY PETS, SKINS & ZOMBIES
+           ========================================================================= */
+
+        function getRealisticDogSVG() {
+            return `
+            <svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <radialGradient id="bgGlow" cx="50%" cy="45%" r="55%"><stop offset="0%" stop-color="#fef3c7"/><stop offset="100%" stop-color="#e2e8f0"/></radialGradient>
+                    <radialGradient id="blackFur" cx="42%" cy="32%" r="65%"><stop offset="0%" stop-color="#334155"/><stop offset="45%" stop-color="#111827"/><stop offset="100%" stop-color="#030712"/></radialGradient>
+                    <radialGradient id="whiteMuzzle" cx="50%" cy="40%" r="58%"><stop offset="0%" stop-color="#ffffff"/><stop offset="72%" stop-color="#f1f5f9"/><stop offset="100%" stop-color="#cbd5e1"/></radialGradient>
+                    <radialGradient id="noseGrad" cx="40%" cy="30%" r="65%"><stop offset="0%" stop-color="#475569"/><stop offset="40%" stop-color="#0f172a"/><stop offset="100%" stop-color="#020617"/></radialGradient>
+                    <clipPath id="portraitClip"><circle cx="60" cy="60" r="55"/></clipPath>
+                </defs>
+                <circle cx="60" cy="60" r="56" fill="url(#bgGlow)" stroke="#f59e0b" stroke-width="3.5"/>
+                <g clip-path="url(#portraitClip)">
+                    <ellipse cx="60" cy="108" rx="44" ry="26" fill="#f8fafc"/>
+                    <path d="M34 44 C14 34 6 48 12 64 C6 70 14 82 28 76 C34 72 38 64 40 54 Z" fill="url(#blackFur)"/>
+                    <path d="M86 44 C106 34 114 48 108 64 C114 70 106 82 92 76 C86 72 82 64 80 54 Z" fill="url(#blackFur)"/>
+                    <ellipse cx="60" cy="62" rx="34" ry="32" fill="url(#blackFur)"/>
+                    <ellipse cx="44" cy="56" rx="7.2" ry="6.2" fill="#020617" transform="rotate(-6 44 56)"/>
+                    <circle cx="44" cy="56" r="3.2" fill="#000"/><ellipse cx="42" cy="53.8" rx="2.3" ry="1.5" fill="#fff" opacity="0.92"/>
+                    <ellipse cx="76" cy="56" rx="7.2" ry="6.2" fill="#020617" transform="rotate(6 76 56)"/>
+                    <circle cx="76" cy="56" r="3.2" fill="#000"/><ellipse cx="74" cy="53.8" rx="2.3" ry="1.5" fill="#fff" opacity="0.92"/>
+                    <path d="M56 54 Q60 48 64 54 Q79 62 79 75 Q79 90 60 92 Q41 90 41 75 Q41 62 56 54 Z" fill="url(#whiteMuzzle)"/>
+                    <path d="M50 67 C50 61 70 61 70 67 C70 73 64 76 60 76 C56 76 50 73 50 67 Z" fill="url(#noseGrad)"/>
+                    <ellipse cx="57" cy="65" rx="4" ry="1.6" fill="#cbd5e1" opacity="0.55"/>
+                    <line x1="60" y1="76" x2="60" y2="83" stroke="#334155" stroke-width="1.6"/>
+                    <path d="M51 82 Q55.5 85 60 83 Q64.5 85 69 82" fill="none" stroke="#334155" stroke-width="1.7" stroke-linecap="round"/>
+                    <path d="M46 74 Q32 72 22 76 M46 78 Q32 80 24 86 M74 74 Q88 72 98 76 M74 78 Q88 80 96 86" fill="none" stroke="#f8fafc" stroke-width="1.1" opacity="0.85"/>
+                </g>
+            </svg>`;
+        }
+
+        // Skin visual overlay rendered directly on top of the active Leader!
+        function getSkinOverlayHTML(skinId) {
+            if (!skinId || skinId === 'default') return '';
+            const overlays = {
+                // --- Cute ---
+                'skin_ribbon': `<div class="absolute -top-2 right-0 text-2xl drop-shadow pointer-events-none">🎀</div>`,
+                'skin_flower': `<div class="absolute -top-2.5 left-1/2 -translate-x-1/2 text-xl sm:text-2xl drop-shadow pointer-events-none">🌸🌼🌸</div>`,
+                'skin_strawberry': `<div class="absolute -top-3 left-1/2 -translate-x-1/2 text-2xl drop-shadow pointer-events-none">🍓</div><div class="absolute -bottom-1 -right-1 text-lg drop-shadow pointer-events-none">🍰</div>`,
+                'skin_boba': `<div class="absolute -top-2 right-0 text-xl drop-shadow pointer-events-none">💖</div><div class="absolute -bottom-1 -right-1.5 text-2xl drop-shadow pointer-events-none">🧋</div>`,
+                'skin_sleepy': `<div class="absolute -top-3 left-1/2 -translate-x-1/2 text-2xl drop-shadow pointer-events-none">💤</div><div class="absolute -bottom-1 -left-1 text-xl drop-shadow pointer-events-none">🧸</div>`,
+                'skin_frog_hat': `<div class="absolute -top-3.5 left-1/2 -translate-x-1/2 text-2xl sm:text-3xl drop-shadow pointer-events-none">🐸</div>`,
+                'skin_butterfly': `<div class="absolute -top-2 -left-1 text-xl drop-shadow pointer-events-none">🦋</div><div class="absolute -top-2 -right-1 text-xl drop-shadow pointer-events-none">🦋</div>`,
+                'skin_santa': `<div class="absolute -top-3.5 left-1/2 -translate-x-1/2 text-2xl sm:text-3xl drop-shadow pointer-events-none">🎅</div><div class="absolute -bottom-1 -right-1 text-lg pointer-events-none">🎁</div>`,
+
+                // --- Cool & Funny ---
+                'skin_cool': `<div class="absolute top-[36%] left-1/2 -translate-x-1/2 text-xl sm:text-2xl drop-shadow pointer-events-none">🕶️</div>`,
+                'skin_gamer': `<div class="absolute -top-2.5 left-1/2 -translate-x-1/2 text-2xl sm:text-3xl drop-shadow pointer-events-none">🎧</div><div class="absolute -bottom-1 -right-1 text-lg pointer-events-none">🎮</div>`,
+                'skin_pirate': `<div class="absolute -top-3 left-1/2 -translate-x-1/2 text-2xl sm:text-3xl drop-shadow pointer-events-none">🏴‍☠️</div><div class="absolute -bottom-1 -right-1 text-xl pointer-events-none">⚔️</div>`,
+                'skin_ninja': `<div class="absolute -top-2.5 left-1/2 -translate-x-1/2 text-2xl drop-shadow pointer-events-none">🥷</div><div class="absolute -bottom-1 -left-1 text-lg pointer-events-none">💨</div>`,
+                'skin_chef': `<div class="absolute -top-3.5 left-1/2 -translate-x-1/2 text-2xl sm:text-3xl drop-shadow pointer-events-none">👨‍🍳</div><div class="absolute -bottom-1 -right-1 text-xl pointer-events-none">🍳</div>`,
+                'skin_detective': `<div class="absolute -top-3 left-1/2 -translate-x-1/2 text-2xl drop-shadow pointer-events-none">🕵️</div><div class="absolute -bottom-1 -right-1 text-xl pointer-events-none">🔍</div>`,
+                'skin_cowboy': `<div class="absolute -top-3.5 left-1/2 -translate-x-1/2 text-2xl sm:text-3xl drop-shadow pointer-events-none">🤠</div>`,
+                'skin_rockstar': `<div class="absolute top-[34%] left-1/2 -translate-x-1/2 text-xl drop-shadow pointer-events-none">🕶️</div><div class="absolute -bottom-1 -right-1 text-2xl drop-shadow pointer-events-none">🎸</div>`,
+
+                // --- German & School ---
+                'skin_oktober': `<div class="absolute -top-3 left-1/2 -translate-x-1/2 text-2xl sm:text-3xl drop-shadow-md pointer-events-none">🎩</div><div class="absolute -bottom-1 -right-1 text-xl drop-shadow pointer-events-none">🥨</div>`,
+                'skin_grad': `<div class="absolute -top-3.5 left-1/2 -translate-x-1/2 text-2xl sm:text-3xl drop-shadow pointer-events-none">🎓</div><div class="absolute -bottom-1 -right-1 text-lg pointer-events-none">📜</div>`,
+                'skin_berlin': `<div class="absolute -top-2.5 left-1/2 -translate-x-1/2 text-2xl drop-shadow pointer-events-none">🇩🇪</div><div class="absolute -bottom-1 -right-1 text-xl pointer-events-none">⚽</div>`,
+                'skin_nerd': `<div class="absolute top-[35%] left-1/2 -translate-x-1/2 text-xl sm:text-2xl drop-shadow pointer-events-none">👓</div><div class="absolute -bottom-1 -right-1 text-xl pointer-events-none">📚</div>`,
+                'skin_artist': `<div class="absolute -top-3 left-1/2 -translate-x-1/2 text-2xl drop-shadow pointer-events-none">🎨</div><div class="absolute -bottom-1 -left-1 text-lg pointer-events-none">🖌️</div>`,
+                'skin_doctor': `<div class="absolute -top-3 left-1/2 -translate-x-1/2 text-2xl drop-shadow pointer-events-none">🩺</div><div class="absolute -bottom-1 -right-1 text-lg pointer-events-none">💊</div>`,
+
+                // --- Mythic & Royal ---
+                'skin_wizard': `<div class="absolute -top-3.5 left-1/2 -translate-x-1/2 text-2xl sm:text-3xl drop-shadow-md pointer-events-none">🧙‍♂️</div><div class="absolute -bottom-1 -right-1 text-xl pointer-events-none">🪄</div>`,
+                'skin_crown': `<div class="absolute -top-3.5 left-1/2 -translate-x-1/2 text-2xl sm:text-3xl drop-shadow-md pointer-events-none">👑</div><div class="absolute -inset-0.5 rounded-full border-2 border-amber-400/80 pointer-events-none"></div>`,
+                'skin_halo': `<div class="absolute -top-3.5 left-1/2 -translate-x-1/2 text-2xl sm:text-3xl drop-shadow-md pointer-events-none">😇</div><div class="absolute -inset-1 rounded-full border-2 border-yellow-300 shadow-[0_0_12px_rgba(253,224,71,0.85)] pointer-events-none"></div>`,
+                'skin_astro': `<div class="absolute -inset-1 rounded-full border-4 border-sky-300/80 bg-sky-200/10 pointer-events-none"></div><div class="absolute -top-3 left-1/2 -translate-x-1/2 text-2xl pointer-events-none">🚀</div>`,
+                'skin_demon': `<div class="absolute -top-3 left-1/2 -translate-x-1/2 text-2xl drop-shadow pointer-events-none">😈</div><div class="absolute -inset-0.5 rounded-full border-2 border-rose-500/80 shadow-[0_0_12px_rgba(244,63,94,0.7)] pointer-events-none"></div>`,
+                'skin_phoenix': `<div class="absolute -inset-1 rounded-full border-2 border-orange-400 shadow-[0_0_15px_rgba(251,146,60,0.9)] pointer-events-none"></div><div class="absolute -top-3 left-1/2 -translate-x-1/2 text-2xl pointer-events-none">🔥🦅🔥</div>`,
+
+                // --- 1-of-1 Exclusive Skins ---
+                'skin_dragon': `<div class="absolute -inset-1 rounded-full border-4 border-amber-400 shadow-[0_0_16px_rgba(245,158,11,0.95)] pointer-events-none"></div><div class="absolute -top-3 left-1/2 -translate-x-1/2 text-2xl sm:text-3xl drop-shadow-md pointer-events-none">🔥👑🔥</div>`,
+                'skin_galaxy': `<div class="absolute -inset-1 rounded-full border-4 border-fuchsia-400/90 shadow-[0_0_18px_rgba(232,121,249,0.95)] pointer-events-none"></div><div class="absolute -top-3 left-1/2 -translate-x-1/2 text-2xl pointer-events-none">✨🌟✨</div>`
+            };
+            return overlays[skinId] || '';
+        }
+
+        // Render active leader (either Bé Nị or any owned chubby pet!) + active Skin overlay
+        function getLeaderHTML() {
+            let base = '';
+            if (state.activeLeader === 'beni') {
+                base = state.dogPhoto
+                    ? `<img src="${state.dogPhoto}" alt="${state.playerName}" class="dog-photo-frame">`
+                    : getRealisticDogSVG();
+            } else {
+                const pet = PET_CATALOG.find(p => p.id === state.activeLeader);
+                base = pet ? getPetSVG(pet) : getRealisticDogSVG();
+            }
+            return `<div class="relative w-full h-full">${base}${getSkinOverlayHTML(state.equippedSkin)}</div>`;
+        }
+
+        // Procedural Cute Chubby SVG Generator for all 50 pets!
+        function getPetSVG(petOrId) {
+            const pet = typeof petOrId === 'string' ? PET_CATALOG.find(p => p.id === petOrId) : petOrId;
+            if (!pet) return getRealisticDogSVG();
+            const { species, c1, c2, stroke, hat } = pet;
+
+            let ears = '';
+            let faceExtra = '';
+
+            if (species === 'cat' || species === 'fox') {
+                ears = `<path d="M30 44 L24 18 L48 30 Z" fill="${c1}" stroke="${stroke}" stroke-width="2.4" stroke-linejoin="round"/>
+                        <path d="M90 44 L96 18 L72 30 Z" fill="${c1}" stroke="${stroke}" stroke-width="2.4" stroke-linejoin="round"/>`;
+                faceExtra = `<polygon points="57,62 63,62 60,66" fill="#f43f5e"/><path d="M52 68 Q56 72 60 67 Q64 72 68 68" fill="none" stroke="${stroke}" stroke-width="2" stroke-linecap="round"/>`;
+            } else if (species === 'bunny') {
+                ears = `<ellipse cx="42" cy="24" rx="8" ry="22" fill="${c1}" stroke="${stroke}" stroke-width="2.2" transform="rotate(-10 42 24)"/>
+                        <ellipse cx="42" cy="24" rx="4" ry="14" fill="#fda4af" transform="rotate(-10 42 24)"/>
+                        <ellipse cx="78" cy="24" rx="8" ry="22" fill="${c1}" stroke="${stroke}" stroke-width="2.2" transform="rotate(10 78 24)"/>
+                        <ellipse cx="78" cy="24" rx="4" ry="14" fill="#fda4af" transform="rotate(10 78 24)"/>`;
+                faceExtra = `<polygon points="57,62 63,62 60,66" fill="#fb7185"/><path d="M54 68 Q60 72 66 68" fill="none" stroke="${stroke}" stroke-width="2"/>`;
+            } else if (species === 'hamster' || species === 'bear' || species === 'panda' || species === 'koala') {
+                ears = `<circle cx="32" cy="34" r="11" fill="${species === 'panda' ? '#1e293b' : c1}" stroke="${stroke}" stroke-width="2.2"/>
+                        <circle cx="88" cy="34" r="11" fill="${species === 'panda' ? '#1e293b' : c1}" stroke="${stroke}" stroke-width="2.2"/>
+                        <circle cx="32" cy="34" r="5" fill="#fda4af" opacity="${species === 'panda' ? 0 : 0.8}"/>
+                        <circle cx="88" cy="34" r="5" fill="#fda4af" opacity="${species === 'panda' ? 0 : 0.8}"/>`;
+                faceExtra = `<ellipse cx="60" cy="61" rx="5" ry="3.5" fill="#1e293b"/><path d="M54 67 Q60 71 66 67" fill="none" stroke="${stroke}" stroke-width="2" stroke-linecap="round"/>`;
+            } else if (species === 'duck' || species === 'penguin' || species === 'owl') {
+                ears = `<path d="M56 26 Q60 16 65 26" fill="none" stroke="${stroke}" stroke-width="3" stroke-linecap="round"/>`;
+                faceExtra = `<ellipse cx="60" cy="62" rx="10" ry="5.5" fill="#fb923c" stroke="#c2410c" stroke-width="1.6"/>`;
+            } else if (species === 'frog') {
+                ears = `<circle cx="40" cy="34" r="11" fill="${c1}" stroke="${stroke}" stroke-width="2.2"/>
+                        <circle cx="80" cy="34" r="11" fill="${c1}" stroke="${stroke}" stroke-width="2.2"/>`;
+                faceExtra = `<path d="M46 64 Q60 73 74 64" fill="none" stroke="${stroke}" stroke-width="2.4" stroke-linecap="round"/>`;
+            } else if (species === 'piggy') {
+                ears = `<path d="M32 42 L26 24 L46 32 Z" fill="${c1}" stroke="${stroke}" stroke-width="2.2"/>
+                        <path d="M88 42 L94 24 L74 32 Z" fill="${c1}" stroke="${stroke}" stroke-width="2.2"/>`;
+                faceExtra = `<ellipse cx="60" cy="63" rx="12" ry="8" fill="#fda4af" stroke="${stroke}" stroke-width="1.8"/>
+                             <circle cx="56" cy="63" r="2.2" fill="${stroke}"/><circle cx="64" cy="63" r="2.2" fill="${stroke}"/>`;
+            } else if (species === 'capybara') {
+                ears = `<circle cx="36" cy="36" r="7.5" fill="${stroke}"/><circle cx="84" cy="36" r="7.5" fill="${stroke}"/>
+                        <circle cx="60" cy="24" r="9" fill="#fb923c" stroke="#c2410c" stroke-width="1.8"/><ellipse cx="64" cy="15" rx="4.5" ry="2.2" fill="#22c55e" transform="rotate(-20 64 15)"/>`;
+                faceExtra = `<ellipse cx="60" cy="64" rx="13" ry="9" fill="${stroke}" opacity="0.75"/><path d="M55 67 Q60 70 65 67" fill="none" stroke="#fff" stroke-width="1.8"/>`;
+            } else { // seal / corgi / whale / otter
+                ears = `<ellipse cx="26" cy="76" rx="10" ry="6" fill="${c1}" stroke="${stroke}" stroke-width="2" transform="rotate(-25 26 76)"/>
+                        <ellipse cx="94" cy="76" rx="10" ry="6" fill="${c1}" stroke="${stroke}" stroke-width="2" transform="rotate(25 94 76)"/>`;
+                faceExtra = `<ellipse cx="60" cy="60" rx="4.5" ry="3" fill="#1e293b"/><path d="M54 66 Q60 70 66 66" fill="none" stroke="${stroke}" stroke-width="2"/>`;
+            }
+
+            const eyeHTML = species === 'capybara'
+                ? `<path d="M41 54 Q46 51 51 54 M69 54 Q74 51 79 54" fill="none" stroke="#1e293b" stroke-width="2.6" stroke-linecap="round"/>`
+                : species === 'panda'
+                    ? `<ellipse cx="46" cy="54" rx="8" ry="6" fill="#1e293b" transform="rotate(-18 46 54)"/><circle cx="46" cy="54" r="2.4" fill="#fff"/>
+                       <ellipse cx="74" cy="54" rx="8" ry="6" fill="#1e293b" transform="rotate(18 74 54)"/><circle cx="74" cy="54" r="2.4" fill="#fff"/>`
+                    : `<circle cx="46" cy="54" r="4.6" fill="#0f172a"/><circle cx="44.6" cy="52.6" r="1.6" fill="#fff"/>
+                       <circle cx="74" cy="54" r="4.6" fill="#0f172a"/><circle cx="72.6" cy="52.6" r="1.6" fill="#fff"/>`;
+
+            const hatHTML = hat ? `<text x="60" y="25" text-anchor="middle" font-size="20">${hat}</text>` : '';
+
+            return `
+            <svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="60" cy="107" rx="36" ry="7" fill="rgba(0,0,0,0.14)"/>
+                ${ears}
+                <!-- Ultra Chubby Round Body -->
+                <ellipse cx="60" cy="68" rx="40" ry="36" fill="${c1}" stroke="${stroke}" stroke-width="2.6"/>
+                <!-- Soft Chubby Belly -->
+                <ellipse cx="60" cy="82" rx="26" ry="18" fill="${c2}"/>
+                <!-- Cute Paws -->
+                <ellipse cx="42" cy="99" rx="8.5" ry="5" fill="${c2}" stroke="${stroke}" stroke-width="1.8"/>
+                <ellipse cx="78" cy="99" rx="8.5" ry="5" fill="${c2}" stroke="${stroke}" stroke-width="1.8"/>
+                <!-- Rosy Cheeks -->
+                <ellipse cx="36" cy="62" rx="5.5" ry="3.2" fill="#fb7185" opacity="0.65"/>
+                <ellipse cx="84" cy="62" rx="5.5" ry="3.2" fill="#fb7185" opacity="0.65"/>
+                ${eyeHTML}
+                ${faceExtra}
+                ${hatHTML}
+            </svg>`;
+        }
+
+        function getZombieSVG(variant = 0) {
+            const palettes = [
+                { skin: '#84cc16', dark: '#4d7c0f', shirt: '#7c3aed', badge: 'A1' },
+                { skin: '#6ee7b7', dark: '#059669', shirt: '#ea580c', badge: 'DER' },
+                { skin: '#a3e635', dark: '#3f6212', shirt: '#2563eb', badge: 'DATIV' },
+                { skin: '#c084fc', dark: '#6b21a8', shirt: '#be123c', badge: 'BOSS' }
+            ];
+            const p = palettes[variant % palettes.length];
+            const isBoss = variant === 3;
+            return `
+            <svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="60" cy="108" rx="32" ry="7" fill="rgba(0,0,0,0.28)"/>
+                ${isBoss ? `<path d="M38 24 L47 8 L60 19 L73 8 L82 24 Z" fill="#facc15" stroke="#ca8a04" stroke-width="2.2"/>` : ''}
+                <rect x="44" y="84" width="11" height="22" rx="5" fill="#334155"/>
+                <rect x="65" y="84" width="11" height="22" rx="5" fill="#334155"/>
+                <rect x="38" y="58" width="44" height="32" rx="10" fill="${p.shirt}"/>
+                <text x="60" y="78" text-anchor="middle" fill="#fff" font-size="10" font-weight="900" font-family="Fredoka, sans-serif">${p.badge}</text>
+                <rect x="14" y="62" width="28" height="10" rx="5" fill="${p.skin}" stroke="${p.dark}" stroke-width="1.5"/>
+                <rect x="18" y="70" width="24" height="9" rx="4.5" fill="${p.skin}" stroke="${p.dark}" stroke-width="1.5"/>
+                <rect x="34" y="22" width="52" height="44" rx="16" fill="${p.skin}" stroke="${p.dark}" stroke-width="2.5"/>
+                <circle cx="48" cy="43" r="7.5" fill="#fef9c3" stroke="${p.dark}" stroke-width="1.5"/><circle cx="46" cy="43" r="3" fill="#0f172a"/>
+                <circle cx="71" cy="44" r="5.5" fill="#fef9c3" stroke="${p.dark}" stroke-width="1.5"/><circle cx="69.5" cy="44" r="2.2" fill="#0f172a"/>
+                <rect x="47" y="54" width="24" height="7" rx="3.5" fill="#1e293b"/>
+                <rect x="52" y="54" width="5" height="4" rx="1" fill="#fff"/><rect x="62" y="57" width="4" height="4" rx="1" fill="#fff"/>
+            </svg>`;
+        }
+
+        /* =========================================================================
+           2. 50 CHUBBY GACHA PETS CATALOG (R, SR, SSR, UR)
+           ========================================================================= */
+
+        const PET_CATALOG = [
+            // --- 25 R (Cute Starter Chubbies) ---
+            { id:'p01', name:'Hải Cẩu Béo', de:'Die dicke Robbe', rarity:'R', species:'seal', c1:'#cbd5e1', c2:'#f8fafc', stroke:'#475569', hat:'', atk:8, hp:35, heal:4, crit:0, gold:0 },
+            { id:'p02', name:'Mều Tròn Cam', de:'Die runde Katze', rarity:'R', species:'cat', c1:'#fdba74', c2:'#fff7ed', stroke:'#c2410c', hat:'', atk:11, hp:22, heal:0, crit:0.08, gold:0 },
+            { id:'p03', name:'Hamster Mập', de:'Der fette Hamster', rarity:'R', species:'hamster', c1:'#fcd34d', c2:'#fffbeb', stroke:'#b45309', hat:'', atk:9, hp:28, heal:0, crit:0.04, gold:0.12 },
+            { id:'p04', name:'Vịt Béo Lười', de:'Die faule Ente', rarity:'R', species:'duck', c1:'#fde047', c2:'#fefce8', stroke:'#ca8a04', hat:'', atk:10, hp:26, heal:3, crit:0, gold:0.05 },
+            { id:'p05', name:'Thỏ Béo Trắng', de:'Der dicke Hase', rarity:'R', species:'bunny', c1:'#f8fafc', c2:'#fff1f2', stroke:'#94a3b8', hat:'', atk:10, hp:25, heal:3, crit:0.05, gold:0 },
+            { id:'p06', name:'Ếch Xanh Mập', de:'Der grüne Frosch', rarity:'R', species:'frog', c1:'#86efac', c2:'#f0fdf4', stroke:'#15803d', hat:'', atk:9, hp:30, heal:4, crit:0, gold:0 },
+            { id:'p07', name:'Heo Hồng Ù', de:'Das rosa Schwein', rarity:'R', species:'piggy', c1:'#fbcfe8', c2:'#fdf2f8', stroke:'#be185d', hat:'', atk:8, hp:38, heal:3, crit:0, gold:0.08 },
+            { id:'p08', name:'Gấu Nâu Mũm', de:'Der Braunbär', rarity:'R', species:'bear', c1:'#d6a77a', c2:'#fef3c7', stroke:'#78350f', hat:'', atk:12, hp:30, heal:0, crit:0.04, gold:0 },
+            { id:'p09', name:'Cánh Cụt Tròn', de:'Der Pinguin', rarity:'R', species:'penguin', c1:'#64748b', c2:'#f8fafc', stroke:'#1e293b', hat:'', atk:10, hp:28, heal:0, crit:0.06, gold:0.05 },
+            { id:'p10', name:'Cú Mèo Ngái Ngủ', de:'Die kleine Eule', rarity:'R', species:'owl', c1:'#c4b5fd', c2:'#f5f3ff', stroke:'#5b21b6', hat:'', atk:11, hp:24, heal:0, crit:0.08, gold:0 },
+            { id:'p11', name:'Mều Xám Lười', de:'Die graue Katze', rarity:'R', species:'cat', c1:'#94a3b8', c2:'#f1f5f9', stroke:'#334155', hat:'', atk:10, hp:26, heal:2, crit:0.05, gold:0 },
+            { id:'p12', name:'Koala Ôm Cây', de:'Der Koala', rarity:'R', species:'koala', c1:'#cbd5e1', c2:'#ffffff', stroke:'#475569', hat:'🍃', atk:9, hp:34, heal:4, crit:0, gold:0 },
+            { id:'p13', name:'Cáo Đỏ Mũm', de:'Der kleine Fuchs', rarity:'R', species:'fox', c1:'#fb923c', c2:'#fff7ed', stroke:'#9a3412', hat:'', atk:12, hp:22, heal:0, crit:0.09, gold:0 },
+            { id:'p14', name:'Hải Cẩu Tuyết', de:'Die Schneerobbe', rarity:'R', species:'seal', c1:'#e0f2fe', c2:'#ffffff', stroke:'#0284c7', hat:'❄️', atk:9, hp:36, heal:4, crit:0, gold:0 },
+            { id:'p15', name:'Hamster Hạt Dẻ', de:'Der Nuss-Hamster', rarity:'R', species:'hamster', c1:'#d97706', c2:'#fef3c7', stroke:'#78350f', hat:'🌰', atk:10, hp:28, heal:0, crit:0.05, gold:0.10 },
+            { id:'p16', name:'Thỏ Dâu Tây', de:'Der Erdbeer-Hase', rarity:'R', species:'bunny', c1:'#fda4af', c2:'#fff1f2', stroke:'#be123c', hat:'🍓', atk:11, hp:26, heal:3, crit:0.05, gold:0 },
+            { id:'p17', name:'Vịt Sữa Trắng', de:'Die weiße Ente', rarity:'R', species:'duck', c1:'#f8fafc', c2:'#fefce8', stroke:'#64748b', hat:'', atk:10, hp:28, heal:3, crit:0, gold:0.08 },
+            { id:'p18', name:'Ếch Lá Sen', de:'Der Teichfrosch', rarity:'R', species:'frog', c1:'#4ade80', c2:'#dcfce7', stroke:'#166534', hat:'🌿', atk:10, hp:32, heal:5, crit:0, gold:0 },
+            { id:'p19', name:'Heo Mê Bánh', de:'Das Brot-Schwein', rarity:'R', species:'piggy', c1:'#f9a8d4', c2:'#fdf2f8', stroke:'#9d174d', hat:'🥨', atk:9, hp:40, heal:2, crit:0, gold:0.10 },
+            { id:'p20', name:'Gấu Bông Kem', de:'Der Creme-Bär', rarity:'R', species:'bear', c1:'#fde68a', c2:'#fffbeb', stroke:'#b45309', hat:'', atk:11, hp:32, heal:3, crit:0, gold:0 },
+            { id:'p21', name:'Mều Mướp Béo', de:'Der Tiger-Kater', rarity:'R', species:'cat', c1:'#fcd34d', c2:'#fffbeb', stroke:'#92400e', hat:'', atk:13, hp:24, heal:0, crit:0.08, gold:0 },
+            { id:'p22', name:'Cánh Cụt Xanh', de:'Der Eis-Pinguin', rarity:'R', species:'penguin', c1:'#38bdf8', c2:'#f0f9ff', stroke:'#0369a1', hat:'', atk:11, hp:28, heal:0, crit:0.07, gold:0.05 },
+            { id:'p23', name:'Thỏ Cà Rốt', de:'Der Karotten-Hase', rarity:'R', species:'bunny', c1:'#fed7aa', c2:'#fff7ed', stroke:'#c2410c', hat:'🥕', atk:11, hp:27, heal:2, crit:0.06, gold:0 },
+            { id:'p24', name:'Cú Nâu Trí Tuệ', de:'Die kluge Eule', rarity:'R', species:'owl', c1:'#b45309', c2:'#fef3c7', stroke:'#451a03', hat:'🎓', atk:12, hp:26, heal:0, crit:0.08, gold:0.06 },
+            { id:'p25', name:'Rái Cá Mập', de:'Der dicke Otter', rarity:'R', species:'seal', c1:'#a16207', c2:'#fef3c7', stroke:'#713f12', hat:'🐚', atk:11, hp:34, heal:3, crit:0.04, gold:0.05 },
+
+            // --- 14 SR (Super Cute Specialists) ---
+            { id:'p26', name:'Mều Trà Sữa', de:'Die Milchtee-Katze', rarity:'SR', species:'cat', c1:'#e7c6a5', c2:'#fffbeb', stroke:'#78350f', hat:'🧋', atk:16, hp:38, heal:4, crit:0.10, gold:0.10 },
+            { id:'p27', name:'Hamster Phô Mai', de:'Der Käse-Hamster', rarity:'SR', species:'hamster', c1:'#fbbf24', c2:'#fefce8', stroke:'#92400e', hat:'🧀', atk:15, hp:36, heal:0, crit:0.08, gold:0.22 },
+            { id:'p28', name:'Hải Cẩu Đầu Bếp', de:'Der Koch-Seehund', rarity:'SR', species:'seal', c1:'#94a3b8', c2:'#f8fafc', stroke:'#334155', hat:'👨‍🍳', atk:14, hp:48, heal:7, crit:0.05, gold:0.10 },
+            { id:'p29', name:'Vịt Đeo Nơ Hồng', de:'Die schicke Ente', rarity:'SR', species:'duck', c1:'#facc15', c2:'#fef9c3', stroke:'#a16207', hat:'🎀', atk:17, hp:36, heal:5, crit:0.08, gold:0.12 },
+            { id:'p30', name:'Thỏ Bánh Ngọt', de:'Der Kuchen-Hase', rarity:'SR', species:'bunny', c1:'#f9a8d4', c2:'#fff1f2', stroke:'#9d174d', hat:'🍰', atk:16, hp:40, heal:6, crit:0.06, gold:0.10 },
+            { id:'p31', name:'Ếch Hoàng Tử', de:'Der Froschkönig', rarity:'SR', species:'frog', c1:'#22c55e', c2:'#dcfce7', stroke:'#14532d', hat:'👑', atk:16, hp:45, heal:6, crit:0.08, gold:0.10 },
+            { id:'p32', name:'Gấu Bắc Cực Ù', de:'Der Eisbär', rarity:'SR', species:'bear', c1:'#f1f5f9', c2:'#ffffff', stroke:'#475569', hat:'🧣', atk:18, hp:50, heal:0, crit:0.10, gold:0.05 },
+            { id:'p33', name:'Cáo Tuyết Tròn', de:'Der Schneefuchs', rarity:'SR', species:'fox', c1:'#e2e8f0', c2:'#ffffff', stroke:'#475569', hat:'❄️', atk:19, hp:34, heal:0, crit:0.14, gold:0.08 },
+            { id:'p34', name:'Heo May Mắn', de:'Das Glücksschwein', rarity:'SR', species:'piggy', c1:'#f472b6', c2:'#fce7f3', stroke:'#831843', hat:'🍀', atk:14, hp:46, heal:4, crit:0.05, gold:0.25 },
+            { id:'p35', name:'Cánh Cụt Thuyền Trưởng', de:'Kapitän Pinguin', rarity:'SR', species:'penguin', c1:'#1e3a8a', c2:'#f8fafc', stroke:'#0f172a', hat:'⚓', atk:18, hp:42, heal:0, crit:0.12, gold:0.10 },
+            { id:'p36', name:'Cú Giáo Sư A1', de:'Professor Eule', rarity:'SR', species:'owl', c1:'#818cf8', c2:'#eef2ff', stroke:'#3730a3', hat:'📚', atk:17, hp:38, heal:3, crit:0.12, gold:0.15 },
+            { id:'p37', name:'Koala Ngủ Gật', de:'Der Schlaf-Koala', rarity:'SR', species:'koala', c1:'#94a3b8', c2:'#f8fafc', stroke:'#334155', hat:'💤', atk:14, hp:54, heal:8, crit:0, gold:0.08 },
+            { id:'p38', name:'Mều Pháp Sư', de:'Die Zauberkatze', rarity:'SR', species:'cat', c1:'#a855f7', c2:'#faf5ff', stroke:'#581c87', hat:'🧙', atk:20, hp:34, heal:0, crit:0.15, gold:0.08 },
+            { id:'p39', name:'Capybara Tắm Suối', de:'Das Spa-Capybara', rarity:'SR', species:'capybara', c1:'#a16207', c2:'#fef3c7', stroke:'#713f12', hat:'♨️', atk:15, hp:52, heal:8, crit:0.05, gold:0.12 },
+
+            // --- 8 SSR (Elite Chubby Heroes) ---
+            { id:'p40', name:'Capybara Chill', de:'Das coole Wasserschwein', rarity:'SSR', species:'capybara', c1:'#b45309', c2:'#fde68a', stroke:'#78350f', hat:'', atk:22, hp:65, heal:10, crit:0.12, gold:0.20 },
+            { id:'p41', name:'Gấu Trúc Bụng Bự', de:'Der große Panda', rarity:'SSR', species:'panda', c1:'#ffffff', c2:'#f1f5f9', stroke:'#0f172a', hat:'🎋', atk:28, hp:55, heal:0, crit:0.20, gold:0.15 },
+            { id:'p42', name:'Hải Cẩu Hoàng Gia', de:'König Robbe', rarity:'SSR', species:'seal', c1:'#bae6fd', c2:'#ffffff', stroke:'#0369a1', hat:'👑', atk:23, hp:70, heal:11, crit:0.10, gold:0.18 },
+            { id:'p43', name:'Mều Thần Tài', de:'Die Glückskatze', rarity:'SSR', species:'cat', c1:'#fde047', c2:'#fffbeb', stroke:'#b45309', hat:'💰', atk:24, hp:52, heal:4, crit:0.15, gold:0.35 },
+            { id:'p44', name:'Hamster Siêu Nhân', de:'Super-Hamster', rarity:'SSR', species:'hamster', c1:'#fb923c', c2:'#fff7ed', stroke:'#9a3412', hat:'⚡', atk:27, hp:50, heal:0, crit:0.22, gold:0.18 },
+            { id:'p45', name:'Vịt Bá Tước Đức', de:'Graf Ente', rarity:'SSR', species:'duck', c1:'#fef08a', c2:'#ffffff', stroke:'#a16207', hat:'🎩', atk:25, hp:58, heal:8, crit:0.14, gold:0.20 },
+            { id:'p46', name:'Thỏ Mặt Trăng', de:'Der Mondhase', rarity:'SSR', species:'bunny', c1:'#e9d5ff', c2:'#ffffff', stroke:'#6b21a8', hat:'🌙', atk:26, hp:54, heal:9, crit:0.16, gold:0.15 },
+            { id:'p47', name:'Cáo Chín Đuôi Béo', de:'Der dicke Neunschwanz', rarity:'SSR', species:'fox', c1:'#fca5a5', c2:'#fff1f2', stroke:'#991b1b', hat:'🔥', atk:30, hp:52, heal:0, crit:0.24, gold:0.12 },
+
+            // --- 3 UR (Mythic Ultra Chubby Legends!) ---
+            { id:'p48', name:'Gấu Trúc Thiên Thần', de:'Engel-Panda (UR)', rarity:'UR', species:'panda', c1:'#fef9c3', c2:'#ffffff', stroke:'#b45309', hat:'👼', atk:38, hp:80, heal:14, crit:0.25, gold:0.30 },
+            { id:'p49', name:'Capybara Hoàng Đế', de:'Kaiser Capybara (UR)', rarity:'UR', species:'capybara', c1:'#f59e0b', c2:'#fef3c7', stroke:'#78350f', hat:'👑', atk:36, hp:95, heal:16, crit:0.22, gold:0.35 },
+            { id:'p50', name:'Mều Vũ Trụ Béo Ú', de:'Galaxie-Katze (UR)', rarity:'UR', species:'cat', c1:'#c084fc', c2:'#fae8ff', stroke:'#581c87', hat:'🌟', atk:42, hp:75, heal:10, crit:0.30, gold:0.30 }
+        ];
+
+        /* =========================================================================
+           3. SKINS, ITEMS & COMPETITIVE 1-OF-1 EXCLUSIVE RELICS
+           ========================================================================= */
+
+        const SKINS_CATALOG = [
+            { id: 'default', cat: 'cute', name: 'Mặc Định', desc: 'Vẻ đẹp tự nhiên chuẩn chỉnh', icon: '✨', cost: 0, atk: 0, hp: 0, crit: 0 },
+
+            // --- DỄ THƯƠNG (CUTE) ---
+            { id: 'skin_ribbon', cat: 'cute', name: 'Nơ Hồng Siêu Cấp', desc: '+6 Công, +15 Máu', icon: '🎀', cost: 50, atk: 6, hp: 15, crit: 0.03 },
+            { id: 'skin_flower', cat: 'cute', name: 'Vòng Hoa Mùa Xuân', desc: '+7 Công, +22 Máu', icon: '🌸', cost: 65, atk: 7, hp: 22, crit: 0.03 },
+            { id: 'skin_strawberry', cat: 'cute', name: 'Dâu Tây Bánh Ngọt', desc: '+8 Công, +25 Máu', icon: '🍓', cost: 85, atk: 8, hp: 25, crit: 0.04 },
+            { id: 'skin_boba', cat: 'cute', name: 'Nghiện Trà Sữa', desc: '+10 Công, +28 Máu', icon: '🧋', cost: 110, atk: 10, hp: 28, crit: 0.05 },
+            { id: 'skin_sleepy', cat: 'cute', name: 'Gấu Bông Ngái Ngủ', desc: '+8 Công, +40 Máu', icon: '🧸', cost: 130, atk: 8, hp: 40, crit: 0.02 },
+            { id: 'skin_frog_hat', cat: 'cute', name: 'Mũ Ếch Xanh Mũm', desc: '+12 Công, +32 Máu', icon: '🐸', cost: 150, atk: 12, hp: 32, crit: 0.05 },
+            { id: 'skin_butterfly', cat: 'cute', name: 'Cánh Bướm Xinh', desc: '+13 Công, +25 Máu, +7% Crit', icon: '🦋', cost: 180, atk: 13, hp: 25, crit: 0.07 },
+            { id: 'skin_santa', cat: 'cute', name: 'Ông Già Noel Béo', desc: '+15 Công, +42 Máu, +6% Crit', icon: '🎅', cost: 240, atk: 15, hp: 42, crit: 0.06 },
+
+            // --- NGẦU & ĐỘC (COOL) ---
+            { id: 'skin_cool', cat: 'cool', name: 'Kính Râm Điệp Viên', desc: '+10 Công, +8% Chí Mạng', icon: '🕶️', cost: 90, atk: 10, hp: 12, crit: 0.08 },
+            { id: 'skin_gamer', cat: 'cool', name: 'Tai Nghe Game Thủ', desc: '+13 Công, +20 Máu, +7% Crit', icon: '🎧', cost: 140, atk: 13, hp: 20, crit: 0.07 },
+            { id: 'skin_chef', cat: 'cool', name: 'Đầu Bếp 5 Sao', desc: '+12 Công, +40 Máu', icon: '👨‍🍳', cost: 160, atk: 12, hp: 40, crit: 0.04 },
+            { id: 'skin_cowboy', cat: 'cool', name: 'Cao Bồi Miền Tây', desc: '+15 Công, +25 Máu, +8% Crit', icon: '🤠', cost: 190, atk: 15, hp: 25, crit: 0.08 },
+            { id: 'skin_detective', cat: 'cool', name: 'Thám Tử Sherlock', desc: '+16 Công, +28 Máu, +9% Crit', icon: '🕵️', cost: 220, atk: 16, hp: 28, crit: 0.09 },
+            { id: 'skin_pirate', cat: 'cool', name: 'Thuyền Trưởng Hải Tặc', desc: '+19 Công, +30 Máu, +10% Crit', icon: '🏴‍☠️', cost: 270, atk: 19, hp: 30, crit: 0.10 },
+            { id: 'skin_ninja', cat: 'cool', name: 'Ninja Làng Lá', desc: '+21 Công, +24 Máu, +13% Crit', icon: '🥷', cost: 310, atk: 21, hp: 24, crit: 0.13 },
+            { id: 'skin_rockstar', cat: 'cool', name: 'Ngôi Sao Rock Guitar', desc: '+24 Công, +35 Máu, +12% Crit', icon: '🎸', cost: 360, atk: 24, hp: 35, crit: 0.12 },
+
+            // --- ĐỨC & HỌC ĐƯỜNG (GERMAN) ---
+            { id: 'skin_nerd', cat: 'german', name: 'Mọt Sách A1', desc: '+9 Công, +20 Máu, +5% Crit', icon: '👓', cost: 70, atk: 9, hp: 20, crit: 0.05 },
+            { id: 'skin_artist', cat: 'german', name: 'Họa Sĩ Mũ Nồi', desc: '+12 Công, +28 Máu, +6% Crit', icon: '🎨', cost: 135, atk: 12, hp: 28, crit: 0.06 },
+            { id: 'skin_doctor', cat: 'german', name: 'Bác Sĩ (Der Arzt)', desc: '+13 Công, +48 Máu', icon: '🩺', cost: 195, atk: 13, hp: 48, crit: 0.04 },
+            { id: 'skin_berlin', cat: 'german', name: 'Cổ Động Viên Đức', desc: '+16 Công, +34 Máu, +8% Crit', icon: '🇩🇪', cost: 230, atk: 16, hp: 34, crit: 0.08 },
+            { id: 'skin_oktober', cat: 'german', name: 'Mũ Đức Oktoberfest', desc: '+18 Công, +40 Máu, +7% Crit', icon: '🎩', cost: 280, atk: 18, hp: 40, crit: 0.07 },
+            { id: 'skin_grad', cat: 'german', name: 'Thủ Khoa Goethe A1', desc: '+22 Công, +45 Máu, +11% Crit', icon: '🎓', cost: 350, atk: 22, hp: 45, crit: 0.11 },
+
+            // --- THẦN THOẠI & HOÀNG GIA (MYTHIC) ---
+            { id: 'skin_wizard', cat: 'mythic', name: 'Phù Thủy Ngữ Pháp', desc: '+22 Công, +35 Máu, +12% Crit', icon: '🧙‍♂️', cost: 390, atk: 22, hp: 35, crit: 0.12 },
+            { id: 'skin_astro', cat: 'mythic', name: 'Phi Hành Gia Béo', desc: '+25 Công, +55 Máu, +12% Crit', icon: '🚀', cost: 460, atk: 25, hp: 55, crit: 0.12 },
+            { id: 'skin_demon', cat: 'mythic', name: 'Tiểu Quỷ Tinh Nghịch', desc: '+30 Công, +40 Máu, +16% Crit', icon: '😈', cost: 540, atk: 30, hp: 40, crit: 0.16 },
+            { id: 'skin_crown', cat: 'mythic', name: 'Vương Miện Hoàng Kim', desc: '+28 Công, +65 Máu, +14% Crit', icon: '👑', cost: 600, atk: 28, hp: 65, crit: 0.14 },
+            { id: 'skin_phoenix', cat: 'mythic', name: 'Hào Quang Phượng Hoàng', desc: '+34 Công, +70 Máu, +16% Crit', icon: '🔥', cost: 720, atk: 34, hp: 70, crit: 0.16 },
+            { id: 'skin_halo', cat: 'mythic', name: 'Thiên Thần Ánh Sáng', desc: '+36 Công, +85 Máu, +18% Crit', icon: '😇', cost: 850, atk: 36, hp: 85, crit: 0.18 }
+        ];
+
+        const ITEMS_CATALOG = [
+            { id: 'item_bone_sword', name: 'Kiếm Xương Gặm', icon: '🗡️', desc: '+10 Công khi đấu Zombie', cost: 100, atk: 10, hp: 0, crit: 0, gold: 0 },
+            { id: 'item_pretzel_shield', name: 'Khiên Bánh Pretzel', icon: '🥨', desc: '+35 Máu tối đa cho đội', cost: 130, atk: 0, hp: 35, crit: 0, gold: 0 },
+            { id: 'item_dict_a1', name: 'Từ Điển Thần A1', icon: '📕', desc: '+14 Công & +20% Xương Vàng', cost: 220, atk: 14, hp: 10, crit: 0.05, gold: 0.20 },
+            { id: 'item_lucky_collar', name: 'Vòng Cổ May Mắn', icon: '🔔', desc: '+15% Chí Mạng & +15% Xương', cost: 260, atk: 8, hp: 20, crit: 0.15, gold: 0.15 },
+            { id: 'item_german_cape', name: 'Áo Choàng Đen-Đỏ-Vàng', icon: '🦸', desc: '+22 Công, +45 Máu & +10% Crit', cost: 450, atk: 22, hp: 45, crit: 0.10, gold: 0.10 },
+            { id: 'item_potion_pack', name: 'Túi Dược Sĩ Béo', icon: '🧪', desc: '+60 Máu & Hồi +6❤️ mỗi đòn đúng', cost: 380, atk: 6, hp: 60, crit: 0, gold: 0, heal: 6 }
+        ];
+
+        // Competitive 1-of-1 Exclusive World Relics (Once claimed by 1 player, locked out for everyone else!)
+        const DEFAULT_EXCLUSIVE_RELICS = [
+            {
+                id: 'ex_1', name: 'Hào Quang Ngân Hà (Skin 1/1)', icon: '🌟', type: 'skin', skinId: 'skin_galaxy',
+                reqTrophies: 220, bonusText: 'Skin Độc Quyền +30 Công, +60 Máu',
+                atk: 30, hp: 60, crit: 0.15, owner: null, rivalName: 'Khánh Vy', rivalProgress: 185
+            },
+            {
+                id: 'ex_2', name: 'Vương Miện Lửa Rồng (Skin 1/1)', icon: '🔥', type: 'skin', skinId: 'skin_dragon',
+                reqTrophies: 420, bonusText: 'Skin Độc Quyền +45 Công, +20% Crit',
+                atk: 45, hp: 40, crit: 0.20, owner: null, rivalName: 'Bảo Nam', rivalProgress: 360
+            },
+            {
+                id: 'ex_3', name: 'Quyền Trượng Goethe A1 (1/1)', icon: '🪄', type: 'relic',
+                reqTrophies: 680, bonusText: 'Vĩnh viễn +55 Công & +40% Xương Vàng',
+                atk: 55, hp: 50, crit: 0.12, gold: 0.40, owner: null, rivalName: 'Huy Hoàng', rivalProgress: 590
+            },
+            {
+                id: 'ex_4', name: 'Khiên Đại Bàng Berlin (1/1)', icon: '🦅', type: 'relic',
+                reqTrophies: 950, bonusText: 'Vĩnh viễn +140 Máu & Hồi +12❤️/đòn',
+                atk: 25, hp: 140, crit: 0.10, heal: 12, owner: null, rivalName: 'Ngọc Anh', rivalProgress: 810
+            },
+            {
+                id: 'ex_5', name: 'Chén Thánh Oktoberfest (1/1)', icon: '🏆', type: 'relic',
+                reqTrophies: 500, bonusText: '+50 Công & +80 Máu',
+                atk: 50, hp: 80, crit: 0.15, owner: 'Minh Đức 🇩🇪', rivalName: 'Minh Đức 🇩🇪', rivalProgress: 500
+            },
+            {
+                id: 'ex_6', name: 'Nhẫn Thiên Tài Ngữ Pháp (1/1)', icon: '💍', type: 'relic',
+                reqTrophies: 800, bonusText: '+65 Công & +25% Chí Mạng',
+                atk: 65, hp: 60, crit: 0.25, owner: 'Thảo Linh ✨', rivalName: 'Thảo Linh ✨', rivalProgress: 800
+            }
+        ];
+
+        const RIVALS_BASE = [
+            { name: 'Thảo Linh ✨', trophies: 1080, pet: 'p50', badge: 'Kim Cương I' },
+            { name: 'Minh Đức 🇩🇪', trophies: 860, pet: 'p49', badge: 'Bạch Kim II' },
+            { name: 'Ngọc Anh', trophies: 720, pet: 'p48', badge: 'Bạch Kim III' },
+            { name: 'Huy Hoàng', trophies: 590, pet: 'p41', badge: 'Vàng I' },
+            { name: 'Bảo Nam', trophies: 410, pet: 'p40', badge: 'Vàng II' },
+            { name: 'Khánh Vy', trophies: 260, pet: 'p43', badge: 'Bạc I' },
+            { name: 'Gia Huy', trophies: 175, pet: 'p26', badge: 'Bạc II' },
+            { name: 'Phương Anh', trophies: 95, pet: 'p01', badge: 'Đồng I' }
+        ];
+
+        /* =========================================================================
+           4. COMPLETE 12-STAGE A1 CURRICULUM (INCLUDING LEKTION 1, 2, 4, 5, 6 FROM PHOTOS!)
+           ========================================================================= */
+
+        const STAGES = [
+            {
+                id: 1, group: 'basic', title: 'Bài 1: Bảng Chữ Cái A–Z', germanTitle: 'Das Alphabet (Ä, Ö, Ü, ß)', icon: '🔤', rewardBones: 45, rewardTrophies: 35,
+                theory: `<p>Tiếng Đức có <b>26 chữ Latinh</b> + 4 ký tự đặc biệt: <b class="text-rose-600">Ä, Ö, Ü</b> và <b class="text-rose-600">ß (ss)</b>.</p><p>⚠️ Hay nhầm: <b>J</b> đọc [yót], <b>W</b> đọc [vê], <b>V</b> đọc [phau], <b>Z</b> đọc [tsét].</p>`,
+                examples: [
+                    { de: 'A wie Apfel', vi: 'A như trong Apfel (quả táo)' },
+                    { de: 'Straße', vi: 'Con đường (ß đọc như ss)' }
+                ],
+                zombies: [
+                    { name: 'Zombie Quên Chữ Ä-Ö-Ü', hp: 55, atk: 10, variant: 0 },
+                    { name: 'Boss Zombie Bảng Chữ Cái', hp: 85, atk: 14, variant: 3 }
+                ],
+                vocab: [
+                    { de: 'J', vi: 'đọc là [yót] (âm Gi/Y)', note: 'Ví dụ: Ja (có)' },
+                    { de: 'V', vi: 'đọc là [phau] (âm F)', note: 'Ví dụ: Vater (bố)' },
+                    { de: 'W', vi: 'đọc là [vê] (âm V)', note: 'Ví dụ: Wasser (nước)' },
+                    { de: 'Z', vi: 'đọc là [tsét] (âm Ts)', note: 'Ví dụ: Zehn (10)' },
+                    { de: 'Ä', vi: 'Umlaut: đọc [e] dài', note: 'Äpfel (những quả táo)' },
+                    { de: 'Ö', vi: 'Umlaut: tròn môi [ơ]', note: 'Schön (đẹp)' },
+                    { de: 'Ü', vi: 'Umlaut: tròn môi [uy]', note: 'Tschüss (tạm biệt)' },
+                    { de: 'ß', vi: 'Eszett: đọc như [ss]', note: 'Heißen (tên là)' }
+                ]
+            },
+            {
+                id: 2, group: 'basic', title: 'Bài 2: Quy Tắc Ghép Âm', germanTitle: 'Aussprache A1', icon: '🗣️', rewardBones: 50, rewardTrophies: 35,
+                theory: `<p>6 tổ hợp vàng: <b>ei = "ai"</b>, <b>ie = "i dài"</b>, <b>eu/äu = "oi"</b>, <b>sch = "s nặng"</b>, <b>sp/st đầu từ = "s-p/s-t"</b>.</p>`,
+                examples: [
+                    { de: 'Ich lerne Deutsch', vi: 'Tôi học tiếng Đức (eu = oi, sch = s nặng)' },
+                    { de: 'Wie heißt du?', vi: 'Bạn tên là gì? (ie = i:, ei = ai)' }
+                ],
+                zombies: [
+                    { name: 'Zombie Nhầm EI & IE', hp: 65, atk: 12, variant: 1 },
+                    { name: 'Boss Zombie Phát Âm', hp: 95, atk: 15, variant: 3 }
+                ],
+                vocab: [
+                    { de: 'ei (như eins)', vi: 'đọc là âm "ai"', note: 'eins = số 1' },
+                    { de: 'ie (như wie)', vi: 'đọc là âm "i dài"', note: 'wie = như thế nào' },
+                    { de: 'eu (như Deutsch)', vi: 'đọc là âm "oi"', note: 'Deutsch = tiếng Đức' },
+                    { de: 'äu (như Häuser)', vi: 'đọc là âm "oi"', note: 'Häuser = những ngôi nhà' },
+                    { de: 'sch (như Schule)', vi: 'đọc là "s nặng" chu môi', note: 'Schule = trường học' },
+                    { de: 'sp đầu từ (như spielen)', vi: 'đọc là "s-p"', note: 'spielen = chơi' },
+                    { de: 'st đầu từ (như Stuhl)', vi: 'đọc là "s-t"', note: 'Stuhl = cái ghế' }
+                ]
+            },
+            {
+                id: 3, group: 'basic', title: 'Bài 3: Chào Hỏi & Số Đếm', germanTitle: 'Begrüßung & Zahlen', icon: '👋', rewardBones: 55, rewardTrophies: 40,
+                theory: `<p>Chào hỏi theo buổi: <b>Guten Morgen</b> (sáng), <b>Guten Tag</b> (ngày), <b>Guten Abend</b> (tối), <b>Gute Nacht</b> (ngủ ngon).</p>`,
+                examples: [
+                    { de: 'Guten Morgen! Wie geht es dir?', vi: 'Chào buổi sáng! Bạn khỏe không?' },
+                    { de: 'Eins, zwei, drei, vier, fünf!', vi: 'Một, hai, ba, bốn, năm!' }
+                ],
+                zombies: [
+                    { name: 'Zombie Quên Chào', hp: 70, atk: 13, variant: 0 },
+                    { name: 'Boss Zombie Đếm Nhầm', hp: 105, atk: 16, variant: 3 }
+                ],
+                vocab: [
+                    { de: 'Guten Morgen', vi: 'Chào buổi sáng', note: 'Trước 11h' },
+                    { de: 'Guten Abend', vi: 'Chào buổi tối', note: 'Sau 18h' },
+                    { de: 'Tschüss', vi: 'Tạm biệt (thân mật)', note: 'Bạn bè' },
+                    { de: 'Entschuldigung', vi: 'Xin lỗi', note: 'Lịch sự' },
+                    { de: 'drei', vi: 'số 3', note: 'Số đếm' },
+                    { de: 'fünf', vi: 'số 5', note: 'Số đếm' },
+                    { de: 'zehn', vi: 'số 10', note: 'Số đếm' },
+                    { de: 'schwarz und weiß', vi: 'màu đen và trắng', note: 'Màu lông Bé Nị!' }
+                ]
+            },
+            {
+                id: 4, group: 'basic', title: 'Bài 4: Gia Đình & Der/Die/Das', germanTitle: 'Familie & Artikel', icon: '👨‍👩‍👧', rewardBones: 60, rewardTrophies: 45,
+                theory: `<p>Mọi danh từ tiếng Đức viết hoa chữ đầu và có giống: <b class="text-blue-700">der</b> (đực), <b class="text-pink-600">die</b> (cái/số nhiều), <b class="text-emerald-700">das</b> (trung).</p>`,
+                examples: [
+                    { de: 'Der Hund ist sehr süß.', vi: 'Chú chó rất đáng yêu.' },
+                    { de: 'Das ist meine Familie.', vi: 'Đây là gia đình của tôi.' }
+                ],
+                zombies: [
+                    { name: 'Zombie Nhầm Der/Die', hp: 80, atk: 15, variant: 1 },
+                    { name: 'Boss Zombie Mạo Từ', hp: 120, atk: 18, variant: 3 }
+                ],
+                vocab: [
+                    { de: 'die Mutter', vi: 'người mẹ', note: 'Giống cái' },
+                    { de: 'der Vater', vi: 'người bố', note: 'Giống đực' },
+                    { de: 'der Bruder', vi: 'anh/em trai', note: 'Giống đực' },
+                    { de: 'die Schwester', vi: 'chị/em gái', note: 'Giống cái' },
+                    { de: 'das Kind', vi: 'đứa trẻ', note: 'Giống trung' },
+                    { de: 'der Hund', vi: 'con chó', note: 'Giống đực' },
+                    { de: 'die Katze', vi: 'con mèo', note: 'Giống cái' },
+                    { de: 'das Haus', vi: 'ngôi nhà', note: 'Giống trung' }
+                ]
+            },
+            {
+                id: 5, group: 'basic', title: 'Bài 5: Đồ Ăn & Thức Uống', germanTitle: 'Essen & Trinken', icon: '🥨', rewardBones: 65, rewardTrophies: 45,
+                theory: `<p>Mẫu câu gọi món lịch sự: <b>Ich möchte ... bitte!</b> (Cho tôi ... làm ơn!).</p>`,
+                examples: [
+                    { de: 'Ich habe Hunger.', vi: 'Tôi đói bụng.' },
+                    { de: 'Ich möchte einen Kaffee, bitte.', vi: 'Cho tôi một ly cà phê.' }
+                ],
+                zombies: [
+                    { name: 'Zombie Đói Bụng', hp: 85, atk: 16, variant: 2 },
+                    { name: 'Boss Zombie Bếp Trưởng', hp: 130, atk: 19, variant: 3 }
+                ],
+                vocab: [
+                    { de: 'das Wasser', vi: 'nước lọc', note: 'das' },
+                    { de: 'das Brot', vi: 'bánh mì', note: 'das' },
+                    { de: 'der Apfel', vi: 'quả táo', note: 'der' },
+                    { de: 'der Kaffee', vi: 'cà phê', note: 'der' },
+                    { de: 'die Milch', vi: 'sữa', note: 'die' },
+                    { de: 'der Käse', vi: 'phô mai', note: 'der' },
+                    { de: 'der Kuchen', vi: 'bánh ngọt', note: 'der' }
+                ]
+            },
+            {
+                id: 6, group: 'basic', title: 'Bài 6: Động Từ Cơ Bản', germanTitle: 'Verben im Alltag', icon: '⚡', rewardBones: 70, rewardTrophies: 50,
+                theory: `<p>Động từ nguyên mẫu đuôi <b>-en</b>. Khi chia: <b>ich -e, du -st, er/sie/es -t, wir/sie/Sie -en, ihr -t</b>.</p>`,
+                examples: [
+                    { de: 'Ich trinke gern Wasser.', vi: 'Tôi thích uống nước.' },
+                    { de: 'Wir lernen Deutsch.', vi: 'Chúng tôi học tiếng Đức.' }
+                ],
+                zombies: [
+                    { name: 'Zombie Lười Biếng', hp: 90, atk: 17, variant: 0 },
+                    { name: 'Boss Zombie Động Từ', hp: 135, atk: 20, variant: 3 }
+                ],
+                vocab: [
+                    { de: 'gehen', vi: 'đi', note: 'ich gehe' },
+                    { de: 'essen', vi: 'ăn', note: 'ich esse' },
+                    { de: 'trinken', vi: 'uống', note: 'ich trinke' },
+                    { de: 'schlafen', vi: 'ngủ', note: 'ich schlafe' },
+                    { de: 'lernen', vi: 'học', note: 'ich lerne' },
+                    { de: 'spielen', vi: 'chơi', note: 'ich spiele' },
+                    { de: 'sprechen', vi: 'nói', note: 'ich spreche' }
+                ]
+            },
+            {
+                id: 7, group: 'basic', title: 'Bài 7: Thời Gian & Các Thứ', germanTitle: 'Uhrzeit & Wochentage', icon: '⏰', rewardBones: 75, rewardTrophies: 55,
+                theory: `<p>Hỏi giờ: <b>Wie spät ist es?</b> — Trả lời: <b>Es ist neun Uhr.</b> • Thứ trong tuần đi với giới từ <b>am</b> (<i>am Montag</i> = vào thứ Hai).</p>`,
+                examples: [
+                    { de: 'Wie spät ist es? – Es ist elf Uhr.', vi: 'Mấy giờ rồi? – 11 giờ rồi.' },
+                    { de: 'Am Montag habe ich frei.', vi: 'Vào thứ Hai tôi được nghỉ.' }
+                ],
+                zombies: [
+                    { name: 'Zombie Trễ Giờ', hp: 95, atk: 18, variant: 1 },
+                    { name: 'Boss Zombie Đồng Hồ', hp: 140, atk: 21, variant: 3 }
+                ],
+                vocab: [
+                    { de: 'Wie spät ist es?', vi: 'Mấy giờ rồi?', note: 'Hỏi giờ' },
+                    { de: 'am Montag', vi: 'vào thứ Hai', note: 'am + Thứ' },
+                    { de: 'am Vormittag', vi: 'vào buổi sáng', note: 'am + buổi' },
+                    { de: 'in der Nacht', vi: 'vào ban đêm', note: 'Ngoại lệ: in der Nacht!' },
+                    { de: 'Heute / Morgen', vi: 'Hôm nay / Ngày mai', note: 'Thời gian' },
+                    { de: 'frei haben', vi: 'được nghỉ / rảnh', note: 'Ich habe frei' }
+                ]
+            },
+
+            /* =========================================================
+               NEW TEXTBOOK LESSONS DIRECTLY FROM USER'S 10 BOOK PHOTOS!
+               ========================================================= */
+            {
+                id: 8, group: 'lektion', title: 'Bài 8 (Lektion 1): Sein/Haben, Ein/Kein & Doch', germanTitle: 'Grammatik & Redemittel Lektion 1', icon: '📘', rewardBones: 85, rewardTrophies: 65,
+                theory: `
+                    <p><b>1. Động từ đặc biệt Präsens (sein & haben):</b></p>
+                    <table class="grammar-table">
+                        <tr><th>Ngôi</th><th>kommen</th><th>heißen</th><th>sein</th><th>haben</th></tr>
+                        <tr><td><b>ich</b></td><td>komme</td><td>heiße</td><td><b>bin</b></td><td><b>habe</b></td></tr>
+                        <tr><td><b>du</b></td><td>kommst</td><td>heißt</td><td><b>bist</b></td><td><b>hast</b></td></tr>
+                        <tr><td><b>er/es/sie</b></td><td>kommt</td><td>heißt</td><td><b>ist</b></td><td><b>hat</b></td></tr>
+                        <tr><td><b>wir / sie / Sie</b></td><td>kommen</td><td>heißen</td><td><b>sind</b></td><td><b>haben</b></td></tr>
+                        <tr><td><b>ihr</b></td><td>kommt</td><td>heißt</td><td><b>seid</b></td><td><b>habt</b></td></tr>
+                    </table>
+                    <p class="mt-2"><b>2. Mạo từ xác định / không xác định / phủ định (Nominativ):</b><br>
+                    • maskulin: <b>der</b> Bleistift ➔ <b>ein</b> Bleistift ➔ <b>kein</b> Bleistift<br>
+                    • neutral: <b>das</b> Heft ➔ <b>ein</b> Heft ➔ <b>kein</b> Heft<br>
+                    • feminin: <b>die</b> Lampe ➔ <b>eine</b> Lampe ➔ <b>keine</b> Lampe</p>
+                    <p><b>3. Phủ định (nicht / kein) & Trả lời (Ja / Nein / Doch):</b><br>
+                    • <b>nicht</b> phủ định động từ/tính từ (<i>Ich habe <b>nicht</b> frei</i>). <b>kein</b> phủ định danh từ (<i>Da ist <b>kein</b> Bus</i>).<br>
+                    • Khi câu hỏi mang nghĩa phủ định mà bạn muốn phản bác lại là CÓ ➔ dùng <b class="text-rose-600">Doch</b>! (<i>Da ist kein Bus. – <b>Doch</b>, da ist ein Bus!</i>)</p>
+                `,
+                examples: [
+                    { de: 'Woher kommen Sie? – Ich komme aus Vietnam.', vi: 'Ngài đến từ đâu? – Tôi đến từ Việt Nam.' },
+                    { de: 'Wie heißt das auf Deutsch?', vi: 'Cái này tiếng Đức gọi là gì?' },
+                    { de: 'Da ist kein Bus. – Doch, da ist ein Bus.', vi: 'Ở đó không có xe buýt. – Có chứ, có một chiếc xe buýt mà!' },
+                    { de: 'Wann hast du frei? – Am Montag habe ich frei.', vi: 'Khi nào bạn rảnh? – Thứ Hai tôi rảnh.' }
+                ],
+                zombies: [
+                    { name: 'Zombie Chia Sai Sein/Haben', hp: 110, atk: 19, variant: 0 },
+                    { name: 'Zombie Quên Dùng Doch', hp: 125, atk: 21, variant: 2 },
+                    { name: 'Boss Zombie Lektion 1', hp: 165, atk: 24, variant: 3 }
+                ],
+                vocab: [
+                    { de: 'du bist / ihr seid', vi: 'bạn là / các bạn là (sein)', note: 'Động từ sein' },
+                    { de: 'er hat / du hast', vi: 'anh ấy có / bạn có (haben)', note: 'Động từ haben' },
+                    { de: 'ein Bleistift / kein Bleistift', vi: '1 cây bút chì / không có bút chì', note: 'maskulin (der)' },
+                    { de: 'eine Lampe / keine Lampe', vi: '1 cái đèn / không có cái đèn', note: 'feminin (die)' },
+                    { de: 'das Heft', vi: 'quyển vở (ein Heft / kein Heft)', note: 'neutral (das)' },
+                    { de: 'Doch!', vi: 'Có chứ! (phản bác câu phủ định)', note: 'ja / nein / doch' },
+                    { de: 'Ich habe nicht frei', vi: 'Tôi không được nghỉ', note: 'Phủ định với nicht' },
+                    { de: 'Wie heißt das auf Deutsch?', vi: 'Cái này tiếng Đức gọi là gì?', note: 'Redemittel L1' },
+                    { de: 'Wie schreibt man das?', vi: 'Từ đó viết như thế nào?', note: 'Redemittel L1' },
+                    { de: 'Tut mir leid', vi: 'Tôi rất tiếc / Xin lỗi', note: 'Nützliche Sätze' }
+                ]
+            },
+            {
+                id: 9, group: 'lektion', title: 'Bài 9 (Lektion 2): Số Nhiều, Sở Hữu & Nghề', germanTitle: 'Plural, Possessivartikel & Inversion', icon: '📗', rewardBones: 95, rewardTrophies: 70,
+                theory: `
+                    <p><b>1. Động từ gốc tận cùng -d/-t (arbeiten):</b> thêm <b>-e-</b> ở ngôi du, er/sie/es, ihr ➔ <i>du arbeit<b>est</b>, er arbeit<b>et</b>, ihr arbeit<b>et</b></i>.</p>
+                    <p><b>2. 5 kiểu Số Nhiều (Plural - luôn dùng "die"):</b><br>
+                    ① <b>-(e)n</b>: die Schwester ➔ die Schwester<b>n</b><br>
+                    ② <b>-e / ¨-e</b>: das Telefon ➔ die Telefon<b>e</b>; der Sohn ➔ die S<b>ö</b>hn<b>e</b><br>
+                    ③ <b>-er / ¨-er</b>: das Kind ➔ die Kind<b>er</b>; das Buch ➔ die B<b>ü</b>ch<b>er</b><br>
+                    ④ <b>- / ¨</b>: das Fenster ➔ die Fenster; der Bruder ➔ die Br<b>ü</b>der<br>
+                    ⑤ <b>-s</b>: das Auto ➔ die Auto<b>s</b>; der Cousin ➔ die Cousin<b>s</b></p>
+                    <p><b>3. Sở hữu (Possessivartikel):</b> ich ➔ <b>mein</b>, du ➔ <b>dein</b>, er/es ➔ <b>sein</b>, sie ➔ <b>ihr</b>, wir ➔ <b>unser</b>, ihr ➔ <b>euer</b>. Đi với giống cái/số nhiều thêm <b>-e</b> (<i>meine Tante, eure Kinder</i>).</p>
+                    <p><b>4. Đuôi nghề nữ (-in) & Sở hữu tên (-s):</b> der Arzt ➔ die <b>Ärztin</b> • <b>Tims</b> Familie (= die Familie von Tim). Đảo ngữ (Inversion): <i><b>Tennis</b> finde ich interessant</i> (động từ luôn ở vị trí số 2!).</p>
+                `,
+                examples: [
+                    { de: 'Was bist du von Beruf? – Ich bin selbstständig.', vi: 'Bạn làm nghề gì? – Tôi làm tự do.' },
+                    { de: 'Tennis finde ich interessant.', vi: 'Quần vợt tôi thấy thú vị. (Inversion)' },
+                    { de: 'Das ist mein Bruder und das sind meine Großeltern.', vi: 'Đây là anh trai tôi và kia là ông bà tôi.' },
+                    { de: 'Wann bist du geboren? – Ich bin 20 Jahre alt.', vi: 'Bạn sinh khi nào? – Tôi 20 tuổi.' }
+                ],
+                zombies: [
+                    { name: 'Zombie Quên Đuôi Số Nhiều', hp: 120, atk: 20, variant: 1 },
+                    { name: 'Zombie Nhầm Mein/Meine', hp: 135, atk: 22, variant: 0 },
+                    { name: 'Boss Zombie Lektion 2', hp: 185, atk: 25, variant: 3 }
+                ],
+                vocab: [
+                    { de: 'du arbeitest / ihr arbeitet', vi: 'bạn làm việc / các bạn làm việc', note: 'Động từ gốc -t/-d' },
+                    { de: 'die Söhne / die Bücher', vi: 'các con trai / những quyển sách', note: 'Số nhiều có Umlaut' },
+                    { de: 'die Autos / die Kinder', vi: 'những chiếc ô tô / những đứa trẻ', note: 'Plural -s & -er' },
+                    { de: 'mein / dein / sein / ihr', vi: 'của tôi / bạn / anh ấy / cô ấy', note: 'Possessivartikel' },
+                    { de: 'unser / euer (unsere / eure)', vi: 'của chúng tôi / của các bạn', note: 'Possessivartikel' },
+                    { de: 'der Arzt ➔ die Ärztin', vi: 'bác sĩ nam ➔ bác sĩ nữ', note: 'Wortbildung -in' },
+                    { de: 'Tims Familie', vi: 'gia đình của Tim', note: 'Genitiv-s bei Namen' },
+                    { de: 'Was bist du von Beruf?', vi: 'Bạn làm nghề gì?', note: 'Hỏi nghề nghiệp' },
+                    { de: 'Ich bin selbstständig', vi: 'Tôi làm việc tự do', note: 'Redemittel L2' },
+                    { de: 'Das weiß ich nicht', vi: 'Tôi không biết điều đó', note: 'Nützliche Sätze' }
+                ]
+            },
+            {
+                id: 10, group: 'lektion', title: 'Bài 10 (Lektion 4): Modalverben & Động Từ Tách', germanTitle: 'müssen, können, wollen, dürfen & trennbar', icon: '📙', rewardBones: 105, rewardTrophies: 75,
+                theory: `
+                    <p><b>1. Động từ khuyết thiếu (Modalverben) – ich & er/es/sie chia giống hệt nhau!</b></p>
+                    <table class="grammar-table">
+                        <tr><th>Ngôi</th><th>müssen (phải)</th><th>können (có thể)</th><th>wollen (muốn)</th><th>dürfen (được phép)</th></tr>
+                        <tr><td><b>ich / er / sie</b></td><td><b>muss</b></td><td><b>kann</b></td><td><b>will</b></td><td><b>darf</b></td></tr>
+                        <tr><td><b>du</b></td><td>musst</td><td>kannst</td><td>willst</td><td>darfst</td></tr>
+                        <tr><td><b>wir / sie / Sie</b></td><td>müssen</td><td>können</td><td>wollen</td><td>dürfen</td></tr>
+                        <tr><td><b>ihr</b></td><td>müsst</td><td>könnt</td><td>wollt</td><td>dürft</td></tr>
+                    </table>
+                    <p class="mt-2"><b>2. Đổi nguyên âm (Vokalwechsel a ➔ ä):</b> <i>du w<b>ä</b>schst, er w<b>ä</b>scht</i> (waschen) • <i>du f<b>ä</b>hrst, er f<b>ä</b>hrt</i> (fahren).</p>
+                    <p><b>3. Khung câu (Satzklammer):</b><br>
+                    • Modalverb ở vị trí 2, động từ chính nguyên mẫu ở <b>CUỐI CÂU</b>: <i>Markus <b>darf</b> Klavier <b>spielen</b>.</i><br>
+                    • Động từ tách (<b>an|ziehen, auf|stehen</b>): tiền tố bay ra <b>CUỐI CÂU</b>: <i>Ich <b>stehe</b> um fünf Uhr <b>auf</b>.</i><br>
+                    • Đại từ <b>man</b> (người ta) & <b>niemand</b> (không ai) luôn chia như ngôi <i>er/sie/es</i>!</p>
+                `,
+                examples: [
+                    { de: 'Ich muss um sechs Uhr aufstehen.', vi: 'Tôi phải thức dậy lúc 6 giờ.' },
+                    { de: 'Ich stehe um fünf Uhr auf.', vi: 'Tôi thức dậy lúc 5 giờ. (Động từ tách)' },
+                    { de: 'Man darf hier nicht rauchen.', vi: 'Ở đây không được phép hút thuốc.' },
+                    { de: 'Niemand kann einen Handstand machen.', vi: 'Không ai có thể trồng cây chuối.' }
+                ],
+                zombies: [
+                    { name: 'Zombie Chia Sai Modalverb', hp: 135, atk: 22, variant: 2 },
+                    { name: 'Zombie Quên Tách Tiền Tố', hp: 150, atk: 24, variant: 1 },
+                    { name: 'Boss Zombie Lektion 4', hp: 205, atk: 27, variant: 3 }
+                ],
+                vocab: [
+                    { de: 'ich muss / er muss', vi: 'tôi phải / anh ấy phải', note: 'müssen' },
+                    { de: 'ich kann / du kannst', vi: 'tôi có thể / bạn có thể', note: 'können' },
+                    { de: 'ich will / du willst', vi: 'tôi muốn / bạn muốn', note: 'wollen' },
+                    { de: 'ich darf / du darfst', vi: 'tôi được phép / bạn được phép', note: 'dürfen' },
+                    { de: 'er fährt / du wäschst', vi: 'anh ấy lái xe / bạn giặt', note: 'Vokalwechsel a ➔ ä' },
+                    { de: 'Ich stehe um 5 Uhr auf', vi: 'Tôi dậy lúc 5 giờ', note: 'Động từ tách auf|stehen' },
+                    { de: 'Ich ziehe das Trikot an', vi: 'Tôi mặc áo đấu vào', note: 'Động từ tách an|ziehen' },
+                    { de: 'Man darf hier nicht rauchen', vi: 'Ở đây cấm hút thuốc', note: 'Pronomen man' },
+                    { de: 'niemand', vi: 'không một ai', note: 'Chia ngôi số ít' },
+                    { de: 'Ich bin zufrieden / glücklich', vi: 'Tôi hài lòng / hạnh phúc', note: 'Redemittel L4' }
+                ]
+            },
+            {
+                id: 11, group: 'lektion', title: 'Bài 11 (Lektion 5): Dativ, Giới Từ Vị Trí & Chỉ Đường', germanTitle: 'Dativ, Wechselpräpositionen & denn', icon: '🧭', rewardBones: 120, rewardTrophies: 85,
+                theory: `
+                    <p><b>1. Biến cách Dativ (Mạo từ xác định — trả lời câu hỏi "Wo?"):</b><br>
+                    • maskulin (der) ➔ <b class="text-blue-700">dem</b> (<i>im/am/auf dem Schrank</i>)<br>
+                    • neutral (das) ➔ <b class="text-emerald-700">dem</b> (<i>auf dem Regal</i>)<br>
+                    • feminin (die) ➔ <b class="text-pink-600">der</b> (<i>an der Lampe</i>)<br>
+                    • Plural (die) ➔ <b class="text-purple-700">den + danh từ thêm -n</b> (<i>in den Schränken</i>)</p>
+                    <p><b>2. 9 Giới từ vị trí (Wo? + Dativ):</b> <b>in</b> (trong), <b>über</b> (phía trên không chạm), <b>auf</b> (trên mặt), <b>neben</b> (bên cạnh), <b>hinter</b> (đằng sau), <b>vor</b> (đằng trước), <b>an</b> (sát cạnh/gắn vào), <b>unter</b> (ở dưới), <b>zwischen</b> (ở giữa).</p>
+                    <p><b>3. Đại từ Akkusativ & giới từ "für":</b> ich ➔ <b>mich</b>, du ➔ <b>dich</b>, er ➔ <b>ihn</b>, wir ➔ <b>uns</b>, ihr ➔ <b>euch</b>. (<i>für meinen Mann / für ihn</i>).</p>
+                    <p><b>4. Động từ wissen & Liên từ denn (vì):</b> <i>ich weiß, du weißt, er weiß</i> • <b>denn</b> đứng vị trí 0 (không đổi trật tự câu).</p>
+                `,
+                examples: [
+                    { de: 'Gehen Sie geradeaus, dann nach links!', vi: 'Ngài đi thẳng, sau đó rẽ trái!' },
+                    { de: 'Der Stuhl steht neben dem Schrank.', vi: 'Cái ghế đứng bên cạnh cái tủ. (Dativ)' },
+                    { de: 'Für mich ist das sehr wichtig.', vi: 'Đối với tôi điều đó rất quan trọng.' },
+                    { de: 'Sie kann nicht fahren, denn ihr Fahrrad ist nicht da.', vi: 'Cô ấy không thể đi, vì xe đạp không có ở đó.' }
+                ],
+                zombies: [
+                    { name: 'Zombie Lạc Đường', hp: 150, atk: 24, variant: 0 },
+                    { name: 'Zombie Sai Biến Cách Dativ', hp: 170, atk: 26, variant: 2 },
+                    { name: 'Boss Zombie Bản Đồ L5', hp: 230, atk: 29, variant: 3 }
+                ],
+                vocab: [
+                    { de: 'der / das ➔ dem (Dativ)', vi: 'mạo từ đực & trung ở Dativ', note: 'im = in dem, am = an dem' },
+                    { de: 'die (số ít) ➔ der (Dativ)', vi: 'mạo từ cái ở Dativ', note: 'in der Lampe' },
+                    { de: 'die (số nhiều) ➔ den + -n', vi: 'số nhiều ở Dativ', note: 'in den Schränken' },
+                    { de: 'auf / über / unter', vi: 'trên mặt / phía trên / ở dưới', note: 'Giới từ vị trí (Wo?)' },
+                    { de: 'vor / hinter / neben / zwischen', vi: 'trước / sau / cạnh / ở giữa', note: 'Giới từ vị trí (Wo?)' },
+                    { de: 'mich / dich / ihn / uns / euch', vi: 'đại từ nhân xưng Akkusativ', note: 'für + Akkusativ' },
+                    { de: 'ich weiß / du weißt', vi: 'tôi biết / bạn biết', note: 'Động từ wissen' },
+                    { de: 'denn', vi: 'bởi vì (vị trí 0)', note: 'Konjunktion denn' },
+                    { de: 'geradeaus / nach links / nach rechts', vi: 'đi thẳng / rẽ trái / rẽ phải', note: 'Chỉ đường' },
+                    { de: 'Ich bin nicht von hier', vi: 'Tôi không phải người ở đây', note: 'Redemittel L5' }
+                ]
+            },
+            {
+                id: 12, group: 'lektion', title: 'Bài 12 (Lektion 6): Imperativ, Quá Khứ & Ngày Tháng', germanTitle: 'Imperativ, war/hatte, deshalb & Datum', icon: '👑', rewardBones: 150, rewardTrophies: 100,
+                theory: `
+                    <p><b>1. Câu Mệnh Lệnh (Imperativ):</b><br>
+                    • <b>du-Form</b> (bỏ -st): du holst ➔ <b>Hol!</b> • du nimmst ➔ <b>Nimm!</b> • du rufst an ➔ <b>Ruf an!</b><br>
+                    • <b>ihr-Form</b>: <b>Holt! / Nehmt! / Ruft an!</b> • <b>Sie-Form</b>: <b>Holen Sie! / Rufen Sie an!</b></p>
+                    <p><b>2. Quá khứ Präteritum của sein & haben:</b><br>
+                    • <b>sein</b>: ich <b>war</b>, du <b>warst</b>, er <b>war</b>, wir/sie <b>waren</b>, ihr <b>wart</b>.<br>
+                    • <b>haben</b>: ich <b>hatte</b>, du <b>hattest</b>, er <b>hatte</b>, wir/sie <b>hatten</b>, ihr <b>hattet</b>.</p>
+                    <p><b>3. Dativ với ein/kein/mein:</b> mask/neut thêm <b>-em</b> (<i>einem/meinem Rücken</i>), fem thêm <b>-er</b> (<i>einer/meiner Hand</i>), Plural thêm <b>-en</b> (<i>meinen Haaren</i>).</p>
+                    <p><b>4. Liên từ deshalb (vì vậy) & Số thứ tự (Datum):</b><br>
+                    • <b>deshalb</b> ở vị trí 1 ➔ động từ liền sau ở vị trí 2 (<i>...<b>deshalb will</b> ich es wegmachen</i>).<br>
+                    • Ngày tháng: 1–19 thêm <b>-te</b> (<i>der erste, dritte, siebte</i>); từ 20 trở lên thêm <b>-ste</b> (<i>der zwanzigste</i>). Đi với <b>am</b> thêm <b>-n</b> (<i>am 21.4. = am einundzwanzigsten vierten</i>).</p>
+                `,
+                examples: [
+                    { de: 'Nimm das! / Rufen Sie an!', vi: 'Cầm lấy đi! / Ngài hãy gọi điện nhé! (Imperativ)' },
+                    { de: 'Wo warst du gestern? – Ich war krank.', vi: 'Hôm qua bạn ở đâu? – Tôi bị ốm. (Präteritum)' },
+                    { de: 'Ich habe am 21. April einen Termin.', vi: 'Tôi có lịch hẹn vào ngày 21 tháng 4.' },
+                    { de: 'Gute Besserung! Hoffentlich geht es dir bald besser.', vi: 'Chúc mau khỏe! Hy vọng bạn sớm khỏe hơn.' }
+                ],
+                zombies: [
+                    { name: 'Zombie Sai Imperativ', hp: 170, atk: 26, variant: 1 },
+                    { name: 'Zombie Quên War/Hatte', hp: 195, atk: 28, variant: 2 },
+                    { name: 'TRÙM CUỐI ZOMBIE A1 👑', hp: 280, atk: 32, variant: 3 }
+                ],
+                vocab: [
+                    { de: 'Hol! / Fahr! / Nimm!', vi: 'Lấy đi! / Lái đi! / Cầm đi! (du)', note: 'Imperativ ngôi du' },
+                    { de: 'Ruf an! / Rufen Sie an!', vi: 'Gọi điện đi! (động từ tách)', note: 'Imperativ anrufen' },
+                    { de: 'ich war / wir waren', vi: 'tôi đã từng / chúng tôi đã từng', note: 'Präteritum sein' },
+                    { de: 'ich hatte / wir hatten', vi: 'tôi đã có / chúng tôi đã có', note: 'Präteritum haben' },
+                    { de: 'einem / meiner / meinen (Dativ)', vi: 'biến cách Dativ (đực-trung/cái/số nhiều)', note: '-em / -er / -en' },
+                    { de: 'deshalb (+ Động từ)', vi: 'vì vậy (động từ đứng ngay sau)', note: 'Konjunktion deshalb' },
+                    { de: 'der erste / dritte / siebte', vi: 'thứ nhất / thứ ba / thứ bảy', note: 'Số thứ tự đặc biệt' },
+                    { de: 'am zwanzigsten (20.)', vi: 'vào ngày 20 (am + -sten)', note: 'Ngày tháng (Datum)' },
+                    { de: 'Ich habe Fieber / Zahnschmerzen', vi: 'Tôi bị sốt / đau răng', note: 'Sức khỏe (L6)' },
+                    { de: 'Gute Besserung!', vi: 'Chúc mau khỏe nhé!', note: 'Genesungswünsche' }
+                ]
+            }
+        ];
+
+        /* =========================================================================
+           5. STATE MANAGEMENT & LOCALSTORAGE
+           ========================================================================= */
+
+        const STORAGE_KEY = 'beni_50pets_german_a1_v3';
+
+        let state = {
+            playerName: 'Bé Nị',
+            activeLeader: 'beni', // 'beni' or any owned petId ('p01'..'p50')
+            dogPhoto: null,
+            bones: 200, // Enough for 5 pulls right away!
+            trophies: 120,
+            unlockedStage: 12, // Unlock all 12 stages so user can jump straight into Lektion 1-6 or Alphabet!
+            clearedStages: [],
+            ownedPets: {}, // { petId: starLevel }
+            equippedPets: [], // max 3 teammate petIds
+            ownedSkins: ['default'],
+            equippedSkin: 'default',
+            ownedItems: [],
+            equippedItems: [], // max 2 itemIds
+            exclusiveRelics: JSON.parse(JSON.stringify(DEFAULT_EXCLUSIVE_RELICS)),
+            soundEnabled: true
+        };
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    state = { ...state, ...parsed };
+                    if (!state.exclusiveRelics || state.exclusiveRelics.length < DEFAULT_EXCLUSIVE_RELICS.length) {
+                        state.exclusiveRelics = JSON.parse(JSON.stringify(DEFAULT_EXCLUSIVE_RELICS));
+                    }
+                }
+            } catch (e) { console.warn('Load state error:', e); }
+        }
+
+        function saveState() {
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+            catch (e) { console.warn('Save state error:', e); }
+        }
+
+        /* =========================================================================
+           6. AUDIO ENGINE (TONE.JS + GERMAN TTS)
+           ========================================================================= */
+
+        let synth = null;
+        async function initAudio() {
+            if (!state.soundEnabled) return;
+            try {
+                if (Tone.context.state !== 'running') await Tone.start();
+                if (!synth) {
+                    synth = new Tone.PolySynth(Tone.Synth, {
+                        oscillator: { type: 'triangle' },
+                        envelope: { attack: 0.02, decay: 0.14, sustain: 0.1, release: 0.25 }
+                    }).toDestination();
+                    synth.volume.value = -8;
+                }
+            } catch (e) {}
+        }
+
+        function playSFX(type) {
+            if (!state.soundEnabled) return;
+            initAudio().then(() => {
+                if (!synth) return;
+                const now = Tone.now();
+                if (type === 'attack') {
+                    synth.triggerAttackRelease(['C5', 'E5'], '16n', now);
+                    synth.triggerAttackRelease('G5', '16n', now + 0.07);
+                } else if (type === 'crit') {
+                    synth.triggerAttackRelease(['E5', 'G5', 'C6'], '8n', now);
+                } else if (type === 'ult') {
+                    synth.triggerAttackRelease(['C4', 'G4', 'C5'], '16n', now);
+                    synth.triggerAttackRelease(['E5', 'G5', 'C6', 'E6'], '4n', now + 0.12);
+                } else if (type === 'hurt') {
+                    synth.triggerAttackRelease(['Eb3', 'C3'], '8n', now);
+                } else if (type === 'win') {
+                    synth.triggerAttackRelease('C5', '16n', now);
+                    synth.triggerAttackRelease('E5', '16n', now + 0.1);
+                    synth.triggerAttackRelease('G5', '16n', now + 0.2);
+                    synth.triggerAttackRelease(['C6', 'E6'], '4n', now + 0.3);
+                } else if (type === 'gacha') {
+                    synth.triggerAttackRelease('G4', '16n', now);
+                    synth.triggerAttackRelease('B4', '16n', now + 0.08);
+                    synth.triggerAttackRelease('D5', '16n', now + 0.16);
+                    synth.triggerAttackRelease(['G5', 'B5'], '4n', now + 0.25);
+                } else if (type === 'click') {
+                    synth.triggerAttackRelease('A5', '32n', now);
+                }
+            });
+        }
+
+        function speakGerman(text) {
+            if (!('speechSynthesis' in window)) return;
+            try {
+                window.speechSynthesis.cancel();
+                const clean = text.includes('như ') ? text.split('như ')[1].replace(')', '') : text.replace(/\(.*?\)/g, '');
+                const utter = new SpeechSynthesisUtterance(clean);
+                utter.lang = 'de-DE';
+                utter.rate = 0.88;
+                window.speechSynthesis.speak(utter);
+            } catch (e) {}
+        }
+
+        function toggleSound() {
+            state.soundEnabled = !state.soundEnabled;
+            document.getElementById('btn-sound').textContent = state.soundEnabled ? '🔊' : '🔇';
+            saveState();
+            showToast(state.soundEnabled ? 'Đã bật âm thanh 🔊' : 'Đã tắt âm thanh 🔇');
+        }
+
+        /* =========================================================================
+           7. SQUAD STATS CALCULATION (LEADER + TEAMMATES + SKIN + ITEMS + 1/1 RELICS)
+           ========================================================================= */
+
+        function getSquadStats() {
+            let atk = 30;
+            let maxHp = 110;
+            let goldBonus = 0;
+            let healPerHit = 0;
+            let critChance = 0.12;
+
+            // Bonus if main leader is a chubby pet
+            if (state.activeLeader !== 'beni') {
+                const lp = PET_CATALOG.find(p => p.id === state.activeLeader);
+                const lv = state.ownedPets[state.activeLeader] || 1;
+                if (lp) {
+                    const m = 1 + (lv - 1) * 0.2;
+                    atk += Math.round(lp.atk * m * 0.6);
+                    maxHp += Math.round(lp.hp * m * 0.6);
+                    healPerHit += Math.round((lp.heal || 0) * 0.5);
+                    critChance += (lp.crit || 0) * 0.5;
+                }
+            }
+
+            // 3 Equipped Teammates
+            state.equippedPets.forEach(petId => {
+                const pet = PET_CATALOG.find(p => p.id === petId);
+                const lv = state.ownedPets[petId] || 1;
+                if (pet) {
+                    const m = 1 + (lv - 1) * 0.2;
+                    atk += Math.round(pet.atk * m);
+                    maxHp += Math.round(pet.hp * m);
+                    goldBonus += (pet.gold || 0);
+                    healPerHit += (pet.heal || 0);
+                    critChance += (pet.crit || 0);
+                }
+            });
+
+            // Equipped Skin
+            const skin = SKINS_CATALOG.find(s => s.id === state.equippedSkin);
+            if (skin) {
+                atk += skin.atk;
+                maxHp += skin.hp;
+                critChance += skin.crit;
+            }
+
+            // Equipped Items
+            state.equippedItems.forEach(itemId => {
+                const it = ITEMS_CATALOG.find(i => i.id === itemId);
+                if (it) {
+                    atk += it.atk || 0;
+                    maxHp += it.hp || 0;
+                    critChance += it.crit || 0;
+                    goldBonus += it.gold || 0;
+                    healPerHit += it.heal || 0;
+                }
+            });
+
+            // Owned 1-of-1 Exclusive Relics (Always active!)
+            state.exclusiveRelics.forEach(r => {
+                if (r.owner === 'YOU') {
+                    atk += r.atk || 0;
+                    maxHp += r.hp || 0;
+                    critChance += r.crit || 0;
+                    goldBonus += r.gold || 0;
+                    healPerHit += r.heal || 0;
+                }
+            });
+
+            return { atk, maxHp, goldBonus, healPerHit, critChance: Math.min(critChance, 0.90) };
+        }
+
+        function getRankTier(trophies) {
+            if (trophies >= 1000) return 'Kim Cương I 💎';
+            if (trophies >= 700) return 'Bạch Kim II 💠';
+            if (trophies >= 450) return 'Vàng I 🥇';
+            if (trophies >= 250) return 'Bạc I 🥈';
+            return 'Đồng I 🥉';
+        }
+
+        /* =========================================================================
+           8. NAVIGATION & UI RENDERING
+           ========================================================================= */
+
+        let currentStageFilter = 'all';
+        let currentGachaFilter = 'ALL';
+        let currentSkinFilter = 'all';
+
+        function switchTab(tab) {
+            playSFX('click');
+            stopQuestionTimer();
+            ['map', 'lesson', 'battle', 'gacha', 'squad', 'rank', 'vocab'].forEach(v => {
+                document.getElementById(`view-${v}`).classList.add('hidden');
+            });
+            document.getElementById(`view-${tab}`).classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-emerald-100', 'text-emerald-700');
+                btn.classList.add('text-slate-500');
+            });
+            const activeNav = document.getElementById(`nav-${tab === 'lesson' ? 'map' : tab}`);
+            if (activeNav) {
+                activeNav.classList.add('bg-emerald-100', 'text-emerald-700');
+                activeNav.classList.remove('text-slate-500');
+            }
+
+            if (tab === 'map') renderMap();
+            if (tab === 'gacha') renderGachaPool();
+            if (tab === 'squad') renderSquadView();
+            if (tab === 'rank') renderRankAndRelics();
+            if (tab === 'vocab') renderVocabList();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function getActiveLeaderDisplayName() {
+            if (state.activeLeader === 'beni') return state.playerName;
+            const pet = PET_CATALOG.find(p => p.id === state.activeLeader);
+            return pet ? pet.name : state.playerName;
+        }
+
+        function renderLeaderEverywhere() {
+            const html = getLeaderHTML();
+            ['header-leader-avatar', 'banner-leader-svg', 'squad-leader-svg', 'battle-leader-sprite', 'skin-preview-box'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.innerHTML = html;
+            });
+            const resetBtn = document.getElementById('btn-reset-dog-photo');
+            if (resetBtn) resetBtn.classList.toggle('hidden', !state.dogPhoto);
+        }
+
+        function updateHeaderUI() {
+            const leaderName = getActiveLeaderDisplayName();
+            document.getElementById('bones-count').textContent = state.bones;
+            document.getElementById('trophies-count').textContent = state.trophies;
+            document.getElementById('header-leader-name').textContent = leaderName;
+            document.getElementById('banner-leader-name').textContent = leaderName;
+            document.getElementById('header-rank-tier').textContent = getRankTier(state.trophies);
+            document.getElementById('header-collection-count').textContent = `${Object.keys(state.ownedPets).length}/50`;
+            document.getElementById('btn-sound').textContent = state.soundEnabled ? '🔊' : '🔇';
+
+            const stats = getSquadStats();
+            document.getElementById('stat-atk-preview').textContent = stats.atk;
+            document.getElementById('stat-hp-preview').textContent = stats.maxHp;
+            document.getElementById('stat-crit-preview').textContent = `${Math.round(stats.critChance * 100)}%`;
+            document.getElementById('stat-team-preview').textContent = `${state.equippedPets.length}/3`;
+            renderLeaderEverywhere();
+        }
+
+        function filterStages(f) {
+            currentStageFilter = f;
+            ['all', 'basic', 'lektion'].forEach(k => {
+                const b = document.getElementById(`st-filter-${k}`);
+                if (k === f) { b.className = 'px-3 py-1 rounded-full bg-emerald-600 text-white'; }
+                else { b.className = 'px-3 py-1 rounded-full bg-white border border-slate-200 text-slate-600'; }
+            });
+            renderMap();
+        }
+
+        function renderMap() {
+            updateHeaderUI();
+            const grid = document.getElementById('stages-grid');
+            grid.innerHTML = '';
+
+            const list = currentStageFilter === 'all' ? STAGES : STAGES.filter(s => s.group === currentStageFilter);
+
+            list.forEach(stage => {
+                const isCleared = state.clearedStages.includes(stage.id);
+                const isLektion = stage.group === 'lektion';
+
+                const card = document.createElement('div');
+                card.className = `rounded-3xl p-4 border-2 transition flex flex-col justify-between bg-white shadow-sm ${
+                    isLektion ? 'border-indigo-200 hover:border-indigo-400' : 'border-emerald-200 hover:border-emerald-400'
+                }`;
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-start justify-between gap-2">
+                            <div class="flex items-center gap-2.5">
+                                <div class="w-12 h-12 rounded-2xl ${isLektion ? 'bg-indigo-100' : 'bg-emerald-100'} flex items-center justify-center text-2xl shrink-0">
+                                    ${stage.icon}
+                                </div>
+                                <div>
+                                    <h4 class="font-display font-bold text-slate-800 text-sm sm:text-base leading-tight">${stage.title}</h4>
+                                    <span class="text-xs font-extrabold ${isLektion ? 'text-indigo-600' : 'text-emerald-600'}">${stage.germanTitle}</span>
+                                </div>
+                            </div>
+                            ${isCleared ? '<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-700 text-[11px] font-extrabold shrink-0">⭐ Đã qua</span>' : ''}
+                        </div>
+                        <div class="mt-2.5 flex items-center justify-between text-xs font-bold text-slate-500">
+                            <span>📖 ${stage.vocab.length} mục học</span>
+                            <span class="text-amber-600">+${stage.rewardBones} 🦴 • +${stage.rewardTrophies} 🏆</span>
+                        </div>
+                    </div>
+                    <div class="mt-3 grid grid-cols-2 gap-2">
+                        <button onclick="openLesson(${stage.id})" class="btn-game py-2 px-2 rounded-2xl font-extrabold text-xs sm:text-sm bg-sky-500 hover:bg-sky-400 text-white">
+                            📘 Học Ngữ Pháp
+                        </button>
+                        <button onclick="startBattle(${stage.id})" class="btn-game py-2 px-2 rounded-2xl font-extrabold text-xs sm:text-sm bg-emerald-500 hover:bg-emerald-400 text-white">
+                            ⚔️ Đấu Quái
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function openLesson(stageId) {
+            playSFX('click');
+            const stage = STAGES.find(s => s.id === stageId);
+            if (!stage) return;
+
+            ['map', 'battle', 'gacha', 'squad', 'rank', 'vocab'].forEach(v => document.getElementById(`view-${v}`).classList.add('hidden'));
+            document.getElementById('view-lesson').classList.remove('hidden');
+
+            document.getElementById('lesson-title').textContent = stage.title;
+            document.getElementById('lesson-subtitle').textContent = stage.germanTitle;
+            document.getElementById('lesson-theory-box').innerHTML = stage.theory;
+            document.getElementById('lesson-top-battle-btn').onclick = () => startBattle(stage.id);
+            document.getElementById('lesson-bottom-battle-btn').onclick = () => startBattle(stage.id);
+
+            const grid = document.getElementById('lesson-cards-grid');
+            grid.innerHTML = '';
+            stage.vocab.forEach(item => {
+                const card = document.createElement('button');
+                card.className = 'btn-game p-3 rounded-2xl bg-sky-50/70 hover:bg-sky-100 border-2 border-sky-200 text-left flex flex-col justify-between transition';
+                card.onclick = () => speakGerman(item.de);
+                card.innerHTML = `
+                    <div class="flex items-start justify-between gap-1 w-full">
+                        <span class="font-display font-bold text-sm sm:text-base text-slate-800 leading-tight">${item.de}</span>
+                        <span class="text-sm shrink-0">🔊</span>
+                    </div>
+                    <div class="text-xs font-extrabold text-slate-700 mt-1.5 leading-snug">${item.vi}</div>
+                    <div class="text-[10px] font-bold text-slate-400 mt-0.5">${item.note}</div>
+                `;
+                grid.appendChild(card);
+            });
+
+            const exList = document.getElementById('lesson-examples-list');
+            exList.innerHTML = '';
+            (stage.examples || []).forEach(ex => {
+                const row = document.createElement('div');
+                row.className = 'flex items-center justify-between gap-2 p-3 rounded-2xl bg-emerald-50/60 border border-emerald-200';
+                row.innerHTML = `
+                    <div>
+                        <div class="font-display font-bold text-sm sm:text-base text-emerald-900">${ex.de}</div>
+                        <div class="text-xs font-bold text-slate-600">${ex.vi}</div>
+                    </div>
+                    <button onclick="speakGerman('${ex.de.replace(/'/g, "\\'")}')" class="btn-game w-9 h-9 rounded-xl bg-emerald-100 hover:bg-emerald-200 text-emerald-700 flex items-center justify-center shrink-0">🔊</button>
+                `;
+                exList.appendChild(row);
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /* =========================================================================
+           9. DRAMATIC BATTLE ENGINE (TIMER, RAGE ULTIMATE, 3 SKILLS, VFX!)
+           ========================================================================= */
+
+        let battle = null;
+        let qTimerInterval = null;
+
+        function stopQuestionTimer() {
+            if (qTimerInterval) { clearInterval(qTimerInterval); qTimerInterval = null; }
+        }
+
+        function startBattle(stageId) {
+            playSFX('click');
+            const stage = STAGES.find(s => s.id === stageId);
+            if (!stage) return;
+
+            const stats = getSquadStats();
+            battle = {
+                stage,
+                stats,
+                heroHp: stats.maxHp,
+                rage: 0,
+                waveIdx: 0,
+                zombieHp: stage.zombies[0].hp,
+                zombieMaxHp: stage.zombies[0].hp,
+                combo: 0,
+                locked: false,
+                shieldActive: false,
+                skills: { fifty: 2, heal: 2, shield: 1 },
+                timeLeft: 15,
+                currentQuestion: null
+            };
+
+            ['map', 'lesson', 'gacha', 'squad', 'rank', 'vocab'].forEach(v => document.getElementById(`view-${v}`).classList.add('hidden'));
+            document.getElementById('view-battle').classList.remove('hidden');
+
+            document.getElementById('battle-leader-sprite').innerHTML = getLeaderHTML();
+            document.getElementById('battle-hero-label').textContent = `Đội ${getActiveLeaderDisplayName()}`;
+            document.getElementById('battle-stage-title').textContent = stage.title;
+
+            const matesSlot = document.getElementById('battle-teammates-slot');
+            matesSlot.innerHTML = '';
+            state.equippedPets.forEach((petId, idx) => {
+                const div = document.createElement('div');
+                div.className = 'w-14 h-14 sm:w-16 sm:h-16 anim-idle drop-shadow-md';
+                div.style.animationDelay = `${(idx + 1) * 0.2}s`;
+                div.innerHTML = getPetSVG(petId);
+                matesSlot.appendChild(div);
+            });
+
+            loadWave();
+            nextQuestion();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function exitBattle() {
+            stopQuestionTimer();
+            battle = null;
+            switchTab('map');
+        }
+
+        function loadWave() {
+            const z = battle.stage.zombies[battle.waveIdx];
+            battle.zombieHp = z.hp;
+            battle.zombieMaxHp = z.hp;
+
+            document.getElementById('battle-wave-text').textContent = `Đợt ${battle.waveIdx + 1} / ${battle.stage.zombies.length}`;
+            document.getElementById('zombie-name-label').textContent = z.name;
+            document.getElementById('zombie-atk-label').textContent = `ATK ${z.atk}`;
+            document.getElementById('battle-zombie-sprite').innerHTML = getZombieSVG(z.variant);
+
+            // Dramatic Boss Warning on final wave
+            const warn = document.getElementById('boss-warning-banner');
+            if (z.variant === 3) {
+                warn.classList.remove('hidden');
+                setTimeout(() => warn.classList.add('hidden'), 1800);
+            } else {
+                warn.classList.add('hidden');
+            }
+            updateBattleUI();
+        }
+
+        function updateBattleUI() {
+            if (!battle) return;
+            const heroPct = Math.max(0, Math.round((battle.heroHp / battle.stats.maxHp) * 100));
+            const zombiePct = Math.max(0, Math.round((battle.zombieHp / battle.zombieMaxHp) * 100));
+
+            document.getElementById('hero-hp-bar').style.width = `${heroPct}%`;
+            document.getElementById('hero-hp-text').textContent = `${Math.max(0, battle.heroHp)}/${battle.stats.maxHp}`;
+
+            document.getElementById('hero-rage-bar').style.width = `${battle.rage}%`;
+            document.getElementById('hero-rage-text').textContent = `${battle.rage}%`;
+
+            document.getElementById('zombie-hp-bar').style.width = `${zombiePct}%`;
+            document.getElementById('zombie-hp-text').textContent = `${Math.max(0, battle.zombieHp)}/${battle.zombieMaxHp}`;
+
+            document.getElementById('battle-combo-badge').textContent = `🔥 x${battle.combo}`;
+            document.getElementById('battle-shield-badge').classList.toggle('hidden', !battle.shieldActive);
+
+            // Update Skill Buttons
+            const ultBtn = document.getElementById('skill-ult-btn');
+            const ultReady = battle.rage >= 100 && !battle.locked;
+            ultBtn.disabled = !ultReady;
+            ultBtn.classList.toggle('anim-ult-ready', ultReady);
+            document.getElementById('skill-ult-sub').textContent = ultReady ? 'SẴN SÀNG! 💥' : `${battle.rage}% Nộ`;
+
+            document.getElementById('skill-5050-btn').disabled = battle.skills.fifty <= 0 || battle.locked;
+            document.getElementById('skill-5050-count').textContent = `Còn ${battle.skills.fifty}`;
+
+            document.getElementById('skill-heal-btn').disabled = battle.skills.heal <= 0 || battle.heroHp >= battle.stats.maxHp || battle.locked;
+            document.getElementById('skill-heal-count').textContent = `Còn ${battle.skills.heal}`;
+
+            document.getElementById('skill-shield-btn').disabled = battle.skills.shield <= 0 || battle.shieldActive || battle.locked;
+            document.getElementById('skill-shield-count').textContent = battle.shieldActive ? 'Đang bật!' : `Còn ${battle.skills.shield}`;
+        }
+
+        function startQuestionTimer() {
+            stopQuestionTimer();
+            battle.timeLeft = 15.0;
+            const bar = document.getElementById('q-timer-bar');
+            const txt = document.getElementById('q-timer-text');
+            qTimerInterval = setInterval(() => {
+                if (!battle || battle.locked) { stopQuestionTimer(); return; }
+                battle.timeLeft = Math.max(0, battle.timeLeft - 0.1);
+                const pct = (battle.timeLeft / 15) * 100;
+                bar.style.width = `${pct}%`;
+                txt.textContent = `${Math.ceil(battle.timeLeft)}s`;
+                if (battle.timeLeft <= 0) {
+                    stopQuestionTimer();
+                    triggerZombieCounterAttack('⏰ Hết giờ! Zombie đã tranh thủ tấn công!');
+                }
+            }, 100);
+        }
+
+        function nextQuestion() {
+            if (!battle) return;
+            battle.locked = false;
+            document.getElementById('battle-feedback').classList.add('hidden');
+
+            const pool = battle.stage.vocab;
+            const target = pool[Math.floor(Math.random() * pool.length)];
+            const isDeToVi = Math.random() < 0.7;
+            const others = pool.filter(item => item.de !== target.de).sort(() => Math.random() - 0.5).slice(0, 3);
+            const options = [target, ...others].sort(() => Math.random() - 0.5);
+
+            battle.currentQuestion = { target, isDeToVi, options };
+
+            document.getElementById('q-type-badge').textContent = isDeToVi ? '🇩🇪 Chọn nghĩa tiếng Việt:' : '🇻🇳 Chọn câu/từ tiếng Đức A1:';
+            document.getElementById('q-prompt-text').textContent = isDeToVi ? target.de : target.vi;
+            document.getElementById('q-hint-text').textContent = target.note ? `Gợi ý: ${target.note}` : 'Trả lời nhanh để kích hoạt Đòn Tốc Độ!';
+
+            const speakBtn = document.getElementById('btn-speak-german');
+            if (isDeToVi) { speakBtn.classList.remove('hidden'); speakGerman(target.de); }
+            else { speakBtn.classList.add('hidden'); }
+
+            const optGrid = document.getElementById('q-options-grid');
+            optGrid.innerHTML = '';
+            options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.dataset.de = opt.de;
+                btn.className = 'q-opt-btn btn-game w-full p-3 rounded-2xl bg-slate-50 hover:bg-emerald-50 border-2 border-slate-200 hover:border-emerald-400 text-slate-800 font-extrabold text-xs sm:text-sm text-left flex items-center gap-2.5 transition';
+                const label = ['A', 'B', 'C', 'D'][idx];
+                btn.innerHTML = `
+                    <span class="w-7 h-7 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs font-black shrink-0">${label}</span>
+                    <span class="leading-snug">${isDeToVi ? opt.vi : opt.de}</span>
+                `;
+                btn.onclick = () => handleAnswer(opt, btn);
+                optGrid.appendChild(btn);
+            });
+
+            updateBattleUI();
+            startQuestionTimer();
+        }
+
+        function speakCurrentQuestion() {
+            if (battle && battle.currentQuestion) speakGerman(battle.currentQuestion.target.de);
+        }
+
+        function fireProjectile(emoji = '⚡') {
+            const layer = document.getElementById('projectile-layer');
+            const p = document.createElement('div');
+            p.className = 'text-3xl sm:text-4xl anim-projectile drop-shadow-lg';
+            p.textContent = emoji;
+            layer.appendChild(p);
+            setTimeout(() => p.remove(), 420);
+        }
+
+        function shakeArena() {
+            const box = document.getElementById('battle-arena-box');
+            box.classList.add('anim-arena-shake');
+            setTimeout(() => box.classList.remove('anim-arena-shake'), 450);
+        }
+
+        function spawnFloatingText(layerId, text, colorClass) {
+            const layer = document.getElementById(layerId);
+            const el = document.createElement('div');
+            el.className = `font-display font-black text-lg sm:text-2xl drop-shadow-[0_2px_2px_rgba(0,0,0,0.9)] anim-float-dmg whitespace-nowrap ${colorClass}`;
+            el.textContent = text;
+            layer.appendChild(el);
+            setTimeout(() => el.remove(), 950);
+        }
+
+        // ACTIVE SKILL 1: ULTIMATE BLAST (100% Rage)
+        function useUltimateSkill() {
+            if (!battle || battle.locked || battle.rage < 100) return;
+            battle.locked = true;
+            stopQuestionTimer();
+            battle.rage = 0;
+
+            const dmg = Math.round(battle.stats.atk * 3.2);
+            battle.zombieHp -= dmg;
+
+            playSFX('ult');
+            shakeArena();
+            fireProjectile('☄️');
+            const flash = document.getElementById('ult-flash-overlay');
+            flash.classList.remove('hidden');
+            flash.classList.add('anim-ult-flash');
+            document.getElementById('battle-zombie-sprite').classList.add('anim-hit');
+            spawnFloatingText('zombie-fx-layer', `🔥 TUYỆT CHIÊU -${dmg}!!`, 'text-amber-300');
+
+            setTimeout(() => {
+                flash.classList.add('hidden');
+                flash.classList.remove('anim-ult-flash');
+                document.getElementById('battle-zombie-sprite').classList.remove('anim-hit');
+                updateBattleUI();
+                checkZombieDefeatedOrContinue();
+            }, 680);
+        }
+
+        // ACTIVE SKILL 2: 50/50
+        function useSkill5050() {
+            if (!battle || battle.locked || battle.skills.fifty <= 0) return;
+            playSFX('click');
+            battle.skills.fifty--;
+            const targetDe = battle.currentQuestion.target.de;
+            const wrongBtns = Array.from(document.querySelectorAll('.q-opt-btn')).filter(b => b.dataset.de !== targetDe && !b.disabled);
+            wrongBtns.sort(() => Math.random() - 0.5).slice(0, 2).forEach(b => {
+                b.disabled = true;
+                b.classList.add('opacity-25', 'line-through');
+            });
+            showToast('🎯 Đã loại bỏ 2 đáp án sai!');
+            updateBattleUI();
+        }
+
+        // ACTIVE SKILL 3: HEAL POTION
+        function useSkillHeal() {
+            if (!battle || battle.locked || battle.skills.heal <= 0 || battle.heroHp >= battle.stats.maxHp) return;
+            playSFX('gacha');
+            battle.skills.heal--;
+            const healAmt = Math.round(battle.stats.maxHp * 0.4);
+            battle.heroHp = Math.min(battle.stats.maxHp, battle.heroHp + healAmt);
+            spawnFloatingText('hero-fx-layer', `+${healAmt} ❤️`, 'text-emerald-300');
+            showToast(`🧪 Đã hồi +${healAmt} máu!`);
+            updateBattleUI();
+        }
+
+        // ACTIVE SKILL 4: SHIELD
+        function useSkillShield() {
+            if (!battle || battle.locked || battle.skills.shield <= 0 || battle.shieldActive) return;
+            playSFX('click');
+            battle.skills.shield--;
+            battle.shieldActive = true;
+            showToast('🛡️ Khiên Thần đã bật! Chặn đòn đánh tiếp theo của Zombie!');
+            updateBattleUI();
+        }
+
+        function handleAnswer(selectedOpt, btnEl) {
+            if (!battle || battle.locked) return;
+            battle.locked = true;
+            stopQuestionTimer();
+
+            const q = battle.currentQuestion;
+            const isCorrect = selectedOpt.de === q.target.de;
+            const feedback = document.getElementById('battle-feedback');
+            feedback.classList.remove('hidden');
+
+            if (isCorrect) {
+                battle.combo++;
+                battle.rage = Math.min(100, battle.rage + 30);
+
+                const isSpeedBonus = battle.timeLeft >= 10;
+                const isCrit = Math.random() < battle.stats.critChance;
+                const comboMult = 1 + Math.min(battle.combo - 1, 5) * 0.1;
+                let dmg = Math.round(battle.stats.atk * comboMult * (isCrit ? 1.65 : 1) * (isSpeedBonus ? 1.3 : 1));
+
+                battle.zombieHp -= dmg;
+
+                if (battle.stats.healPerHit > 0 && battle.heroHp < battle.stats.maxHp) {
+                    battle.heroHp = Math.min(battle.stats.maxHp, battle.heroHp + battle.stats.healPerHit);
+                    spawnFloatingText('hero-fx-layer', `+${battle.stats.healPerHit} ❤️`, 'text-emerald-300');
+                }
+
+                btnEl.classList.remove('bg-slate-50', 'border-slate-200');
+                btnEl.classList.add('bg-emerald-500', 'border-emerald-600', 'text-white');
+
+                playSFX(isCrit ? 'crit' : 'attack');
+                if (!q.isDeToVi) speakGerman(q.target.de);
+
+                document.getElementById('hero-squad-stage').classList.add('anim-attack-right');
+                document.getElementById('battle-zombie-sprite').classList.add('anim-hit');
+                fireProjectile(isCrit ? '💥' : '⚡');
+                if (isCrit) shakeArena();
+
+                const dmgLabel = isCrit ? `💥 CHÍ MẠNG -${dmg}!` : isSpeedBonus ? `⚡ TỐC ĐỘ -${dmg}!` : `-${dmg}`;
+                spawnFloatingText('zombie-fx-layer', dmgLabel, isCrit ? 'text-amber-300' : 'text-white');
+
+                feedback.className = 'mt-3 p-2.5 rounded-2xl text-xs sm:text-sm font-extrabold text-center bg-emerald-100 text-emerald-800 border border-emerald-300';
+                feedback.textContent = `✅ Chính xác! "${q.target.de}" = ${q.target.vi}`;
+
+                setTimeout(() => {
+                    document.getElementById('hero-squad-stage').classList.remove('anim-attack-right');
+                    document.getElementById('battle-zombie-sprite').classList.remove('anim-hit');
+                    updateBattleUI();
+                    checkZombieDefeatedOrContinue();
+                }, 620);
+
+            } else {
+                btnEl.classList.remove('bg-slate-50', 'border-slate-200');
+                btnEl.classList.add('bg-rose-500', 'border-rose-600', 'text-white');
+                triggerZombieCounterAttack(`❌ Sai rồi! Đáp án đúng: "${q.target.de}" = ${q.target.vi}`);
+            }
+        }
+
+        function triggerZombieCounterAttack(msg) {
+            battle.locked = true;
+            battle.combo = 0;
+            const z = battle.stage.zombies[battle.waveIdx];
+            const feedback = document.getElementById('battle-feedback');
+            feedback.classList.remove('hidden');
+
+            playSFX('hurt');
+            document.getElementById('battle-zombie-sprite').classList.add('anim-attack-left');
+
+            if (battle.shieldActive) {
+                battle.shieldActive = false;
+                spawnFloatingText('hero-fx-layer', '🛡️ ĐÃ CHẶN!', 'text-sky-300');
+                feedback.className = 'mt-3 p-2.5 rounded-2xl text-xs sm:text-sm font-extrabold text-center bg-sky-100 text-sky-800 border border-sky-300';
+                feedback.textContent = `🛡️ Khiên đã đỡ đòn! ${msg}`;
+            } else {
+                battle.heroHp -= z.atk;
+                shakeArena();
+                document.getElementById('battle-leader-sprite').classList.add('anim-hit');
+                spawnFloatingText('hero-fx-layer', `-${z.atk} 💔`, 'text-rose-400');
+                feedback.className = 'mt-3 p-2.5 rounded-2xl text-xs sm:text-sm font-extrabold text-center bg-rose-100 text-rose-800 border border-rose-300';
+                feedback.textContent = msg;
+            }
+
+            setTimeout(() => {
+                document.getElementById('battle-zombie-sprite').classList.remove('anim-attack-left');
+                document.getElementById('battle-leader-sprite').classList.remove('anim-hit');
+                updateBattleUI();
+                if (battle.heroHp <= 0) handleBattleDefeat();
+                else nextQuestion();
+            }, 1300);
+        }
+
+        function checkZombieDefeatedOrContinue() {
+            if (battle.zombieHp <= 0) {
+                if (battle.waveIdx + 1 < battle.stage.zombies.length) {
+                    battle.waveIdx++;
+                    showToast('🎉 Hạ gục Zombie! Đợt tiếp theo đang lao tới!');
+                    loadWave();
+                    setTimeout(nextQuestion, 450);
+                } else {
+                    handleBattleVictory();
+                }
+            } else {
+                nextQuestion();
+            }
+        }
+
+        function handleBattleVictory() {
+            stopQuestionTimer();
+            playSFX('win');
+            const baseBones = battle.stage.rewardBones;
+            const bonusBones = Math.round(baseBones * battle.stats.goldBonus);
+            const totalBones = baseBones + bonusBones;
+            const gainedTrophies = battle.stage.rewardTrophies;
+
+            state.bones += totalBones;
+            state.trophies += gainedTrophies;
+            if (!state.clearedStages.includes(battle.stage.id)) state.clearedStages.push(battle.stage.id);
+
+            // Simulate subtle rival progress on unclaimed 1/1 relics to keep tension exciting!
+            state.exclusiveRelics.forEach(r => {
+                if (!r.owner && r.rivalProgress < r.reqTrophies - 15) {
+                    r.rivalProgress += Math.floor(Math.random() * 14);
+                }
+            });
+
+            saveState();
+            updateHeaderUI();
+
+            openModal(`
+                <div class="text-center space-y-3">
+                    <div class="w-24 h-24 mx-auto anim-idle">${getLeaderHTML()}</div>
+                    <h3 class="font-display text-2xl font-bold text-emerald-600">🎉 Chiến Thắng Rực Rỡ!</h3>
+                    <p class="text-xs sm:text-sm font-bold text-slate-600">
+                        Đội <b>${getActiveLeaderDisplayName()}</b> đã quét sạch Zombie ở <b>${battle.stage.title}</b>!
+                    </p>
+                    <div class="grid grid-cols-2 gap-2">
+                        <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-2.5">
+                            <div class="text-[11px] font-bold text-amber-700">Xương Vàng</div>
+                            <div class="font-display text-xl font-black text-amber-600">+${totalBones} 🦴</div>
+                        </div>
+                        <div class="bg-purple-50 border-2 border-purple-300 rounded-2xl p-2.5">
+                            <div class="text-[11px] font-bold text-purple-700">Điểm Ranking</div>
+                            <div class="font-display text-xl font-black text-purple-600">+${gainedTrophies} 🏆</div>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2 pt-1">
+                        <button onclick="closeModal(); switchTab('gacha');" class="btn-game py-2.5 rounded-2xl bg-purple-500 hover:bg-purple-400 text-white font-extrabold text-sm">🔮 Quay 50 Thú</button>
+                        <button onclick="closeModal(); switchTab('rank');" class="btn-game py-2.5 rounded-2xl bg-amber-400 hover:bg-amber-300 text-amber-950 font-extrabold text-sm">🏆 Xem Xếp Hạng</button>
+                    </div>
+                </div>
+            `);
+        }
+
+        function handleBattleDefeat() {
+            stopQuestionTimer();
+            openModal(`
+                <div class="text-center space-y-3">
+                    <div class="text-5xl">😿</div>
+                    <h3 class="font-display text-2xl font-bold text-rose-600">Hết máu rồi!</h3>
+                    <p class="text-sm font-bold text-slate-600">Hãy quay thêm <b>Thú Béo</b>, mặc <b>Skin</b> hoặc trang bị <b>Vật Phẩm</b> để tăng sức mạnh rồi phục thù nhé!</p>
+                    <div class="grid grid-cols-2 gap-2 pt-1">
+                        <button onclick="closeModal(); startBattle(${battle.stage.id});" class="btn-game py-2.5 rounded-2xl bg-emerald-500 text-white font-extrabold text-sm">🔄 Đấu Lại</button>
+                        <button onclick="closeModal(); switchTab('map');" class="btn-game py-2.5 rounded-2xl bg-slate-200 text-slate-700 font-extrabold text-sm">📘 Về Giáo Trình</button>
+                    </div>
+                </div>
+            `);
+        }
+
+        /* =========================================================================
+           10. GACHA SYSTEM (50 CHUBBY PETS)
+           ========================================================================= */
+
+        function filterGachaPool(rarity) {
+            currentGachaFilter = rarity;
+            document.querySelectorAll('.gacha-flt').forEach(btn => {
+                if (btn.dataset.flt === rarity) btn.classList.add('ring-2', 'ring-offset-1', 'ring-slate-800');
+                else btn.classList.remove('ring-2', 'ring-offset-1', 'ring-slate-800');
+            });
+            renderGachaPool();
+        }
+
+        function renderGachaPool() {
+            document.getElementById('dex-owned-count').textContent = Object.keys(state.ownedPets).length;
+            const container = document.getElementById('gacha-pool-list');
+            container.innerHTML = '';
+
+            const list = currentGachaFilter === 'ALL' ? PET_CATALOG : PET_CATALOG.filter(p => p.rarity === currentGachaFilter);
+
+            list.forEach(pet => {
+                const ownedLv = state.ownedPets[pet.id] || 0;
+                const badgeColor = pet.rarity === 'UR' ? 'bg-rose-500 text-white' :
+                                   pet.rarity === 'SSR' ? 'bg-amber-400 text-amber-950' :
+                                   pet.rarity === 'SR' ? 'bg-purple-500 text-white' : 'bg-sky-400 text-white';
+
+                const card = document.createElement('div');
+                card.className = `rounded-2xl p-2.5 border-2 rarity-${pet.rarity} flex flex-col items-center text-center relative ${ownedLv === 0 ? 'opacity-75 grayscale-[30%]' : ''}`;
+                card.innerHTML = `
+                    <span class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded-full text-[9px] font-black ${badgeColor}">${pet.rarity}</span>
+                    ${ownedLv > 0 ? `<span class="absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded-full bg-emerald-500 text-white text-[9px] font-black">★${ownedLv}</span>` : ''}
+                    <div class="w-16 h-16 my-1">${getPetSVG(pet)}</div>
+                    <div class="font-display font-bold text-slate-800 text-xs leading-tight">${pet.name}</div>
+                    <div class="text-[10px] font-bold text-slate-500 italic truncate w-full">${pet.de}</div>
+                    <div class="mt-1 text-[10px] font-extrabold text-slate-700 bg-white/75 rounded-lg px-1.5 py-0.5 w-full">
+                        ⚔️+${pet.atk} ❤️+${pet.hp}
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function rollOnePet(guaranteedSRPlus = false) {
+            const r = Math.random();
+            let rarity = 'R';
+            if (guaranteedSRPlus) {
+                if (r < 0.12) rarity = 'UR';
+                else if (r < 0.42) rarity = 'SSR';
+                else rarity = 'SR';
+            } else {
+                if (r < 0.04) rarity = 'UR';
+                else if (r < 0.18) rarity = 'SSR';
+                else if (r < 0.50) rarity = 'SR';
+            }
+            const pool = PET_CATALOG.filter(p => p.rarity === rarity);
+            return pool[Math.floor(Math.random() * pool.length)];
+        }
+
+        let isPulling = false;
+        function pullGacha(count) {
+            if (isPulling) return;
+            const cost = count === 10 ? 340 : count === 5 ? 180 : 40;
+            if (state.bones < cost) {
+                showToast(`Thiếu Xương Vàng! Cần ${cost} 🦴 (đang có ${state.bones} 🦴)`);
+                return;
+            }
+            isPulling = true;
+            state.bones -= cost;
+            updateHeaderUI();
+
+            const box = document.getElementById('gacha-machine-box');
+            box.classList.add('anim-gacha-shake');
+            playSFX('gacha');
+
+            setTimeout(() => {
+                box.classList.remove('anim-gacha-shake');
+                isPulling = false;
+
+                const results = [];
+                for (let i = 0; i < count; i++) {
+                    const pet = rollOnePet(count === 10 && i === count - 1);
+                    const isNew = !state.ownedPets[pet.id];
+                    state.ownedPets[pet.id] = (state.ownedPets[pet.id] || 0) + 1;
+                    if (isNew && state.equippedPets.length < 3) state.equippedPets.push(pet.id);
+                    results.push({ pet, isNew, newLv: state.ownedPets[pet.id] });
+                }
+
+                saveState();
+                updateHeaderUI();
+                renderGachaPool();
+
+                const cardsHTML = results.map(({ pet, isNew, newLv }) => {
+                    const badge = pet.rarity === 'UR' ? 'bg-rose-500 text-white' : pet.rarity === 'SSR' ? 'bg-amber-400 text-amber-950' : pet.rarity === 'SR' ? 'bg-purple-500 text-white' : 'bg-sky-400 text-white';
+                    return `
+                        <div class="rounded-2xl p-2 border-2 rarity-${pet.rarity} flex flex-col items-center text-center anim-pop">
+                            <div class="flex justify-between w-full text-[9px] font-black">
+                                <span class="px-1.5 py-0.5 rounded-full ${badge}">${pet.rarity}</span>
+                                <span class="${isNew ? 'text-emerald-600' : 'text-amber-600'}">${isNew ? 'MỚI!' : `★${newLv}`}</span>
+                            </div>
+                            <div class="w-14 h-14">${getPetSVG(pet)}</div>
+                            <div class="font-display font-bold text-slate-800 text-[11px] leading-tight mt-0.5">${pet.name}</div>
+                        </div>`;
+                }).join('');
+
+                openModal(`
+                    <div class="text-center space-y-3">
+                        <h3 class="font-display text-xl sm:text-2xl font-bold text-purple-600">🎉 Triệu Hồi x${count} Thành Công!</h3>
+                        <div class="grid ${count === 1 ? 'grid-cols-1 max-w-[180px] mx-auto' : 'grid-cols-2 sm:grid-cols-3'} gap-2 max-h-[55vh] overflow-y-auto p-1">
+                            ${cardsHTML}
+                        </div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button onclick="closeModal(); switchTab('squad');" class="btn-game py-2.5 rounded-2xl bg-emerald-500 text-white font-extrabold text-sm">🐾 Đổi Tướng / Đội</button>
+                            <button onclick="closeModal();" class="btn-game py-2.5 rounded-2xl bg-purple-500 text-white font-extrabold text-sm">✨ Đóng</button>
+                        </div>
+                    </div>
+                `);
+            }, 650);
+        }
+
+        /* =========================================================================
+           11. SQUAD, LEADER SWAP, SKINS SHOP & ITEMS SHOP
+           ========================================================================= */
+
+        function switchSquadSub(sub) {
+            playSFX('click');
+            ['team', 'skins', 'items'].forEach(k => {
+                document.getElementById(`squad-sub-${k}`).classList.toggle('hidden', k !== sub);
+                const btn = document.getElementById(`sub-btn-${k}`);
+                if (k === sub) btn.className = 'py-2 rounded-xl font-extrabold text-xs sm:text-sm bg-emerald-500 text-white transition';
+                else btn.className = 'py-2 rounded-xl font-extrabold text-xs sm:text-sm text-slate-600 hover:bg-slate-100 transition';
+            });
+            if (sub === 'skins') renderSkinsShop();
+            if (sub === 'items') renderItemsShop();
+        }
+
+        function setLeader(id) {
+            playSFX('click');
+            if (id !== 'beni' && !state.ownedPets[id]) return;
+            state.activeLeader = id;
+            // Remove from teammate slots if it's now the main leader
+            const idx = state.equippedPets.indexOf(id);
+            if (idx >= 0) state.equippedPets.splice(idx, 1);
+            saveState();
+            updateHeaderUI();
+            renderSquadView();
+            showToast(`👑 Đã đổi nhân vật chính thành ${getActiveLeaderDisplayName()}!`);
+        }
+
+        function renderSquadView() {
+            document.getElementById('squad-leader-svg').innerHTML = getLeaderHTML();
+            document.getElementById('input-player-name').value = state.playerName;
+            document.getElementById('squad-count-badge').textContent = `${state.equippedPets.length} / 3`;
+
+            const activeSkin = SKINS_CATALOG.find(s => s.id === state.equippedSkin) || state.exclusiveRelics.find(r => r.skinId === state.equippedSkin);
+            document.getElementById('squad-active-skin-badge').textContent = `Skin: ${activeSkin ? activeSkin.name : 'Mặc định'}`;
+
+            // 3 Active Teammate Slots
+            const slotsEl = document.getElementById('equipped-slots-grid');
+            slotsEl.innerHTML = '';
+            for (let i = 0; i < 3; i++) {
+                const petId = state.equippedPets[i];
+                const slot = document.createElement('div');
+                if (petId) {
+                    const pet = PET_CATALOG.find(p => p.id === petId);
+                    const lv = state.ownedPets[petId] || 1;
+                    slot.className = `rounded-2xl p-2 border-2 rarity-${pet.rarity} flex flex-col items-center text-center cursor-pointer`;
+                    slot.onclick = () => toggleEquipPet(petId);
+                    slot.innerHTML = `
+                        <div class="w-16 h-16">${getPetSVG(pet)}</div>
+                        <div class="font-display font-bold text-xs text-slate-800 leading-tight mt-1">${pet.name}</div>
+                        <div class="text-[10px] font-black text-amber-600">★${lv} • Tháo</div>
+                    `;
+                } else {
+                    slot.className = 'rounded-2xl p-3 border-2 border-dashed border-slate-300 bg-slate-50 flex flex-col items-center justify-center min-h-[110px] text-slate-400';
+                    slot.innerHTML = `<span class="text-2xl">➕</span><span class="text-xs font-bold">Trống</span>`;
+                }
+                slotsEl.appendChild(slot);
+            }
+
+            const stats = getSquadStats();
+            document.getElementById('squad-stats-summary').innerHTML = `
+                <span class="text-rose-600">⚔️ Công: ${stats.atk}</span>
+                <span class="text-emerald-600">❤️ Máu: ${stats.maxHp}</span>
+                <span class="text-amber-600">💥 Crit: ${Math.round(stats.critChance * 100)}%</span>
+                <span class="text-sky-600">💚 Hồi: +${stats.healPerHit}/đòn</span>
+                <span class="text-purple-600">🦴 Bonus: +${Math.round(stats.goldBonus * 100)}%</span>
+            `;
+
+            // Owned Pets Grid (Allow Swap Leader OR Equip as Teammate!)
+            const ownedGrid = document.getElementById('owned-pets-grid');
+            ownedGrid.innerHTML = '';
+            const ownedIds = Object.keys(state.ownedPets);
+            if (ownedIds.length === 0) {
+                ownedGrid.innerHTML = `<div class="col-span-full text-center py-6 bg-slate-50 rounded-2xl border-2 border-dashed border-slate-200"><p class="text-sm font-bold text-slate-500 mb-2">Chưa có thú béo nào! Bạn có sẵn 200 🦴 để quay Gacha 50 con ngay!</p><button onclick="switchTab('gacha')" class="btn-game px-4 py-2 rounded-xl bg-purple-500 text-white font-extrabold text-sm">🔮 Đi Quay Ngay</button></div>`;
+                return;
+            }
+
+            ownedIds.forEach(petId => {
+                const pet = PET_CATALOG.find(p => p.id === petId);
+                if (!pet) return;
+                const lv = state.ownedPets[petId];
+                const isEquipped = state.equippedPets.includes(petId);
+                const isLeader = state.activeLeader === petId;
+
+                const card = document.createElement('div');
+                card.className = `rounded-2xl p-2.5 border-2 rarity-${pet.rarity} flex flex-col justify-between text-center`;
+                card.innerHTML = `
+                    <div class="flex flex-col items-center">
+                        <div class="flex justify-between w-full text-[10px] font-black mb-0.5">
+                            <span class="px-1.5 py-0.5 rounded-full bg-white/80">${pet.rarity}</span>
+                            <span class="px-1.5 py-0.5 rounded-full bg-amber-400 text-amber-950">★${lv}</span>
+                        </div>
+                        <div class="w-16 h-16">${getPetSVG(pet)}</div>
+                        <div class="font-display font-bold text-slate-800 text-xs mt-1 leading-tight">${pet.name}</div>
+                        <div class="text-[10px] font-extrabold text-slate-600 mt-0.5">⚔️+${pet.atk} ❤️+${pet.hp}</div>
+                    </div>
+                    <div class="mt-2 space-y-1">
+                        <button onclick="setLeader('${pet.id}')" class="btn-game w-full py-1 rounded-xl font-extrabold text-[11px] ${
+                            isLeader ? 'bg-amber-400 text-amber-950' : 'bg-slate-800 hover:bg-slate-700 text-white'
+                        }">
+                            ${isLeader ? '👑 Đang là NV Chính' : '👑 Làm NV Chính'}
+                        </button>
+                        <button onclick="toggleEquipPet('${pet.id}')" class="btn-game w-full py-1 rounded-xl font-extrabold text-[11px] ${
+                            isLeader ? 'bg-slate-200 text-slate-400' :
+                            isEquipped ? 'bg-rose-100 hover:bg-rose-200 text-rose-700' : 'bg-emerald-500 hover:bg-emerald-400 text-white'
+                        }" ${isLeader ? 'disabled' : ''}>
+                            ${isLeader ? 'Đang cầm đầu' : isEquipped ? '➖ Tháo khỏi đội' : '➕ Vào Đội'}
+                        </button>
+                    </div>
+                `;
+                ownedGrid.appendChild(card);
+            });
+        }
+
+        function toggleEquipPet(petId) {
+            playSFX('click');
+            if (state.activeLeader === petId) {
+                showToast('Thú này đang làm Nhân Vật Chính rồi!');
+                return;
+            }
+            const idx = state.equippedPets.indexOf(petId);
+            if (idx >= 0) {
+                state.equippedPets.splice(idx, 1);
+                showToast('Đã tháo thú khỏi đội hình hỗ trợ!');
+            } else {
+                if (state.equippedPets.length >= 3) {
+                    showToast('Đội hỗ trợ tối đa 3 thú béo! Hãy tháo bớt 1 bé nhé.');
+                    return;
+                }
+                state.equippedPets.push(petId);
+                showToast('🐾 Đã đưa thú béo vào đội hình!');
+            }
+            saveState();
+            updateHeaderUI();
+            renderSquadView();
+        }
+
+        function filterSkins(cat) {
+            currentSkinFilter = cat;
+            document.querySelectorAll('.skin-flt').forEach(btn => {
+                if (btn.dataset.sflt === cat) btn.classList.add('ring-2', 'ring-offset-1', 'ring-slate-800');
+                else btn.classList.remove('ring-2', 'ring-offset-1', 'ring-slate-800');
+            });
+            renderSkinsShop();
+        }
+
+        function renderSkinsShop() {
+            const previewEl = document.getElementById('skin-preview-box');
+            if (previewEl) previewEl.innerHTML = getLeaderHTML();
+
+            const grid = document.getElementById('skins-shop-grid');
+            grid.innerHTML = '';
+
+            // Include any owned 1/1 Exclusive Skins!
+            const allSkins = [...SKINS_CATALOG];
+            state.exclusiveRelics.forEach(r => {
+                if (r.type === 'skin' && r.owner === 'YOU') {
+                    allSkins.push({ id: r.skinId, cat: 'mythic', name: r.name, desc: r.bonusText, icon: r.icon, cost: 0, exclusive: true });
+                }
+            });
+
+            const ownedCountEl = document.getElementById('skins-owned-count');
+            if (ownedCountEl) {
+                const ownedTotal = allSkins.filter(s => state.ownedSkins.includes(s.id) || s.exclusive).length;
+                ownedCountEl.textContent = `Đã sở hữu: ${ownedTotal}/${allSkins.length}`;
+            }
+
+            const list = currentSkinFilter === 'all' ? allSkins : allSkins.filter(s => s.cat === currentSkinFilter);
+
+            list.forEach(skin => {
+                const owned = state.ownedSkins.includes(skin.id) || skin.exclusive;
+                const equipped = state.equippedSkin === skin.id;
+                const card = document.createElement('div');
+                card.className = `rounded-2xl p-2.5 border-2 flex flex-col justify-between text-center transition ${
+                    equipped ? 'border-emerald-500 bg-emerald-50 shadow-sm' :
+                    skin.exclusive ? 'border-amber-400 bg-amber-50' :
+                    owned ? 'border-sky-200 bg-sky-50/40' : 'border-slate-200 bg-slate-50'
+                }`;
+                card.innerHTML = `
+                    <div>
+                        <div class="text-3xl sm:text-4xl my-1">${skin.icon}</div>
+                        <div class="font-display font-bold text-xs sm:text-sm text-slate-800 leading-tight">${skin.name}</div>
+                        <div class="text-[10px] sm:text-[11px] font-bold text-slate-500 mt-0.5 leading-snug">${skin.desc}</div>
+                    </div>
+                    <button onclick="buyOrEquipSkin('${skin.id}', ${skin.cost})" class="btn-game mt-2.5 w-full py-1.5 rounded-xl font-extrabold text-[11px] sm:text-xs ${
+                        equipped ? 'bg-emerald-600 text-white' : owned ? 'bg-sky-500 hover:bg-sky-400 text-white' : 'bg-amber-400 hover:bg-amber-300 text-amber-950'
+                    }">
+                        ${equipped ? '✅ Đang mặc' : owned ? 'Mặc ngay' : `Mua 🦴 ${skin.cost}`}
+                    </button>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function buyOrEquipSkin(skinId, cost) {
+            playSFX('click');
+            const isOwned = state.ownedSkins.includes(skinId) || state.exclusiveRelics.some(r => r.skinId === skinId && r.owner === 'YOU');
+            if (!isOwned) {
+                if (state.bones < cost) { showToast(`Cần ${cost} 🦴 để mua Skin này!`); return; }
+                state.bones -= cost;
+                state.ownedSkins.push(skinId);
+                showToast('🎉 Đã mua Skin mới!');
+            }
+            state.equippedSkin = skinId;
+            saveState(); updateHeaderUI(); renderSkinsShop();
+        }
+
+        function renderItemsShop() {
+            const grid = document.getElementById('items-shop-grid');
+            grid.innerHTML = '';
+            ITEMS_CATALOG.forEach(item => {
+                const owned = state.ownedItems.includes(item.id);
+                const equipped = state.equippedItems.includes(item.id);
+                const card = document.createElement('div');
+                card.className = `rounded-2xl p-3.5 border-2 flex items-center justify-between gap-3 ${equipped ? 'border-emerald-500 bg-emerald-50' : 'border-slate-200 bg-slate-50'}`;
+                card.innerHTML = `
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-12 h-12 rounded-2xl bg-white border border-slate-200 flex items-center justify-center text-2xl shrink-0">${item.icon}</div>
+                        <div class="min-w-0">
+                            <div class="font-display font-bold text-sm text-slate-800 truncate">${item.name}</div>
+                            <div class="text-xs font-bold text-slate-500">${item.desc}</div>
+                        </div>
+                    </div>
+                    <button onclick="buyOrEquipItem('${item.id}', ${item.cost})" class="btn-game px-3 py-2 rounded-xl font-extrabold text-xs shrink-0 ${
+                        equipped ? 'bg-rose-100 text-rose-700' : owned ? 'bg-emerald-500 text-white' : 'bg-amber-400 text-amber-950'
+                    }">
+                        ${equipped ? 'Tháo' : owned ? 'Trang bị' : `🦴 ${item.cost}`}
+                    </button>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function buyOrEquipItem(itemId, cost) {
+            playSFX('click');
+            if (!state.ownedItems.includes(itemId)) {
+                if (state.bones < cost) { showToast(`Cần ${cost} 🦴 để mua vật phẩm!`); return; }
+                state.bones -= cost;
+                state.ownedItems.push(itemId);
+                if (state.equippedItems.length < 2) state.equippedItems.push(itemId);
+                showToast('🎉 Đã mua vật phẩm!');
+            } else {
+                const idx = state.equippedItems.indexOf(itemId);
+                if (idx >= 0) state.equippedItems.splice(idx, 1);
+                else {
+                    if (state.equippedItems.length >= 2) { showToast('Tối đa trang bị 2 vật phẩm cùng lúc!'); return; }
+                    state.equippedItems.push(itemId);
+                }
+            }
+            saveState(); updateHeaderUI(); renderItemsShop();
+        }
+
+        function savePlayerName() {
+            const val = document.getElementById('input-player-name').value.trim();
+            if (!val) return;
+            state.playerName = val;
+            saveState(); updateHeaderUI();
+            showToast(`Đã đổi tên thành "${val}"!`);
+        }
+
+        function triggerDogPhotoUpload() { document.getElementById('dog-photo-input').click(); }
+        function handleDogPhotoUpload(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = e => {
+                const img = new Image();
+                img.onload = () => {
+                    const size = 260, c = document.createElement('canvas');
+                    c.width = size; c.height = size;
+                    const ctx = c.getContext('2d');
+                    const m = Math.min(img.width, img.height);
+                    ctx.drawImage(img, (img.width - m)/2, (img.height - m)/2, m, m, 0, 0, size, size);
+                    state.dogPhoto = c.toDataURL('image/jpeg', 0.85);
+                    state.activeLeader = 'beni';
+                    saveState(); updateHeaderUI();
+                    showToast('📸 Đã cập nhật ảnh thật của Bé Nị!');
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+            event.target.value = '';
+        }
+        function resetDogPhoto() { state.dogPhoto = null; saveState(); updateHeaderUI(); showToast('↩️ Đã chuyển về hình vẽ tả thực!'); }
+
+        /* =========================================================================
+           12. COMPETITIVE 1-OF-1 EXCLUSIVE RELICS & RANKING LEADERBOARD
+           ========================================================================= */
+
+        function renderRankAndRelics() {
+            document.getElementById('rank-my-trophies').textContent = `🏆 ${state.trophies}`;
+
+            // Render 1-of-1 Exclusive Relics
+            const relicsGrid = document.getElementById('exclusive-relics-grid');
+            relicsGrid.innerHTML = '';
+
+            state.exclusiveRelics.forEach(r => {
+                const isMine = r.owner === 'YOU';
+                const isTakenByOther = r.owner && r.owner !== 'YOU';
+                const canClaim = !r.owner && state.trophies >= r.reqTrophies;
+
+                const card = document.createElement('div');
+                card.className = `rounded-2xl p-3.5 border-2 flex flex-col justify-between gap-2 ${
+                    isMine ? 'bg-emerald-900/50 border-emerald-400' :
+                    isTakenByOther ? 'bg-slate-800/70 border-slate-600 opacity-75' :
+                    'bg-indigo-900/60 border-amber-400/70'
+                }`;
+
+                let actionHTML = '';
+                if (isMine) {
+                    actionHTML = `<div class="py-1.5 px-3 rounded-xl bg-emerald-500/30 border border-emerald-400 text-emerald-200 font-extrabold text-xs text-center">👑 ĐỘC QUYỀN CỦA BẠN (1/1) — Người khác đã bị khóa!</div>`;
+                } else if (isTakenByOther) {
+                    actionHTML = `<div class="py-1.5 px-3 rounded-xl bg-rose-950/80 border border-rose-500/50 text-rose-300 font-extrabold text-xs text-center">🔒 Đã thuộc về ${r.owner} — Không thể nhận nữa!</div>`;
+                } else if (canClaim) {
+                    actionHTML = `<button onclick="claimExclusiveRelic('${r.id}')" class="btn-game w-full py-2 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-300 text-amber-950 font-black text-xs sm:text-sm anim-ult-ready">⚡ TRANH ĐOẠT NGAY (CÒN 1/1)!</button>`;
+                } else {
+                    const rivalPct = Math.min(98, Math.round((r.rivalProgress / r.reqTrophies) * 100));
+                    actionHTML = `
+                        <div class="space-y-1">
+                            <div class="flex justify-between text-[10px] font-bold text-amber-200">
+                                <span>Yêu cầu: 🏆 ${r.reqTrophies}</span>
+                                <span class="text-rose-300">⚠️ ${r.rivalName} đang đạt ${r.rivalProgress}/${r.reqTrophies}</span>
+                            </div>
+                            <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                                <div class="h-full bg-rose-400" style="width:${rivalPct}%"></div>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                card.innerHTML = `
+                    <div class="flex items-start gap-2.5">
+                        <div class="w-11 h-11 rounded-xl bg-white/10 flex items-center justify-center text-2xl shrink-0">${r.icon}</div>
+                        <div class="min-w-0">
+                            <div class="font-display font-bold text-sm text-amber-200 leading-tight">${r.name}</div>
+                            <div class="text-[11px] font-bold text-indigo-200 mt-0.5">${r.bonusText}</div>
+                        </div>
+                    </div>
+                    ${actionHTML}
+                `;
+                relicsGrid.appendChild(card);
+            });
+
+            // Render Live Leaderboard
+            const players = [
+                ...RIVALS_BASE.map(r => ({ ...r, isMe: false })),
+                { name: `${state.playerName} (Bạn)`, trophies: state.trophies, pet: state.activeLeader, badge: getRankTier(state.trophies), isMe: true }
+            ].sort((a, b) => b.trophies - a.trophies);
+
+            const myRankIdx = players.findIndex(p => p.isMe) + 1;
+            document.getElementById('my-rank-position-badge').textContent = `Hạng hiện tại: #${myRankIdx}`;
+
+            const listEl = document.getElementById('leaderboard-list');
+            listEl.innerHTML = '';
+            players.forEach((p, idx) => {
+                const rank = idx + 1;
+                const medal = rank === 1 ? '🥇' : rank === 2 ? '🥈' : rank === 3 ? '🥉' : `#${rank}`;
+                const avatarHTML = p.isMe ? getLeaderHTML() : getPetSVG(p.pet);
+
+                const row = document.createElement('div');
+                row.className = `flex items-center justify-between gap-3 p-2.5 sm:p-3 rounded-2xl border-2 ${
+                    p.isMe ? 'bg-emerald-50 border-emerald-400 shadow-sm' : 'bg-slate-50 border-slate-200'
+                }`;
+                row.innerHTML = `
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <div class="w-8 text-center font-display font-black text-base ${rank <= 3 ? 'text-xl' : 'text-slate-500'} shrink-0">${medal}</div>
+                        <div class="w-10 h-10 shrink-0">${avatarHTML}</div>
+                        <div class="min-w-0">
+                            <div class="font-display font-bold text-sm ${p.isMe ? 'text-emerald-800' : 'text-slate-800'} truncate">${p.name}</div>
+                            <div class="text-[11px] font-extrabold text-slate-500">${p.badge}</div>
+                        </div>
+                    </div>
+                    <div class="px-3 py-1 rounded-full bg-purple-100 text-purple-800 font-black text-xs sm:text-sm shrink-0">
+                        🏆 ${p.trophies}
+                    </div>
+                `;
+                listEl.appendChild(row);
+            });
+        }
+
+        function claimExclusiveRelic(relicId) {
+            const r = state.exclusiveRelics.find(x => x.id === relicId);
+            if (!r || r.owner || state.trophies < r.reqTrophies) return;
+            r.owner = 'YOU';
+            if (r.type === 'skin' && r.skinId) {
+                if (!state.ownedSkins.includes(r.skinId)) state.ownedSkins.push(r.skinId);
+                state.equippedSkin = r.skinId;
+            }
+            playSFX('win');
+            saveState();
+            updateHeaderUI();
+            renderRankAndRelics();
+            openModal(`
+                <div class="text-center space-y-3">
+                    <div class="text-6xl anim-pop">${r.icon}</div>
+                    <h3 class="font-display text-2xl font-bold text-amber-600">👑 TRANH ĐOẠT THÀNH CÔNG (1/1)!</h3>
+                    <p class="text-sm font-bold text-slate-600">
+                        Bạn là người DUY NHẤT sở hữu <b>${r.name}</b>! Đối thủ <b>${r.rivalName}</b> và toàn bộ người chơi khác đã bị khóa không thể nhận vật phẩm này nữa!
+                    </p>
+                    <div class="p-3 rounded-2xl bg-emerald-50 border-2 border-emerald-300 text-emerald-800 font-extrabold text-sm">
+                        ${r.bonusText}
+                    </div>
+                    <button onclick="closeModal()" class="btn-game w-full py-2.5 rounded-2xl bg-amber-400 text-amber-950 font-black text-sm">✨ Quá Đỉnh!</button>
+                </div>
+            `);
+        }
+
+        /* =========================================================================
+           13. A1 DICTIONARY, MODAL & TOAST
+           ========================================================================= */
+
+        function initVocabFilter() {
+            const sel = document.getElementById('vocab-filter');
+            STAGES.forEach(s => {
+                const opt = document.createElement('option');
+                opt.value = s.id;
+                opt.textContent = `${s.icon} ${s.title}`;
+                sel.appendChild(opt);
+            });
+        }
+
+        function renderVocabList() {
+            const filterVal = document.getElementById('vocab-filter').value;
+            const listEl = document.getElementById('vocab-list');
+            listEl.innerHTML = '';
+            const stagesToShow = filterVal === 'all' ? STAGES : STAGES.filter(s => String(s.id) === filterVal);
+
+            stagesToShow.forEach(stage => {
+                stage.vocab.forEach(item => {
+                    const row = document.createElement('div');
+                    row.className = 'flex items-center justify-between gap-2 p-3 rounded-2xl bg-slate-50 border border-slate-200 hover:border-sky-300 transition';
+                    row.innerHTML = `
+                        <div class="min-w-0">
+                            <div class="font-display font-bold text-sm sm:text-base text-slate-800 truncate">${item.de}</div>
+                            <div class="text-xs font-extrabold text-slate-600">${item.vi}</div>
+                            <div class="text-[10px] font-bold text-slate-400">${stage.title} • ${item.note}</div>
+                        </div>
+                        <button onclick="speakGerman('${item.de.replace(/'/g, "\\'")}')" class="btn-game w-9 h-9 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-700 flex items-center justify-center shrink-0">🔊</button>
+                    `;
+                    listEl.appendChild(row);
+                });
+            });
+        }
+
+        function openModal(html) {
+            document.getElementById('modal-content').innerHTML = html;
+            document.getElementById('modal-overlay').classList.remove('hidden');
+        }
+        function closeModal() { document.getElementById('modal-overlay').classList.add('hidden'); }
+
+        let toastTimer = null;
+        function showToast(msg) {
+            const box = document.getElementById('toast-box');
+            document.getElementById('toast-msg').textContent = msg;
+            box.classList.remove('opacity-0', '-translate-y-3');
+            box.classList.add('opacity-100', 'translate-y-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                box.classList.add('opacity-0', '-translate-y-3');
+                box.classList.remove('opacity-100', 'translate-y-0');
+            }, 2500);
+        }
+
+        /* =========================================================================
+           14. INIT
+           ========================================================================= */
+
+        window.onload = function() {
+            loadState();
+            initVocabFilter();
+            updateHeaderUI();
+            renderMap();
+        };
+    </script>
+</body>
+</html>
